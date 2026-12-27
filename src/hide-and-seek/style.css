@@ -272,3 +272,9 @@ button{position:absolute;padding:0;margin:0;border:0;background:none;cursor:inhe
 .crop{position:absolute;left:200px;top:150px;width:440px;height:440px;border-radius:50%;border:12px solid #ffd21f;box-sizing:border-box;touch-action:none;cursor:move}
 .arw{height:92px;border-radius:30px}.arw svg{width:52px;height:52px;margin:0 auto}
 #card #note{position:absolute;left:0;width:1160px;top:612px;font-size:23px}
+/* rooms drawn in 3D: a full picture behind, and see-through pictures in front */
+.full{width:100%;height:100%;display:block;object-fit:cover}
+.ob img{position:absolute;display:block;pointer-events:none}
+.far .ob img{width:236px;height:236px;left:-37px;top:-48px}
+.nigh .ob img{width:296px;height:296px;left:-67px;top:-100px}
+.nigh .cr{width:132px;height:132px;left:19px;top:22px}

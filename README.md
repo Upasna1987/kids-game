@@ -10,11 +10,13 @@ The shared page, `public/index.html`, holds the whole game: art, music, voice an
 - Players: up to four, each with a name and a picture (one of the friends, or a photo cropped to the face). Names, photos, gems and stickers are saved only in that browser. `public/family/` just opens the game.
 - Stickers (`stickers.js`): 32 designs in five textures, earned by finds and right answers and placed on three pages per player. Saved in the browser.
 - Now and then a rare sparkly friend hides and gives a rare sticker.
-- All characters, art and music are original and made in code.
+- All characters, art and music are original and made for this game.
 - **Never commit names, photos or badge files.**
 
 To change it, edit `src/hide-and-seek/` and run `python3 src/hide-and-seek/build.py`. To change spoken lines, edit `lines.json` and run `voice.py` first (see its notes).
 
 Render: static site, no build step, publish folder `public`.
+
+The 3D flower bedroom (`rooms3d.json`) is our own model, rendered with Blender.
 
 Font: Fredoka, SIL Open Font License. Voice: made with Kokoro-82M (Apache 2.0).

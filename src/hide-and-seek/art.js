@@ -231,17 +231,7 @@ function puppy(){var i,s=L('M34 62 Q8 74 12 104 Q14 112 22 110','#a08468',6)+L('
 function bloom(x,y,r,a,b,n){var i,t,s='';n=n||8;for(i=0;i<n;i++){t=i*360/n;s+=E(x,y-r*.6,r*.3,r*.46,a,'transform="rotate('+t+' '+x+' '+y+')"')+L('M'+x+' '+(y-r*.35)+' V'+(y-r*.8),b,Math.max(1.5,r*.05),'transform="rotate('+t+' '+x+' '+y+')"');}s+=C(x,y,r*.27,b);for(i=0;i<5;i++)s+=C((x+r*.14*Math.cos(i*1.257)).toFixed(1),(y+r*.14*Math.sin(i*1.257)).toFixed(1),r*.045,'#fff');return s;}
 function sprig(x,y,a,c){var i,s=L('M0 0 V-46',c,4);for(i=0;i<3;i++)s+=E(-9,-12-i*13,9,4.5,c,'transform="rotate(35 -9 '+(-12-i*13)+')"')+E(9,-12-i*13,9,4.5,c,'transform="rotate(-35 9 '+(-12-i*13)+')"');return G('translate('+x+' '+y+') rotate('+a+')',s);}
 function arcs(x,y,r,c){var i,s='';for(i=0;i<4;i++)s+=L('M'+(x-r+i*r*.22)+' '+y+' v'+(-r*.5)+' a'+(r-i*r*.22)+' '+(r-i*r*.22)+' 0 0 1 '+(2*(r-i*r*.22))+' 0 v'+r*.5,c,r*.09);return s;}
-OBJ.blanket=['rolled blanket',function(){return P('M22 62 Q22 40 44 40 H116 V144 H34 Q10 144 12 104z','#5fc3d8')+L('M34 64 H82 M26 88 H78 M28 112 H80','#bfeff5',6)+E(112,92,32,52,'#8fdcea')+L('M112 58 Q136 74 130 104 Q120 128 100 116 Q90 96 104 82 Q118 80 116 98','#2f93ab',6);}];
-OBJ.petal=['flower cushion',function(){return bloom(75,82,66,'#ff9f7a','#d9542f',9)+L('M58 86 q6 7 12 0 M80 86 q6 7 12 0','#fff',3);}];
-OBJ.blocks=['arch blocks',function(){return P('M4 145 V84 A71 71 0 0 1 146 84 V145 H116 V86 A41 41 0 0 0 34 86 V145z','#d9402f')+P('M36 145 V88 A39 39 0 0 1 114 88 V145z','#5d7a52')+P('M56 145 V96 A19 19 0 0 1 94 96 V145z','#f3d9b8')+S('M20 138 V86 A55 55 0 0 1 130 86 V138');}];
-OBJ.canopy=['play tent',function(){return P('M75 6 Q92 48 142 62 L132 146 H18 L8 62 Q58 48 75 6z','#ffb3cf')+P('M75 60 Q100 92 98 146 H52 Q50 92 75 60z','#a83e72')+L('M10 62 Q24 78 42 62 Q58 78 75 62 Q92 78 108 62 Q126 78 140 62','#fff',7)+C(75,7,6,'#ffc629')+flower(30,108,'#fff',7)+flower(120,108,'#fff',7);}];
-ROOMS.push({id:'flower',n:'Flower bedroom',c:'#e2603f',q:'mix',root:3,bg:function(){var i,s=R(0,0,1280,720,0,'#fff1dd');
- s+=P('M430 470 V300 A210 190 0 0 1 850 300 V470z','#d9402f')+P('M505 470 V270 A135 130 0 0 1 775 270 V470z','#5d7a52')+P('M545 470 V330 A85 85 0 0 1 715 330 V470z','#e9d3bd');
- s+=bloom(120,160,64,'#ffd45e','#a5532a',8)+bloom(250,130,44,'#ff9f7a','#d9542f',10)+bloom(395,185,52,'#ffb3cf','#c42f74',9)+bloom(330,265,34,'#8fa7ff','#3b46c4',7)+bloom(60,290,40,'#ff7e67','#a3271a',9)+bloom(895,170,50,'#ffd45e','#d9742a',9)+bloom(1020,150,60,'#ff9f7a','#a5532a',11)+bloom(1160,175,66,'#ffb3cf','#d94f8b',8)+bloom(1235,300,38,'#ffd45e','#a5532a',8)+bloom(960,285,34,'#8fdcf5','#19789a',7)+bloom(470,120,28,'#ff7e67','#a3271a',7)+bloom(800,120,30,'#fff','#d9742a',8);
- s+=sprig(190,250,-20,'#5d7a52')+sprig(320,200,25,'#d9402f')+sprig(960,215,-15,'#d9402f')+sprig(1090,280,18,'#5d7a52')+sprig(1235,140,12,'#5d7a52');
- s+=R(0,470,1280,250,0,'#c9b49c')+R(0,462,1280,12,0,'#fff')+R(130,520,1020,190,30,'#f7e9d2')+R(144,534,992,162,22,'none','stroke="#8a7a68" stroke-width="4"');
- for(i=0;i<7;i++)s+=arcs(230+i*137,676,30,i%2?'#5d7a52':'#b56a5a');
- s+=R(40,366,500,122,34,'#f48fb4')+R(62,356,456,46,22,'#ffe3ee')+S('M70 440 H510','#fff',4)+R(740,366,500,122,34,'#fff')+R(762,356,456,46,22,'#eef3fb')+S('M770 440 H1210','#b9aee0',4);
- return s+G('translate(255 280) scale(.72)',royal('P','',gown('#ffd45e','#ff9f1c'))())+G('translate(945 280) scale(.72)',royal('N',cape('#e8412f'),clasp('#e8412f'))());},
- sp:[['blanket',72,206],['petal',352,206],['pillows',760,206],['books',1042,206],['canopy',190,498],['blocks',465,512],['basket',720,512],['lamp',985,505]]});
+/* The flower room is a real 3D scene, drawn once as a picture. Hiding places on the beds are farther away, so they are smaller. */
+ROOMS.push({id:'flower',n:'Flower bedroom',c:'#e2603f',q:'mix',root:3,pic:'bg',
+ sp:[['rolls',112,236],['petal',276,236],['pillows',838,236],['books',1002,236],['tent',196,508],['chair',462,514],['basket',716,514],['chest',976,508]]});
 TOPIC.push('Sounds and sums');
