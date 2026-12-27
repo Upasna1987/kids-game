@@ -52,7 +52,7 @@ button{position:absolute;padding:0;margin:0;border:0;background:none;cursor:inhe
 .pk1 .cr{opacity:1;-webkit-transform:translateY(-72px);transform:translateY(-72px)}
 .pk2 .cr{opacity:1;-webkit-transform:translateY(-58px);transform:translateY(-58px)}
 .pk3 .cr{opacity:1;-webkit-animation:pk 4.6s infinite;animation:pk 4.6s infinite}
-.hid .cr{opacity:1;-webkit-transform:translateY(0) scale(.7);transform:translateY(0) scale(.7);-webkit-transition-timing-function:ease-in;transition-timing-function:ease-in}
+.hid .cr{opacity:1;-webkit-transform:translateY(0) scale(.42);transform:translateY(0) scale(.42);-webkit-transition-timing-function:ease-in;transition-timing-function:ease-in}
 .wig .ob{-webkit-animation:wig .5s;animation:wig .5s}
 .hint .ob{-webkit-animation:wig .6s 4;animation:wig .6s 4}
 .bug{position:absolute;left:55px;top:20px;width:60px;height:60px;-webkit-animation:bug 1.3s forwards;animation:bug 1.3s forwards}
@@ -376,3 +376,9 @@ button{position:absolute;padding:0;margin:0;border:0;background:none;cursor:inhe
 .tw svg{width:200px}
 #trip img{position:absolute;top:-10px;height:104px;width:185px;left:-24px}#trip img+img{left:143px}
 .who .room .lab{left:48px}
+.nigh.pop .cr{-webkit-transform:translateY(-118px);transform:translateY(-118px)}
+.nigh.pk1 .cr{-webkit-transform:translateY(-98px);transform:translateY(-98px)}
+.nigh.pk2 .cr{-webkit-transform:translateY(-90px);transform:translateY(-90px)}
+.nigh.pk3 .cr{-webkit-animation-name:pkn;animation-name:pkn}
+@-webkit-keyframes pkn{0%,40%,100%{-webkit-transform:translateY(-4px)}52%,86%{-webkit-transform:translateY(-92px)}}
+@keyframes pkn{0%,40%,100%{transform:translateY(-4px)}52%,86%{transform:translateY(-92px)}}

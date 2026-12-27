@@ -14,5 +14,6 @@ def page():
 '''+rd('style.css')+'''</style></head><body>
 <div id="stage"><div id="title" class="scr on"></div><div id="home" class="scr"></div><div id="shelf" class="scr"></div><div id="album" class="scr"></div><div id="play" class="scr"></div><div id="over"><div id="card"></div></div></div>
 <script>
+var F3D='''+rd('friends3d.json')+''';
 '''+rd('art.js')+'\n'+rd('words.js')+'var PIC='+rd('rooms3d.json')+',STICK3D='+rd('stick3d.json')+',VOICE='+rd('voice.json')+';\n'+rd('game.js')+rd('teach.js')+rd('potion.js')+rd('why.js')+rd('learn.js')+rd('hops.js')+rd('shapes.js')+rd('tens.js')+rd('stickers.js')+'''</script></body></html>'''
 h=page();open('../../public/index.html','w').write(h);print(len(h))

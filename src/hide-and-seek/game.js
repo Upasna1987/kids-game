@@ -283,7 +283,7 @@ function T(t){return '<span class="t">'+t+'</span>';}
 function V(s,z){return '<span class="p">'+pic(s,z||72)+'</span>';}
 function FR(k){return '<span class="p" style="width:66px;height:72px">'+friend(k)+'</span>';}
 function clear(){var i,s,q;mode='';target=-1;wrongs=0;pos=[];for(i=0;i<8;i++){s=spots[i];q=ROOMS[room].sp[i];s.el.className='nav spot'+(ROOMS[room].pic?i<4?' far':' nigh':'')+(s.el==foc?' foc':'');s.el.style.left=q[1]+'px';s.el.style.top=q[2]+'px';s.who=null;s.done=0;s.cr.innerHTML='';pos.push([q[1],q[2]]);}}
-function put(i,k){spots[i].who=k;spots[i].cr.innerHTML=friend(k).replace(/^(<svg[^>]*>)([\s\S]*)<\/svg>$/,function(m,a,b){return a+edge(b,5)+'</svg>';});}
+function put(i,k){spots[i].who=k;spots[i].cr.innerHTML=edged(k);}
 function first(){var a=[],i;for(i=0;i<8;i++)if(i!=target&&!spots[i].who)a.push(i);focusOn(spots[a.length?a[rnd(a.length)]:0].el,true);}
 function pick(n){var a=[],b=[],i;for(i=0;i<ORDER.length;i++)(SAVE.got[ORDER[i]]?b:a).push(ORDER[i]);return mix(mix(a).concat(mix(b)).slice(0,n));}
 function gems(n){var a=kids();SAVE.purse[turn]=(SAVE.purse[turn]||0)+n;got+=n;score[turn]=(score[turn]||0)+n;showTurn();if(cur=='play')point(me());}
