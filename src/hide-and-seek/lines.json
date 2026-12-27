@@ -4858,5 +4858,305 @@
 "af_heart",
 0.95,
 1
+],
+"#51": [
+"Fifty-one!",
+"af_heart",
+1.0,
+1
+],
+"#52": [
+"Fifty-two!",
+"af_heart",
+1.0,
+1
+],
+"#53": [
+"Fifty-three!",
+"af_heart",
+1.0,
+1
+],
+"#54": [
+"Fifty-four!",
+"af_heart",
+1.0,
+1
+],
+"#56": [
+"Fifty-six!",
+"af_heart",
+1.0,
+1
+],
+"#57": [
+"Fifty-seven!",
+"af_heart",
+1.0,
+1
+],
+"#58": [
+"Fifty-eight!",
+"af_heart",
+1.0,
+1
+],
+"#59": [
+"Fifty-nine!",
+"af_heart",
+1.0,
+1
+],
+"#61": [
+"Sixty-one!",
+"af_heart",
+1.0,
+1
+],
+"#62": [
+"Sixty-two!",
+"af_heart",
+1.0,
+1
+],
+"#63": [
+"Sixty-three!",
+"af_heart",
+1.0,
+1
+],
+"#64": [
+"Sixty-four!",
+"af_heart",
+1.0,
+1
+],
+"#66": [
+"Sixty-six!",
+"af_heart",
+1.0,
+1
+],
+"#67": [
+"Sixty-seven!",
+"af_heart",
+1.0,
+1
+],
+"#68": [
+"Sixty-eight!",
+"af_heart",
+1.0,
+1
+],
+"#69": [
+"Sixty-nine!",
+"af_heart",
+1.0,
+1
+],
+"#71": [
+"Seventy-one!",
+"af_heart",
+1.0,
+1
+],
+"#72": [
+"Seventy-two!",
+"af_heart",
+1.0,
+1
+],
+"#73": [
+"Seventy-three!",
+"af_heart",
+1.0,
+1
+],
+"#74": [
+"Seventy-four!",
+"af_heart",
+1.0,
+1
+],
+"#76": [
+"Seventy-six!",
+"af_heart",
+1.0,
+1
+],
+"#77": [
+"Seventy-seven!",
+"af_heart",
+1.0,
+1
+],
+"#78": [
+"Seventy-eight!",
+"af_heart",
+1.0,
+1
+],
+"#79": [
+"Seventy-nine!",
+"af_heart",
+1.0,
+1
+],
+"#81": [
+"Eighty-one!",
+"af_heart",
+1.0,
+1
+],
+"#82": [
+"Eighty-two!",
+"af_heart",
+1.0,
+1
+],
+"#83": [
+"Eighty-three!",
+"af_heart",
+1.0,
+1
+],
+"#84": [
+"Eighty-four!",
+"af_heart",
+1.0,
+1
+],
+"#86": [
+"Eighty-six!",
+"af_heart",
+1.0,
+1
+],
+"#87": [
+"Eighty-seven!",
+"af_heart",
+1.0,
+1
+],
+"#88": [
+"Eighty-eight!",
+"af_heart",
+1.0,
+1
+],
+"#89": [
+"Eighty-nine!",
+"af_heart",
+1.0,
+1
+],
+"#91": [
+"Ninety-one!",
+"af_heart",
+1.0,
+1
+],
+"#92": [
+"Ninety-two!",
+"af_heart",
+1.0,
+1
+],
+"#93": [
+"Ninety-three!",
+"af_heart",
+1.0,
+1
+],
+"#94": [
+"Ninety-four!",
+"af_heart",
+1.0,
+1
+],
+"#96": [
+"Ninety-six!",
+"af_heart",
+1.0,
+1
+],
+"#97": [
+"Ninety-seven!",
+"af_heart",
+1.0,
+1
+],
+"#98": [
+"Ninety-eight!",
+"af_heart",
+1.0,
+1
+],
+"#99": [
+"Ninety-nine!",
+"af_heart",
+1.0,
+1
+],
+"samehop": [
+"It is the same hop, just with bigger numbers. We start on",
+"af_heart",
+0.95,
+1
+],
+"downbig": [
+"Counting back works with big numbers too. After forty comes thirty-nine. We start on",
+"af_heart",
+0.95,
+1
+],
+"tenmore": [
+"One more ten makes",
+"af_heart",
+0.95,
+1
+],
+"tenless": [
+"Take away one ten. That makes",
+"af_heart",
+0.95,
+1
+],
+"onesame": [
+"See? The ones stay the same. Only the tens change.",
+"af_heart",
+0.95,
+1
+],
+"blastat": [
+"We blast off at",
+"af_heart",
+0.95,
+1
+],
+"keep2": [
+"Keep it in your head.",
+"af_heart",
+0.95,
+1
+],
+"tenfirst": [
+"Hop the ten first. Then count the ones.",
+"af_heart",
+0.95,
+1
+],
+"notstart": [
+"You counted the big number too. Keep it in your head. The first count is the next number.",
+"af_heart",
+0.95,
+1
+],
+"oneten": [
+"That is ten away. Hop the ten just once, then count the ones.",
+"af_heart",
+0.95,
+1
 ]
 }

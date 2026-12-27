@@ -333,3 +333,14 @@ button{position:absolute;padding:0;margin:0;border:0;background:none;cursor:inhe
 #card h2.yy.nar{font-size:36px}
 .prs{height:100px;margin:12px auto 0}
 #card .pr{height:62px}
+/* bigger numbers */
+.blk{position:absolute;left:260px;top:150px;width:660px;height:285px}
+.blk svg{width:660px;height:285px}
+.blkn{position:absolute;left:40px;top:220px;width:210px;font-size:110px;line-height:130px;text-align:center;color:#5b3fa8;font-weight:600}
+.blat{position:absolute;left:640px;top:96px;width:470px;font-size:34px;color:#ffd21f;text-align:center}
+.hold1{white-space:nowrap}
+.hold1>svg,.hold1 .bigq{display:inline-block;vertical-align:middle}
+.hold1>svg{width:170px;height:200px;margin-right:50px}
+.sign{position:absolute;left:150px;top:96px;width:170px;height:200px}
+.sum{position:absolute;left:380px;top:140px;width:640px;font-size:96px;line-height:120px;font-weight:600;text-align:left;white-space:nowrap}
+.lbox{position:absolute;left:0;top:290px;width:1160px;height:200px}
