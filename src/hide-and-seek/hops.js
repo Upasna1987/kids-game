@@ -13,8 +13,8 @@ function hopped(slips){if(!slips){grew('hop',true,4);grew('hop',true,4);}else if
 /* Where the rocket starts and where it blasts off */
 function flight(){var l=sizeOf('down'),t=[10,12+rnd(6),20,10*(3+rnd(2))+2+rnd(5),10*(5+rnd(5))+2+rnd(6)][l];return[t,l<3?0:Math.floor(t/10)*10-10+(t%10>4?4:0)];}
 /* Tens as tall sticks, ones as small cubes */
-function blocks(n,hot){var i,s='',t=Math.floor(n/10),o=n%10,j;for(i=0;i<t;i++){s+=R(10+i*34,10,26,170,6,i==hot?'#e8412f':'#19a7ce');for(j=1;j<10;j++)s+=L('M'+(10+i*34)+' '+(10+j*17)+' h26','#fff',2);}
- for(i=0;i<o;i++)s+=R(30+t*34+Math.floor(i/5)*34,154-(i%5)*34,26,26,6,'#f59f00');return svg(440,190,s);}
+function blocks(n,hot,tight){var i,s='',t=Math.floor(n/10),o=n%10,j;for(i=0;i<t;i++){s+=R(10+i*34,10,26,170,6,i==hot?'#e8412f':'#19a7ce');for(j=1;j<10;j++)s+=L('M'+(10+i*34)+' '+(10+j*17)+' h26','#fff',2);}
+ for(i=0;i<o;i++)s+=R(30+t*34+Math.floor(i/5)*34,154-(i%5)*34,26,26,6,'#f59f00');return svg(tight?40+t*34+Math.ceil(o/5)*34:440,190,s);}
 /* The same hop with bigger numbers: two shown, one together */
 function bigHop(k,z,cb){busy=true;var ab=Math.abs(k),s=k<0?-1:1,fr=pick(1)[0],at=z,on=true,c=card('ask teach','<h2></h2>'),o,b,num,hops=3;
  if(ab==1)at=z=42;head(c.firstChild,'the same hop, bigger numbers!');again=function(){};teachBtns(c,'hopbig'+k,end);

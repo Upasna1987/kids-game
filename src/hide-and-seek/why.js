@@ -17,7 +17,7 @@ function whyNot(q,v){var x=q.x||{},g,G1,k,t;
  if(q.id=='add')return{t:v+' is '+G1[0]+'. Keep '+Math.max(x.a,x.b)+', count on '+Math.min(x.a,x.b)+'.',s:[G1[1],'keep','cnton'],walk:[Math.max(x.a,x.b),q.r,1]};
  if(q.id=='take')return{t:v+' is '+G1[0]+'. Keep '+x.a+', count back '+x.b+'.',s:[G1[1],'keep','cntback'],walk:[x.a,q.r,-1]};
  if(q.id=='ten')return{t:x.a+' + '+v+' = '+(x.a+v)+'. We need '+x.T+'.',s:['#'+x.a,'and','#'+v,'make','#'+(x.a+v),'need'+x.T],h:q.help};
- if(q.id=='shape')return whyShape(q,v);if(q.id=='story')return whyStory(q,v);
+ if(q.id=='shape')return whyShape(q,v);if(q.id=='story')return whyStory(q,v);if(q.id=='tens')return whyTens(q,v);
  if(q.id=='big')return whyBig(q,v);
  if(q.id=='bond')return{t:x.a+' and '+v+' make '+(x.a+v)+'. We need '+x.T+'.',s:['#'+x.a,'and','#'+v,'make','#'+(x.a+v),'need','#'+x.T]};
  if(q.id=='ord')return{t:'Count from the flag: this friend is '+NTH[q.r]+', not '+NTH[v]+'.',s:['ow4','or'+q.r],h:'<div class="line2">'+NTH.slice(1,x.n+1).map(function(s,i){return'<span class="'+(i==q.r-1?'me':'')+'">'+s+'</span>';}).join('')+'</div>'};

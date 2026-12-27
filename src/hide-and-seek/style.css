@@ -363,3 +363,14 @@ button{position:absolute;padding:0;margin:0;border:0;background:none;cursor:inhe
 .stb{position:absolute;left:0;top:130px;width:1160px;height:170px}
 .actor{position:absolute;top:20px;width:115px;height:115px;-webkit-transition:-webkit-transform .8s,opacity .8s;transition:transform .8s,opacity .8s}
 .actor.away{opacity:0;-webkit-transform:translateY(120px) scale(.4);transform:translateY(120px) scale(.4)}
+/* tens and ones */
+.pk10{width:590px;height:208px;margin:0 auto}
+.tws{white-space:nowrap;margin-top:4px}
+.tw{display:inline-block;margin:0 24px}
+.tw svg,.tw b{display:inline-block;vertical-align:middle}
+.tw svg{width:260px;height:112px}
+.tw b{font-size:50px;color:#5b3fa8}
+.bx10{position:absolute;top:270px;width:320px;height:160px;border-radius:18px;background:#e4f3fa;border:5px dashed #8bb8cf;box-sizing:border-box}
+.bx10.full{background:#b9e3f5;border:5px solid #2b2350}
+.teach .gmv{z-index:2}
+.tw svg{width:200px}

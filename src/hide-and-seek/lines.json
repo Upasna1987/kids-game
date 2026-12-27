@@ -5338,5 +5338,137 @@
 "af_heart",
 0.93,
 1
+],
+"tn_pack": [
+"Each box holds ten cupcakes. How many cupcakes are there?",
+"af_heart",
+0.93,
+1
+],
+"tn_tens": [
+"tens.",
+"af_heart",
+0.93,
+1
+],
+"tn_ten": [
+"ten.",
+"af_heart",
+0.93,
+1
+],
+"tn_ones": [
+"ones.",
+"af_heart",
+0.93,
+1
+],
+"tn_one": [
+"one.",
+"af_heart",
+0.93,
+1
+],
+"tn_which": [
+"Which number is it?",
+"af_heart",
+0.93,
+1
+],
+"tn_howt": [
+"How many tens are there?",
+"af_heart",
+0.93,
+1
+],
+"tn_howo": [
+"How many ones are there?",
+"af_heart",
+0.93,
+1
+],
+"or": [
+"or",
+"af_heart",
+0.93,
+1
+],
+"tn_more": [
+"Which one is more?",
+"af_heart",
+0.93,
+1
+],
+"tn_less": [
+"Which one is less?",
+"af_heart",
+0.93,
+1
+],
+"tn_same": [
+"The tens are the same. So look at the ones.",
+"af_heart",
+0.93,
+1
+],
+"tn_has": [
+"has",
+"af_heart",
+0.93,
+1
+],
+"tn_firstt": [
+"Those are the ones. The tens come first.",
+"af_heart",
+0.93,
+1
+],
+"tn_lasto": [
+"Those are the tens. The ones come last.",
+"af_heart",
+0.93,
+1
+],
+"tn_swap": [
+"The tens and the ones swapped places! The tens come first. We need",
+"af_heart",
+0.93,
+1
+],
+"tn_boxten": [
+"Each box holds ten, not one. Count ten for every box.",
+"af_heart",
+0.93,
+1
+],
+"tn_count": [
+"Count the tens again, then the ones.",
+"af_heart",
+0.93,
+1
+],
+"tn_many": [
+"So many cupcakes! Let us pack them in boxes of ten.",
+"af_heart",
+0.93,
+1
+],
+"tn_one10": [
+"The box is full. One box makes one group of ten!",
+"af_heart",
+0.93,
+1
+],
+"tn_two": [
+"Another ten! Now we have two tens.",
+"af_heart",
+0.93,
+1
+],
+"tn_place": [
+"The tens come first, then the ones.",
+"af_heart",
+0.93,
+1
 ]
 }
