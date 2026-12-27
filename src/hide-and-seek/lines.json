@@ -4660,5 +4660,203 @@
 "af_heart",
 0.95,
 1
+],
+"or1": [
+"The first.",
+"af_heart",
+0.88,
+1
+],
+"dq1": [
+"A friend is behind the first door! Can you find it?",
+"af_heart",
+0.95,
+1
+],
+"or2": [
+"The second.",
+"af_heart",
+0.88,
+1
+],
+"dq2": [
+"A friend is behind the second door! Can you find it?",
+"af_heart",
+0.95,
+1
+],
+"or3": [
+"The third.",
+"af_heart",
+0.88,
+1
+],
+"dq3": [
+"A friend is behind the third door! Can you find it?",
+"af_heart",
+0.95,
+1
+],
+"or4": [
+"The fourth.",
+"af_heart",
+0.88,
+1
+],
+"dq4": [
+"A friend is behind the fourth door! Can you find it?",
+"af_heart",
+0.95,
+1
+],
+"or5": [
+"The fifth.",
+"af_heart",
+0.88,
+1
+],
+"dq5": [
+"A friend is behind the fifth door! Can you find it?",
+"af_heart",
+0.95,
+1
+],
+"or6": [
+"The sixth.",
+"af_heart",
+0.88,
+1
+],
+"dq6": [
+"A friend is behind the sixth door! Can you find it?",
+"af_heart",
+0.95,
+1
+],
+"or7": [
+"The seventh.",
+"af_heart",
+0.88,
+1
+],
+"dq7": [
+"A friend is behind the seventh door! Can you find it?",
+"af_heart",
+0.95,
+1
+],
+"or8": [
+"The eighth.",
+"af_heart",
+0.88,
+1
+],
+"dq8": [
+"A friend is behind the eighth door! Can you find it?",
+"af_heart",
+0.95,
+1
+],
+"or9": [
+"The ninth.",
+"af_heart",
+0.88,
+1
+],
+"dq9": [
+"A friend is behind the ninth door! Can you find it?",
+"af_heart",
+0.95,
+1
+],
+"or10": [
+"The tenth.",
+"af_heart",
+0.88,
+1
+],
+"dq10": [
+"A friend is behind the tenth door! Can you find it?",
+"af_heart",
+0.95,
+1
+],
+"bl1": [
+"We can break this number into two parts. Watch!",
+"af_heart",
+0.95,
+1
+],
+"bl2": [
+"Two new parts, but still the same number!",
+"af_heart",
+0.95,
+1
+],
+"bq": [
+"The two baskets together make",
+"af_heart",
+0.95,
+1
+],
+"bq2": [
+"How many are in the other basket?",
+"af_heart",
+0.95,
+1
+],
+"need": [
+"But we need",
+"af_heart",
+0.95,
+1
+],
+"ol1": [
+"Let us count the doors in order. We start at the flag.",
+"af_heart",
+0.95,
+1
+],
+"ol3": [
+"The third door is just one door. This one!",
+"af_heart",
+0.95,
+1
+],
+"oflag": [
+"Look where the flag is!",
+"af_heart",
+0.95,
+1
+],
+"oq": [
+"Count from the flag. What place is this friend in?",
+"af_heart",
+0.95,
+1
+],
+"ow1": [
+"That door is",
+"af_heart",
+0.95,
+1
+],
+"ow2": [
+"You started at the wrong end. Let us start at the flag.",
+"af_heart",
+0.95,
+1
+],
+"ow3": [
+"Let us count from the flag.",
+"af_heart",
+0.95,
+1
+],
+"ow4": [
+"Count again from the flag. This friend is",
+"af_heart",
+0.95,
+1
 ]
 }

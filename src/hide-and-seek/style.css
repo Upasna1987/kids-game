@@ -308,3 +308,28 @@ button{position:absolute;padding:0;margin:0;border:0;background:none;cursor:inhe
 #card h2.yy{font-size:38px;line-height:46px;padding:0 120px;min-height:55px;color:#b3261a}
 #card.board h2.yy{padding:0 130px 0 190px}
 .slot.look{box-shadow:0 0 0 8px #ffd21f;background:#fff3b8}
+/* number bonds and first to tenth */
+.bk{position:absolute;top:372px}
+.whole{position:absolute;left:530px;top:96px;width:100px;height:88px;line-height:88px;border-radius:44px;background:#5b3fa8;color:#fff;font-size:56px;text-align:center}
+.part{position:absolute;top:388px;width:250px;height:70px;line-height:70px;font-size:56px;color:#fff;text-align:center;z-index:3}
+.gmv{position:absolute;left:0;top:0;width:60px;height:60px;-webkit-transition:-webkit-transform .6s;transition:transform .6s}
+.ask.teach .opt.low{top:496px!important}
+.dor{position:absolute;width:92px;height:140px;border-radius:14px}
+.dor svg{width:92px;height:140px}
+.dor.now{box-shadow:0 0 0 8px #ffd21f}
+.dor.lit{box-shadow:0 0 0 8px #ffd21f,0 0 24px 12px #ffe98a}
+.dor.shutd{opacity:.5}
+.nth{position:absolute;left:-10px;top:150px;width:112px;text-align:center;font-size:36px;font-weight:600;color:#5b3fa8}
+.flg{position:absolute;width:100px;text-align:center;font-size:26px}
+.flg svg{margin:0 auto}
+.line1{white-space:nowrap;margin-top:24px}
+.line1 span,.line1 i{display:inline-block;width:92px;height:112px;margin:0 3px;border-radius:22px;vertical-align:top;box-sizing:border-box}
+.line1 i{width:60px;padding-top:30px}
+.line1 svg{width:92px;height:92px}.line1 i svg{width:60px;height:60px}
+.line1 .me{background:#ffe98a;box-shadow:0 0 0 6px #e8412f}
+.line2 span{display:inline-block;margin:12px 5px;padding:4px 10px;font-size:32px;border-radius:14px;background:#e8e0f7}
+.line2 .me{background:#ffd21f}
+#card h2.nar{padding:0 125px 0 210px;font-size:44px;line-height:52px}
+#card h2.yy.nar{font-size:36px}
+.prs{height:100px;margin:12px auto 0}
+#card .pr{height:62px}

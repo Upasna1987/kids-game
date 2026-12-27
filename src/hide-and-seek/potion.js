@@ -64,8 +64,9 @@ function drops(kind,cb,op){op=op||{};if(!op.on&&!taught('drop'+kind)){drops(kind
  b1=btn('big pk',DROP+'<span>Add one</span>',c,60,548,'Add one drop',function(){put(1);});b1.style.width='320px';key(b1,1);b2=btn('big alt','Take one out',c,410,548,'Take one drop out',function(){put(-1);});b2.style.width='340px';key(b2,2);
  b3=btn('big','Stir!',c,780,548,'Stir',function(){if(over)return;if(n==need){over=true;show();rem(b3,'lit');brewed(c,p,!miss,op,cb,['#'+need]);}else{miss++;over=true;p.innerHTML=pot('#8d8478');add(p,'wob');sfx('bad');after(Math.max(1200,say([n<need?'potlow':'pothigh'])),function(){over=false;rem(p,'wob');p.innerHTML=pot(col);glow();});}});b3.style.width='260px';key(b3,3);
  show();again();if(op.lit)glow();}
-/* Ways to win a clue take turns: word potion, question, number potion, phonics question */
-function winClue(cb){var W=['Di','Lb','Sp','Vt','Sb','Dp'].filter(function(k){return !SAVE.off[k];}),N=['ten','take','more'].filter(function(k){return !SAVE.off[k];}),t=SAVE.way=((SAVE.way||0)+1)%4,g,k;
- if(t==1&&W.length){g=deckOf('potg',W);k=deckOf('potk'+g,keys(WORDS[g]));spell(g,k,cb);}
- else if(t==3&&N.length)drops(deckOf('potn',N),cb);
- else ask(topicQ(t==0&&W.length?W:ROOMQ[room]),cb);}
+/* Ways to win a clue take turns. Half of them are phonics, and no two in a row are the same kind. */
+function winClue(cb){var W=['Di','Lb','Sp','Vt','Sb','Dp'].filter(function(k){return !SAVE.off[k];}),N=['ten','take','more'].filter(function(k){return !SAVE.off[k];}),t=SAVE.way=((SAVE.way||0)+1)%6,g,k;
+ if(t%4==1&&W.length){g=deckOf('potg',W);k=deckOf('potk'+g,keys(WORDS[g]));spell(g,k,cb);}
+ else if(t==2||t==0)learn(cb);
+ else if(t==4&&N.length)drops(deckOf('potn',N),cb);
+ else ask(topicQ(W.length?W:ROOMQ[room]),cb);}

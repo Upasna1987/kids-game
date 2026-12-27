@@ -17,6 +17,8 @@ function whyNot(q,v){var x=q.x||{},g,G1,k,t;
  if(q.id=='add')return{t:v+' is '+G1[0]+'. Keep '+Math.max(x.a,x.b)+', count on '+Math.min(x.a,x.b)+'.',s:[G1[1],'keep','cnton'],walk:[Math.max(x.a,x.b),q.r,1]};
  if(q.id=='take')return{t:v+' is '+G1[0]+'. Keep '+x.a+', count back '+x.b+'.',s:[G1[1],'keep','cntback'],walk:[x.a,q.r,-1]};
  if(q.id=='ten')return{t:x.a+' + '+v+' = '+(x.a+v)+'. We need '+x.T+'.',s:['#'+x.a,'and','#'+v,'make','#'+(x.a+v),'need'+x.T],h:q.help};
+ if(q.id=='bond')return{t:x.a+' and '+v+' make '+(x.a+v)+'. We need '+x.T+'.',s:['#'+x.a,'and','#'+v,'make','#'+(x.a+v),'need','#'+x.T]};
+ if(q.id=='ord')return{t:'Count from the flag: this friend is '+NTH[q.r]+', not '+NTH[v]+'.',s:['ow4','or'+q.r],h:'<div class="line2">'+NTH.slice(1,x.n+1).map(function(s,i){return'<span class="'+(i==q.r-1?'me':'')+'">'+s+'</span>';}).join('')+'</div>'};
  if(q.id=='back'||q.id=='skip')return{t:v+' is '+G1[0]+'. '+(x.p===undefined?'Look at the jump.':'Jump '+Math.abs(x.d)+(x.d<0?' back':'')+' from '+x.p+'.'),s:[G1[1],x.d<0?(x.d==-1?'tback':'tbacks'):'tcjump'],walk:[x.p,q.r,x.d]};
  if(q.id=='dub')return{t:v+' is '+G1[0]+'. '+x.a+' and '+x.a+' make '+q.r+'.',s:[G1[1],'#'+x.a,'and','#'+x.a,'make','#'+q.r],h:q.help};
  if(q.id=='btw')return v<=x.a?{t:v+' is not bigger than '+x.a+'.',s:['#'+v,'nobig','#'+x.a],h:q.help}:{t:v+' is not smaller than '+(x.a+2)+'.',s:['#'+v,'nosmall','#'+(x.a+2)],h:q.help};
@@ -25,7 +27,7 @@ function whyNot(q,v){var x=q.x||{},g,G1,k,t;
  return{t:'Not that one. Look here.',s:['tno'],h:q.help};}
 function misspeltOut(q,v){var m=misspelt(q.snd,q.r,String(v));return{t:m[0],s:[m[1]]};}
 /* Counters standing in twos, so a left over one is easy to see */
-function pairs(n){var i,s='';for(i=0;i<n;i++)s+=C(24+Math.floor(i/2)*46,i%2?74:26,17,i==n-1&&n%2?'#e8412f':'#19a7ce');return svg(Math.ceil(n/2)*46+4,100,s);}
+function pairs(n){var i,s='';for(i=0;i<n;i++)s+=C(24+Math.floor(i/2)*46,i%2?74:26,17,i==n-1&&n%2?'#e8412f':'#19a7ce');return '<div class="prs" style="width:'+(Math.ceil(n/2)*46+4)+'px">'+svg(Math.ceil(n/2)*46+4,100,s)+'</div>';}
 /* A friend walks the number line from one number to another. Every landing is said out loud. Returns how long it takes. */
 function walkLine(p,w,fr){var a=w[0],b=w[1],k=Math.abs(w[2]),s=a<b?1:-1,o=numline(p,Math.max(0,Math.min(a,b)-1),Math.max(a,b)+1,58,fr,1),i,n=Math.abs(b-a),t=k>1?260:760;o.start(a);
  for(i=1;i<=n;i++)(function(i){after(i*t,function(){var v=a+s*i;pluck(i);o.go(v,i%k==0);if(i%k==0)say(['#'+v]);});})(i);return n*t+800;}
