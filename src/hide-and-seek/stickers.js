@@ -151,4 +151,4 @@ function sniff(i,cb){var q=pos[i]||[600,500],x=Math.max(20,q[0]-150),y=q[1]<400?
 SND.woof=[[320,150,0,.13,'square'],[360,150,.24,.15,'square']];
 
 if(location.hash=='#play'&&window.history.replaceState)try{history.replaceState(null,'','#house');}catch(e){}
-fit();title();
+fit();title();if(FAMILY)setup();

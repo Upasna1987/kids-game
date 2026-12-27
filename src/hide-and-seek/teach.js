@@ -53,5 +53,5 @@ function photos(){var c=card('ask fams','<h2>Family photos</h2>'),n=0,i,f,b,old=
  for(i=0;i<SAVE.fam.length;i++){f=mk('fm','',r);img(SAVE.fam[i].p,'',f);mk('','',f,'b').appendChild(document.createTextNode(SAVE.fam[i].n));if(SAVE.fam[i].k!='f')n++;}
  mk('story',!n?'No family photos on this TV yet. Press Type the code.':old?'Newer photos are ready. Press Type the code again.':n+' surprises are ready. One hides in the game every few rounds.',c);
  b=btn('big','Type the code',c,60,520,'Type the code',codepad);b.style.width='360px';if(!n||old)focusOn(b,true);
- if(n){i=btn('big alt','Show me one now',c,450,520,'Show me one now',function(){SAVE.famW=0;save();enter(0);});i.style.width='400px';if(!old)focusOn(i,true);}
+ if(n){i=btn('big alt','Show me one next',c,450,520,'Show me one next',function(){SAVE.famW=0;save();leave();});i.style.width='400px';if(!old)focusOn(i,true);}
  b=btn('big alt','Back',c,880,520,'Back',function(){uncard();setup();});b.style.width='220px';}
