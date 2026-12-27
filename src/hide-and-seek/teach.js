@@ -45,7 +45,7 @@ function lesson(k,cb){var id='hop'+k,ab=Math.abs(k),s=k<0?-1:1,hi=ab==1?10:ab==2
   choices(c,at+k,ab==3?1:ab,function(){hush();after(300,function(){hop(3,function(){after(say(['talone'])+200,end);});});},function(){},{lit:1,free:1});});});});}
 
 /* Asks a fresh question of the same kind, with the answers in new places */
-function gen(k){return WORDS[k]?wordQ(k):MATH[k]();}
+function gen(k,want){var q=WORDS[k]?wordQ(k,want):MATH[k]();q.k=k;return q;}
 function kindOf(k){return k=='Sp'?'spell':WORDS[k]?'sound':k;}
 
 /* ---------- Family photos in Grown-ups: what is loaded, and a way to try one ---------- */

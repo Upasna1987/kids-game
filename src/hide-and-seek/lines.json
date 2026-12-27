@@ -833,498 +833,6 @@
 0.92,
 1
 ],
-"pLbblack": [
-"Black. The color of night.",
-"af_heart",
-0.88,
-1
-],
-"pLbblanket": [
-"Blanket. It keeps you warm in bed.",
-"af_heart",
-0.88,
-1
-],
-"pLbclock": [
-"Clock. It tells the time.",
-"af_heart",
-0.88,
-1
-],
-"pLbcloud": [
-"Cloud. Rain falls from it.",
-"af_heart",
-0.88,
-1
-],
-"pLbflag": [
-"Flag. It waves on a pole.",
-"af_heart",
-0.88,
-1
-],
-"pLbflower": [
-"Flower. It grows in a garden.",
-"af_heart",
-0.88,
-1
-],
-"pLbglue": [
-"Glue. It is very sticky.",
-"af_heart",
-0.88,
-1
-],
-"pLbglass": [
-"Glass. You drink water from it.",
-"af_heart",
-0.88,
-1
-],
-"pLbplate": [
-"Plate. You eat dinner on it.",
-"af_heart",
-0.88,
-1
-],
-"pLbplant": [
-"Plant. It needs sun and water.",
-"af_heart",
-0.88,
-1
-],
-"pLbsleep": [
-"Sleep. You do this at night.",
-"af_heart",
-0.88,
-1
-],
-"pLbslide": [
-"Slide. Whee! You go down it at the park.",
-"af_heart",
-0.88,
-1
-],
-"pSbscarf": [
-"Scarf. It keeps your neck warm.",
-"af_heart",
-0.88,
-1
-],
-"pSbscooter": [
-"Scooter. You push it with one foot.",
-"af_heart",
-0.88,
-1
-],
-"pSbsmile": [
-"Smile. Your happy mouth does this.",
-"af_heart",
-0.88,
-1
-],
-"pSbsmell": [
-"Smell. Your nose can do this.",
-"af_heart",
-0.88,
-1
-],
-"pSbsnake": [
-"Snake. It hisses and has no legs.",
-"af_heart",
-0.88,
-1
-],
-"pSbsnail": [
-"Snail. It is slow and has a shell.",
-"af_heart",
-0.88,
-1
-],
-"pSbspoon": [
-"Spoon. You eat soup with it.",
-"af_heart",
-0.88,
-1
-],
-"pSbspider": [
-"Spider. It has eight legs.",
-"af_heart",
-0.88,
-1
-],
-"pSbstar": [
-"Star. It shines in the night sky.",
-"af_heart",
-0.88,
-1
-],
-"pSbstop": [
-"Stop. A red light means this.",
-"af_heart",
-0.88,
-1
-],
-"pSbswim": [
-"Swim. Fish do this.",
-"af_heart",
-0.88,
-1
-],
-"pSbswing": [
-"Swing. Push me higher at the park!",
-"af_heart",
-0.88,
-1
-],
-"pDichair": [
-"Chair. You sit on it.",
-"af_heart",
-0.88,
-1
-],
-"pDicheese": [
-"Cheese. Mice love to eat it.",
-"af_heart",
-0.88,
-1
-],
-"pDiship": [
-"Ship. It sails on the sea.",
-"af_heart",
-0.88,
-1
-],
-"pDifish": [
-"Fish. It swims and has fins.",
-"af_heart",
-0.88,
-1
-],
-"pDiphone": [
-"Phone. Ring ring! Say hello.",
-"af_heart",
-0.88,
-1
-],
-"pDielephant": [
-"Elephant. It has a long trunk.",
-"af_heart",
-0.88,
-1
-],
-"pDithree": [
-"Three. It comes after two.",
-"af_heart",
-0.88,
-1
-],
-"pDimother": [
-"Mother. Another word for mummy.",
-"af_heart",
-0.88,
-1
-],
-"pDithumb": [
-"Thumb. It is next to your fingers.",
-"af_heart",
-0.88,
-1
-],
-"pDiwhale": [
-"Whale. It is the biggest animal in the sea.",
-"af_heart",
-0.88,
-1
-],
-"pDiwheel": [
-"Wheel. A bike has two of these.",
-"af_heart",
-0.88,
-1
-],
-"pDiduck": [
-"Duck. It has a beak and can swim.",
-"af_heart",
-0.88,
-1
-],
-"pDiqueen": [
-"Queen. She wears a crown.",
-"af_heart",
-0.88,
-1
-],
-"pDiquack": [
-"Quack. A duck says this.",
-"af_heart",
-0.88,
-1
-],
-"pVtrain": [
-"Rain. It falls from the clouds.",
-"af_heart",
-0.88,
-1
-],
-"pVttrain": [
-"Train. Choo choo! It runs on tracks.",
-"af_heart",
-0.88,
-1
-],
-"pVtboat": [
-"Boat. It floats on water.",
-"af_heart",
-0.88,
-1
-],
-"pVtgoat": [
-"Goat. It has horns and a beard.",
-"af_heart",
-0.88,
-1
-],
-"pVtleaf": [
-"Leaf. It grows on a tree.",
-"af_heart",
-0.88,
-1
-],
-"pVttree": [
-"Tree. A bird makes a nest in it.",
-"af_heart",
-0.88,
-1
-],
-"pVtsheep": [
-"Sheep. It gives us wool.",
-"af_heart",
-0.88,
-1
-],
-"pVtplay": [
-"Play. You do this with toys.",
-"af_heart",
-0.88,
-1
-],
-"pVtday": [
-"Day. It comes after night.",
-"af_heart",
-0.88,
-1
-],
-"pVtpie": [
-"Pie. You bake it with apples.",
-"af_heart",
-0.88,
-1
-],
-"pVtblue": [
-"Blue. The color of the sky.",
-"af_heart",
-0.88,
-1
-],
-"pVtfruit": [
-"Fruit. Apples and bananas are this.",
-"af_heart",
-0.88,
-1
-],
-"pVtjuice": [
-"Juice. You can make it from oranges.",
-"af_heart",
-0.88,
-1
-],
-"pVtchew": [
-"Chew. You do this with your teeth.",
-"af_heart",
-0.88,
-1
-],
-"pVtmoon": [
-"Moon. It glows in the night sky.",
-"af_heart",
-0.88,
-1
-],
-"pVtbook": [
-"Book. You read it.",
-"af_heart",
-0.88,
-1
-],
-"pVtwindow": [
-"Window. You look out of it.",
-"af_heart",
-0.88,
-1
-],
-"pDpsauce": [
-"Sauce. You dip your food in it.",
-"af_heart",
-0.88,
-1
-],
-"pDpastronaut": [
-"Astronaut. This person flies into space.",
-"af_heart",
-0.88,
-1
-],
-"pDppaw": [
-"Paw. It is a cat's foot.",
-"af_heart",
-0.88,
-1
-],
-"pDpstraw": [
-"Straw. You sip your drink with it.",
-"af_heart",
-0.88,
-1
-],
-"pDpcoin": [
-"Coin. It is round, and it is money.",
-"af_heart",
-0.88,
-1
-],
-"pDpsoil": [
-"Soil. Plants grow in it.",
-"af_heart",
-0.88,
-1
-],
-"pDptoy": [
-"Toy. You play with it.",
-"af_heart",
-0.88,
-1
-],
-"pDpboy": [
-"Boy. He is not a girl.",
-"af_heart",
-0.88,
-1
-],
-"pDphouse": [
-"House. You live in it.",
-"af_heart",
-0.88,
-1
-],
-"pDpmouse": [
-"Mouse. It is tiny and says squeak.",
-"af_heart",
-0.88,
-1
-],
-"pDpcow": [
-"Cow. It gives us milk.",
-"af_heart",
-0.88,
-1
-],
-"pDpowl": [
-"Owl. This bird is awake at night.",
-"af_heart",
-0.88,
-1
-],
-"pSpbell": [
-"Bell. Ding dong! You ring it.",
-"af_heart",
-0.88,
-1
-],
-"pSpkiss": [
-"Kiss. Mwah! You give one on the cheek.",
-"af_heart",
-0.88,
-1
-],
-"pSphill": [
-"Hill. Jack and Jill went up it.",
-"af_heart",
-0.88,
-1
-],
-"pSpdress": [
-"Dress. You can wear it to a party.",
-"af_heart",
-0.88,
-1
-],
-"pSpbuzz": [
-"Buzz. A bee says this.",
-"af_heart",
-0.88,
-1
-],
-"pSppuff": [
-"Puff. A little bit of smoke or air.",
-"af_heart",
-0.88,
-1
-],
-"pSpcat": [
-"Cat. It says meow.",
-"af_heart",
-0.88,
-1
-],
-"pSpkitten": [
-"Kitten. It is a baby cat.",
-"af_heart",
-0.88,
-1
-],
-"pSpking": [
-"King. He wears a crown.",
-"af_heart",
-0.88,
-1
-],
-"pSpcup": [
-"Cup. You drink from it.",
-"af_heart",
-0.88,
-1
-],
-"pSpduck": [
-"Duck. It says quack.",
-"af_heart",
-0.88,
-1
-],
-"pSpmilk": [
-"Milk. It is white, and you drink it.",
-"af_heart",
-0.88,
-1
-],
-"pSpbook": [
-"Book. You read it.",
-"af_heart",
-0.88,
-1
-],
-"pSptruck": [
-"Truck. It is bigger than a car.",
-"af_heart",
-0.88,
-1
-],
-"pSppark": [
-"Park. You play on the swings there.",
-"af_heart",
-0.88,
-1
-],
 "#0": [
 "Zero!",
 "af_heart",
@@ -2175,6 +1683,2316 @@
 "Here is a sticker for both of you!",
 "af_heart",
 0.92,
+1
+],
+"pLbblack": [
+"Black. The color of night.",
+"af_heart",
+0.88,
+1
+],
+"pLbblanket": [
+"Blanket. It keeps you warm in bed.",
+"af_heart",
+0.88,
+1
+],
+"pLbblock": [
+"Block. You build a tower with it.",
+"af_heart",
+0.88,
+1
+],
+"pLbblow": [
+"Blow. Do this to birthday candles.",
+"af_heart",
+0.88,
+1
+],
+"pLbblueberry": [
+"Blueberry. A tiny round fruit.",
+"af_heart",
+0.88,
+1
+],
+"pLbblender": [
+"Blender. It mixes a smoothie.",
+"af_heart",
+0.88,
+1
+],
+"pLbblouse": [
+"Blouse. It is a kind of shirt.",
+"af_heart",
+0.88,
+1
+],
+"pLbblink": [
+"Blink. Close and open your eyes fast.",
+"af_heart",
+0.88,
+1
+],
+"pLbclock": [
+"Clock. It tells the time.",
+"af_heart",
+0.88,
+1
+],
+"pLbcloud": [
+"Cloud. Rain falls from it.",
+"af_heart",
+0.88,
+1
+],
+"pLbclap": [
+"Clap. Do this with your hands.",
+"af_heart",
+0.88,
+1
+],
+"pLbclown": [
+"Clown. A funny person with a big red nose.",
+"af_heart",
+0.88,
+1
+],
+"pLbclean": [
+"Clean. Not dirty.",
+"af_heart",
+0.88,
+1
+],
+"pLbclimb": [
+"Climb. Go up a ladder.",
+"af_heart",
+0.88,
+1
+],
+"pLbclay": [
+"Clay. You can make a pot with it.",
+"af_heart",
+0.88,
+1
+],
+"pLbclass": [
+"Class. You learn in it with your friends.",
+"af_heart",
+0.88,
+1
+],
+"pLbflag": [
+"Flag. It waves on a pole.",
+"af_heart",
+0.88,
+1
+],
+"pLbflower": [
+"Flower. It grows in a garden.",
+"af_heart",
+0.88,
+1
+],
+"pLbfly": [
+"Fly. Birds can do this.",
+"af_heart",
+0.88,
+1
+],
+"pLbflute": [
+"Flute. You blow into it to make music.",
+"af_heart",
+0.88,
+1
+],
+"pLbfloor": [
+"Floor. You walk on it.",
+"af_heart",
+0.88,
+1
+],
+"pLbflamingo": [
+"Flamingo. A pink bird on one leg.",
+"af_heart",
+0.88,
+1
+],
+"pLbflame": [
+"Flame. The bright part of a fire.",
+"af_heart",
+0.88,
+1
+],
+"pLbfloat": [
+"Float. A boat does this on water.",
+"af_heart",
+0.88,
+1
+],
+"pLbglue": [
+"Glue. It is very sticky.",
+"af_heart",
+0.88,
+1
+],
+"pLbglass": [
+"Glass. You drink water from it.",
+"af_heart",
+0.88,
+1
+],
+"pLbglobe": [
+"Globe. A round map of the world.",
+"af_heart",
+0.88,
+1
+],
+"pLbglove": [
+"Glove. It keeps your hand warm.",
+"af_heart",
+0.88,
+1
+],
+"pLbglow": [
+"Glow. Shine softly in the dark.",
+"af_heart",
+0.88,
+1
+],
+"pLbglitter": [
+"Glitter. It is sparkly and gets everywhere.",
+"af_heart",
+0.88,
+1
+],
+"pLbglad": [
+"Glad. Happy.",
+"af_heart",
+0.88,
+1
+],
+"pLbglide": [
+"Glide. Move smoothly, like a swan.",
+"af_heart",
+0.88,
+1
+],
+"pLbplate": [
+"Plate. You eat dinner on it.",
+"af_heart",
+0.88,
+1
+],
+"pLbplant": [
+"Plant. It needs sun and water.",
+"af_heart",
+0.88,
+1
+],
+"pLbplane": [
+"Plane. It flies high in the sky.",
+"af_heart",
+0.88,
+1
+],
+"pLbplum": [
+"Plum. A round purple fruit.",
+"af_heart",
+0.88,
+1
+],
+"pLbplug": [
+"Plug. It stops water in the bath.",
+"af_heart",
+0.88,
+1
+],
+"pLbplus": [
+"Plus. You see this sign when you add.",
+"af_heart",
+0.88,
+1
+],
+"pLbplanet": [
+"Planet. Earth is one.",
+"af_heart",
+0.88,
+1
+],
+"pLbplease": [
+"Please. A polite word.",
+"af_heart",
+0.88,
+1
+],
+"pLbsleep": [
+"Sleep. You do this at night.",
+"af_heart",
+0.88,
+1
+],
+"pLbslide": [
+"Slide. Whee! You go down it at the park.",
+"af_heart",
+0.88,
+1
+],
+"pLbslow": [
+"Slow. Not fast.",
+"af_heart",
+0.88,
+1
+],
+"pLbslipper": [
+"Slipper. A soft shoe for the house.",
+"af_heart",
+0.88,
+1
+],
+"pLbslice": [
+"Slice. One piece of pizza.",
+"af_heart",
+0.88,
+1
+],
+"pLbsled": [
+"Sled. You ride it on snow.",
+"af_heart",
+0.88,
+1
+],
+"pLbsleeve": [
+"Sleeve. Your arm goes in it.",
+"af_heart",
+0.88,
+1
+],
+"pLbslug": [
+"Slug. Like a snail with no shell.",
+"af_heart",
+0.88,
+1
+],
+"pSbscarf": [
+"Scarf. It keeps your neck warm.",
+"af_heart",
+0.88,
+1
+],
+"pSbscooter": [
+"Scooter. You push it with one foot.",
+"af_heart",
+0.88,
+1
+],
+"pSbscoop": [
+"Scoop. One ball of ice cream.",
+"af_heart",
+0.88,
+1
+],
+"pSbscared": [
+"Scared. How you feel in the dark.",
+"af_heart",
+0.88,
+1
+],
+"pSbscorpion": [
+"Scorpion. It has a sting in its tail.",
+"af_heart",
+0.88,
+1
+],
+"pSbscore": [
+"Score. How many points you have.",
+"af_heart",
+0.88,
+1
+],
+"pSbscale": [
+"Scale. It tells how heavy you are.",
+"af_heart",
+0.88,
+1
+],
+"pSbscarecrow": [
+"Scarecrow. It stands in a field and scares birds.",
+"af_heart",
+0.88,
+1
+],
+"pSbsmile": [
+"Smile. Your happy mouth does this.",
+"af_heart",
+0.88,
+1
+],
+"pSbsmell": [
+"Smell. Your nose can do this.",
+"af_heart",
+0.88,
+1
+],
+"pSbsmall": [
+"Small. Not big.",
+"af_heart",
+0.88,
+1
+],
+"pSbsmoke": [
+"Smoke. It comes from a fire.",
+"af_heart",
+0.88,
+1
+],
+"pSbsmooth": [
+"Smooth. Not bumpy.",
+"af_heart",
+0.88,
+1
+],
+"pSbsmart": [
+"Smart. Very clever.",
+"af_heart",
+0.88,
+1
+],
+"pSbsmash": [
+"Smash. Break into little bits.",
+"af_heart",
+0.88,
+1
+],
+"pSbsmoothie": [
+"Smoothie. A cold drink made of fruit.",
+"af_heart",
+0.88,
+1
+],
+"pSbsnake": [
+"Snake. It hisses and has no legs.",
+"af_heart",
+0.88,
+1
+],
+"pSbsnail": [
+"Snail. It is slow and has a shell.",
+"af_heart",
+0.88,
+1
+],
+"pSbsnow": [
+"Snow. It is white and very cold.",
+"af_heart",
+0.88,
+1
+],
+"pSbsneeze": [
+"Sneeze. Achoo!",
+"af_heart",
+0.88,
+1
+],
+"pSbsnack": [
+"Snack. A little bit to eat.",
+"af_heart",
+0.88,
+1
+],
+"pSbsnore": [
+"Snore. A loud noise when you sleep.",
+"af_heart",
+0.88,
+1
+],
+"pSbsnap": [
+"Snap. A quick, cracking sound.",
+"af_heart",
+0.88,
+1
+],
+"pSbsnowman": [
+"Snowman. He has a carrot nose.",
+"af_heart",
+0.88,
+1
+],
+"pSbspoon": [
+"Spoon. You eat soup with it.",
+"af_heart",
+0.88,
+1
+],
+"pSbspider": [
+"Spider. It has eight legs.",
+"af_heart",
+0.88,
+1
+],
+"pSbspin": [
+"Spin. Turn round and round.",
+"af_heart",
+0.88,
+1
+],
+"pSbspot": [
+"Spot. A ladybug has more than one.",
+"af_heart",
+0.88,
+1
+],
+"pSbspace": [
+"Space. Rockets fly there.",
+"af_heart",
+0.88,
+1
+],
+"pSbsponge": [
+"Sponge. You wash up with it.",
+"af_heart",
+0.88,
+1
+],
+"pSbspinach": [
+"Spinach. A green leaf you can eat.",
+"af_heart",
+0.88,
+1
+],
+"pSbspill": [
+"Spill. Oops! The milk fell over.",
+"af_heart",
+0.88,
+1
+],
+"pSbstar": [
+"Star. It shines in the night sky.",
+"af_heart",
+0.88,
+1
+],
+"pSbstop": [
+"Stop. A red light means this.",
+"af_heart",
+0.88,
+1
+],
+"pSbstairs": [
+"Stairs. You walk up them.",
+"af_heart",
+0.88,
+1
+],
+"pSbstick": [
+"Stick. A dog likes to fetch it.",
+"af_heart",
+0.88,
+1
+],
+"pSbstamp": [
+"Stamp. You put it on a letter.",
+"af_heart",
+0.88,
+1
+],
+"pSbstone": [
+"Stone. A small rock.",
+"af_heart",
+0.88,
+1
+],
+"pSbstory": [
+"Story. You hear one at bedtime.",
+"af_heart",
+0.88,
+1
+],
+"pSbstool": [
+"Stool. A seat with no back.",
+"af_heart",
+0.88,
+1
+],
+"pSbswim": [
+"Swim. Fish do this.",
+"af_heart",
+0.88,
+1
+],
+"pSbswing": [
+"Swing. Push me higher at the park!",
+"af_heart",
+0.88,
+1
+],
+"pSbsweep": [
+"Sweep. Do this with a broom.",
+"af_heart",
+0.88,
+1
+],
+"pSbsweet": [
+"Sweet. How candy tastes.",
+"af_heart",
+0.88,
+1
+],
+"pSbswan": [
+"Swan. A white bird with a long neck.",
+"af_heart",
+0.88,
+1
+],
+"pSbsweater": [
+"Sweater. It keeps you warm.",
+"af_heart",
+0.88,
+1
+],
+"pSbswitch": [
+"Switch. It turns on the light.",
+"af_heart",
+0.88,
+1
+],
+"pSbswap": [
+"Swap. You give me yours, I give you mine.",
+"af_heart",
+0.88,
+1
+],
+"pDichair": [
+"Chair. You sit on it.",
+"af_heart",
+0.88,
+1
+],
+"pDicheese": [
+"Cheese. Mice love to eat it.",
+"af_heart",
+0.88,
+1
+],
+"pDichick": [
+"Chick. A baby hen.",
+"af_heart",
+0.88,
+1
+],
+"pDicherry": [
+"Cherry. A little red fruit.",
+"af_heart",
+0.88,
+1
+],
+"pDichin": [
+"Chin. It is under your mouth.",
+"af_heart",
+0.88,
+1
+],
+"pDichalk": [
+"Chalk. You draw on the ground with it.",
+"af_heart",
+0.88,
+1
+],
+"pDichips": [
+"Chips. They are crunchy and salty.",
+"af_heart",
+0.88,
+1
+],
+"pDilunch": [
+"Lunch. You eat it in the middle of the day.",
+"af_heart",
+0.88,
+1
+],
+"pDiship": [
+"Ship. It sails on the sea.",
+"af_heart",
+0.88,
+1
+],
+"pDifish": [
+"Fish. It swims and has fins.",
+"af_heart",
+0.88,
+1
+],
+"pDishell": [
+"Shell. You find it on the beach.",
+"af_heart",
+0.88,
+1
+],
+"pDishoe": [
+"Shoe. It goes on your foot.",
+"af_heart",
+0.88,
+1
+],
+"pDishark": [
+"Shark. A big fish with sharp teeth.",
+"af_heart",
+0.88,
+1
+],
+"pDibrush": [
+"Brush. You do your hair with it.",
+"af_heart",
+0.88,
+1
+],
+"pDishirt": [
+"Shirt. It has buttons and a collar.",
+"af_heart",
+0.88,
+1
+],
+"pDishop": [
+"Shop. You buy things there.",
+"af_heart",
+0.88,
+1
+],
+"pDiphone": [
+"Phone. Ring ring! Say hello.",
+"af_heart",
+0.88,
+1
+],
+"pDielephant": [
+"Elephant. It has a long trunk.",
+"af_heart",
+0.88,
+1
+],
+"pDidolphin": [
+"Dolphin. A clever animal that jumps in the sea.",
+"af_heart",
+0.88,
+1
+],
+"pDiphoto": [
+"Photo. You take it with a camera.",
+"af_heart",
+0.88,
+1
+],
+"pDialphabet": [
+"Alphabet. All the letters, from A to Z.",
+"af_heart",
+0.88,
+1
+],
+"pDitrophy": [
+"Trophy. You get it when you win.",
+"af_heart",
+0.88,
+1
+],
+"pDimicrophone": [
+"Microphone. You sing into it.",
+"af_heart",
+0.88,
+1
+],
+"pDiheadphones": [
+"Headphones. You wear them to hear music.",
+"af_heart",
+0.88,
+1
+],
+"pDithree": [
+"Three. It comes after two.",
+"af_heart",
+0.88,
+1
+],
+"pDithumb": [
+"Thumb. It is next to your fingers.",
+"af_heart",
+0.88,
+1
+],
+"pDibath": [
+"Bath. You wash in it.",
+"af_heart",
+0.88,
+1
+],
+"pDiteeth": [
+"Teeth. You brush them every day.",
+"af_heart",
+0.88,
+1
+],
+"pDimouth": [
+"Mouth. You eat with it.",
+"af_heart",
+0.88,
+1
+],
+"pDithink": [
+"Think. Your brain does this.",
+"af_heart",
+0.88,
+1
+],
+"pDithin": [
+"Thin. Not thick.",
+"af_heart",
+0.88,
+1
+],
+"pDithunder": [
+"Thunder. Boom! It comes with lightning.",
+"af_heart",
+0.88,
+1
+],
+"pDimother": [
+"Mother. Another word for mummy.",
+"af_heart",
+0.88,
+1
+],
+"pDifather": [
+"Father. Another word for daddy.",
+"af_heart",
+0.88,
+1
+],
+"pDibrother": [
+"Brother. A boy in your family.",
+"af_heart",
+0.88,
+1
+],
+"pDifeather": [
+"Feather. A bird has lots of them.",
+"af_heart",
+0.88,
+1
+],
+"pDiweather": [
+"Weather. Sunny or rainy.",
+"af_heart",
+0.88,
+1
+],
+"pDitogether": [
+"Together. Not alone.",
+"af_heart",
+0.88,
+1
+],
+"pDileather": [
+"Leather. Some shoes are made of it.",
+"af_heart",
+0.88,
+1
+],
+"pDiclothes": [
+"Clothes. You wear them.",
+"af_heart",
+0.88,
+1
+],
+"pDiwhale": [
+"Whale. It is the biggest animal in the sea.",
+"af_heart",
+0.88,
+1
+],
+"pDiwheel": [
+"Wheel. A bike has two of these.",
+"af_heart",
+0.88,
+1
+],
+"pDiwhisper": [
+"Whisper. Talk very quietly.",
+"af_heart",
+0.88,
+1
+],
+"pDiwhite": [
+"White. The color of snow.",
+"af_heart",
+0.88,
+1
+],
+"pDiwhisker": [
+"Whisker. A cat has these on its face.",
+"af_heart",
+0.88,
+1
+],
+"pDiwheat": [
+"Wheat. We make bread from it.",
+"af_heart",
+0.88,
+1
+],
+"pDiwhistle": [
+"Whistle. You blow it to make a loud sound.",
+"af_heart",
+0.88,
+1
+],
+"pDiwhen": [
+"When. A question word about time.",
+"af_heart",
+0.88,
+1
+],
+"pDiduck": [
+"Duck. It has a beak and can swim.",
+"af_heart",
+0.88,
+1
+],
+"pDisock": [
+"Sock. You wear it inside your shoe.",
+"af_heart",
+0.88,
+1
+],
+"pDirock": [
+"Rock. A big stone.",
+"af_heart",
+0.88,
+1
+],
+"pDikick": [
+"Kick. Do this to a ball.",
+"af_heart",
+0.88,
+1
+],
+"pDineck": [
+"Neck. A giraffe has a very long one.",
+"af_heart",
+0.88,
+1
+],
+"pDibrick": [
+"Brick. A house is built with it.",
+"af_heart",
+0.88,
+1
+],
+"pDirocket": [
+"Rocket. It zooms to the moon.",
+"af_heart",
+0.88,
+1
+],
+"pDipocket": [
+"Pocket. You can keep a coin in it.",
+"af_heart",
+0.88,
+1
+],
+"pDiqueen": [
+"Queen. She wears a crown.",
+"af_heart",
+0.88,
+1
+],
+"pDiquack": [
+"Quack. A duck says this.",
+"af_heart",
+0.88,
+1
+],
+"pDiquilt": [
+"Quilt. A soft, warm cover for a bed.",
+"af_heart",
+0.88,
+1
+],
+"pDiquiet": [
+"Quiet. Not loud.",
+"af_heart",
+0.88,
+1
+],
+"pDiquick": [
+"Quick. Very fast.",
+"af_heart",
+0.88,
+1
+],
+"pDiquestion": [
+"Question. You ask it.",
+"af_heart",
+0.88,
+1
+],
+"pDiquiz": [
+"Quiz. A game with lots of questions.",
+"af_heart",
+0.88,
+1
+],
+"pDisquirrel": [
+"Squirrel. It hides nuts and has a bushy tail.",
+"af_heart",
+0.88,
+1
+],
+"pVtrain": [
+"Rain. It falls from the clouds.",
+"af_heart",
+0.88,
+1
+],
+"pVttrain": [
+"Train. Choo choo! It runs on tracks.",
+"af_heart",
+0.88,
+1
+],
+"pVttail": [
+"Tail. A dog wags it.",
+"af_heart",
+0.88,
+1
+],
+"pVtpaint": [
+"Paint. You use it with a brush.",
+"af_heart",
+0.88,
+1
+],
+"pVtsail": [
+"Sail. The wind blows it on a boat.",
+"af_heart",
+0.88,
+1
+],
+"pVtnail": [
+"Nail. You hit it with a hammer.",
+"af_heart",
+0.88,
+1
+],
+"pVtchain": [
+"Chain. Lots of metal rings joined up.",
+"af_heart",
+0.88,
+1
+],
+"pVtmail": [
+"Mail. Letters that come to your house.",
+"af_heart",
+0.88,
+1
+],
+"pVtboat": [
+"Boat. It floats on water.",
+"af_heart",
+0.88,
+1
+],
+"pVtgoat": [
+"Goat. It has horns and a beard.",
+"af_heart",
+0.88,
+1
+],
+"pVtroad": [
+"Road. Cars drive on it.",
+"af_heart",
+0.88,
+1
+],
+"pVtcoat": [
+"Coat. You wear it when it is cold.",
+"af_heart",
+0.88,
+1
+],
+"pVtsoap": [
+"Soap. It makes bubbles in the bath.",
+"af_heart",
+0.88,
+1
+],
+"pVttoast": [
+"Toast. Warm, crunchy bread.",
+"af_heart",
+0.88,
+1
+],
+"pVttoad": [
+"Toad. It looks like a bumpy frog.",
+"af_heart",
+0.88,
+1
+],
+"pVtcoach": [
+"Coach. A teacher for sports.",
+"af_heart",
+0.88,
+1
+],
+"pVtleaf": [
+"Leaf. It grows on a tree.",
+"af_heart",
+0.88,
+1
+],
+"pVttea": [
+"Tea. A hot drink in a cup.",
+"af_heart",
+0.88,
+1
+],
+"pVtbeach": [
+"Beach. You build sandcastles there.",
+"af_heart",
+0.88,
+1
+],
+"pVtpeach": [
+"Peach. A soft, fuzzy fruit.",
+"af_heart",
+0.88,
+1
+],
+"pVtbeak": [
+"Beak. A bird eats with it.",
+"af_heart",
+0.88,
+1
+],
+"pVtpeanut": [
+"Peanut. An elephant likes to eat it.",
+"af_heart",
+0.88,
+1
+],
+"pVtdream": [
+"Dream. You have one when you sleep.",
+"af_heart",
+0.88,
+1
+],
+"pVtteam": [
+"Team. Friends who play together.",
+"af_heart",
+0.88,
+1
+],
+"pVttree": [
+"Tree. A bird makes a nest in it.",
+"af_heart",
+0.88,
+1
+],
+"pVtsheep": [
+"Sheep. It gives us wool.",
+"af_heart",
+0.88,
+1
+],
+"pVtbee": [
+"Bee. It buzzes and makes honey.",
+"af_heart",
+0.88,
+1
+],
+"pVtfeet": [
+"Feet. You stand on them.",
+"af_heart",
+0.88,
+1
+],
+"pVtgreen": [
+"Green. The color of grass.",
+"af_heart",
+0.88,
+1
+],
+"pVtseed": [
+"Seed. A plant grows from it.",
+"af_heart",
+0.88,
+1
+],
+"pVtjeep": [
+"Jeep. A bumpy kind of car.",
+"af_heart",
+0.88,
+1
+],
+"pVtcheek": [
+"Cheek. The soft side of your face.",
+"af_heart",
+0.88,
+1
+],
+"pVtplay": [
+"Play. You do this with toys.",
+"af_heart",
+0.88,
+1
+],
+"pVtday": [
+"Day. It comes after night.",
+"af_heart",
+0.88,
+1
+],
+"pVttray": [
+"Tray. You carry food on it.",
+"af_heart",
+0.88,
+1
+],
+"pVthay": [
+"Hay. Horses eat it.",
+"af_heart",
+0.88,
+1
+],
+"pVtcrayon": [
+"Crayon. You color with it.",
+"af_heart",
+0.88,
+1
+],
+"pVtbirthday": [
+"Birthday. You get cake and presents.",
+"af_heart",
+0.88,
+1
+],
+"pVtspray": [
+"Spray. Tiny drops of water in the air.",
+"af_heart",
+0.88,
+1
+],
+"pVtsubway": [
+"Subway. A train under the ground.",
+"af_heart",
+0.88,
+1
+],
+"pVtpie": [
+"Pie. You bake it with apples.",
+"af_heart",
+0.88,
+1
+],
+"pVttie": [
+"Tie. You wear it on your neck.",
+"af_heart",
+0.88,
+1
+],
+"pVtfries": [
+"Fries. Long, hot potato sticks.",
+"af_heart",
+0.88,
+1
+],
+"pVtflies": [
+"Flies. Bugs with two wings.",
+"af_heart",
+0.88,
+1
+],
+"pVtlie": [
+"Lie. Not the truth.",
+"af_heart",
+0.88,
+1
+],
+"pVtcries": [
+"Cries. What a sad baby does.",
+"af_heart",
+0.88,
+1
+],
+"pVtmagpie": [
+"Magpie. A black and white bird.",
+"af_heart",
+0.88,
+1
+],
+"pVtblue": [
+"Blue. The color of the sky.",
+"af_heart",
+0.88,
+1
+],
+"pVtclue": [
+"Clue. A detective looks for one.",
+"af_heart",
+0.88,
+1
+],
+"pVttrue": [
+"True. Not false.",
+"af_heart",
+0.88,
+1
+],
+"pVtstatue": [
+"Statue. A person made of stone.",
+"af_heart",
+0.88,
+1
+],
+"pVtrescue": [
+"Rescue. Save somebody.",
+"af_heart",
+0.88,
+1
+],
+"pVttissue": [
+"Tissue. You wipe your nose with it.",
+"af_heart",
+0.88,
+1
+],
+"pVtargue": [
+"Argue. Talk in an angry way.",
+"af_heart",
+0.88,
+1
+],
+"pVtbarbecue": [
+"Barbecue. You cook on it outside.",
+"af_heart",
+0.88,
+1
+],
+"pVtfruit": [
+"Fruit. Apples and bananas are this.",
+"af_heart",
+0.88,
+1
+],
+"pVtjuice": [
+"Juice. You can make it from oranges.",
+"af_heart",
+0.88,
+1
+],
+"pVtsuit": [
+"Suit. A jacket and trousers that match.",
+"af_heart",
+0.88,
+1
+],
+"pVtcruise": [
+"Cruise. A holiday on a big ship.",
+"af_heart",
+0.88,
+1
+],
+"pVtbruise": [
+"Bruise. A purple mark when you bump your knee.",
+"af_heart",
+0.88,
+1
+],
+"pVtsuitcase": [
+"Suitcase. You pack your clothes in it.",
+"af_heart",
+0.88,
+1
+],
+"pVtchew": [
+"Chew. You do this with your teeth.",
+"af_heart",
+0.88,
+1
+],
+"pVtnew": [
+"New. Not old.",
+"af_heart",
+0.88,
+1
+],
+"pVtfew": [
+"Few. Not many.",
+"af_heart",
+0.88,
+1
+],
+"pVtscrew": [
+"Screw. You turn it round and round.",
+"af_heart",
+0.88,
+1
+],
+"pVtstew": [
+"Stew. A warm bowl of meat and vegetables.",
+"af_heart",
+0.88,
+1
+],
+"pVtflew": [
+"Flew. The bird did this yesterday.",
+"af_heart",
+0.88,
+1
+],
+"pVtgrew": [
+"Grew. The plant got bigger.",
+"af_heart",
+0.88,
+1
+],
+"pVtthrew": [
+"Threw. She did this with the ball.",
+"af_heart",
+0.88,
+1
+],
+"pVtmoon": [
+"Moon. It glows in the night sky.",
+"af_heart",
+0.88,
+1
+],
+"pVtzoo": [
+"Zoo. Lions and monkeys live there.",
+"af_heart",
+0.88,
+1
+],
+"pVtballoon": [
+"Balloon. It pops if you poke it.",
+"af_heart",
+0.88,
+1
+],
+"pVtboot": [
+"Boot. You wear it in the mud.",
+"af_heart",
+0.88,
+1
+],
+"pVtroof": [
+"Roof. The top of a house.",
+"af_heart",
+0.88,
+1
+],
+"pVtbroom": [
+"Broom. You sweep with it.",
+"af_heart",
+0.88,
+1
+],
+"pVtpool": [
+"Pool. You swim in it.",
+"af_heart",
+0.88,
+1
+],
+"pVtgoose": [
+"Goose. A big bird that says honk.",
+"af_heart",
+0.88,
+1
+],
+"pVtbook": [
+"Book. You read it.",
+"af_heart",
+0.88,
+1
+],
+"pVtfoot": [
+"Foot. It has five toes.",
+"af_heart",
+0.88,
+1
+],
+"pVtwood": [
+"Wood. It comes from trees.",
+"af_heart",
+0.88,
+1
+],
+"pVtcook": [
+"Cook. Make dinner.",
+"af_heart",
+0.88,
+1
+],
+"pVthook": [
+"Hook. You hang your coat on it.",
+"af_heart",
+0.88,
+1
+],
+"pVtcookie": [
+"Cookie. A sweet, round treat.",
+"af_heart",
+0.88,
+1
+],
+"pVthood": [
+"Hood. The part of a jacket for your head.",
+"af_heart",
+0.88,
+1
+],
+"pVtwool": [
+"Wool. It comes from sheep.",
+"af_heart",
+0.88,
+1
+],
+"pVtwindow": [
+"Window. You look out of it.",
+"af_heart",
+0.88,
+1
+],
+"pVtpillow": [
+"Pillow. You put your head on it.",
+"af_heart",
+0.88,
+1
+],
+"pVtyellow": [
+"Yellow. The color of a banana.",
+"af_heart",
+0.88,
+1
+],
+"pVtrainbow": [
+"Rainbow. It has seven colors.",
+"af_heart",
+0.88,
+1
+],
+"pVtcrow": [
+"Crow. A black bird that says caw.",
+"af_heart",
+0.88,
+1
+],
+"pVtelbow": [
+"Elbow. Your arm bends here.",
+"af_heart",
+0.88,
+1
+],
+"pVtshadow": [
+"Shadow. It follows you in the sun.",
+"af_heart",
+0.88,
+1
+],
+"pVtarrow": [
+"Arrow. It points the way.",
+"af_heart",
+0.88,
+1
+],
+"pDpsauce": [
+"Sauce. You dip your food in it.",
+"af_heart",
+0.88,
+1
+],
+"pDpastronaut": [
+"Astronaut. This person flies into space.",
+"af_heart",
+0.88,
+1
+],
+"pDpauthor": [
+"Author. This person writes books.",
+"af_heart",
+0.88,
+1
+],
+"pDpautumn": [
+"Autumn. Leaves turn red and fall down.",
+"af_heart",
+0.88,
+1
+],
+"pDplaundry": [
+"Laundry. Clothes that need a wash.",
+"af_heart",
+0.88,
+1
+],
+"pDplaunch": [
+"Launch. Send a rocket up.",
+"af_heart",
+0.88,
+1
+],
+"pDphaunted": [
+"Haunted. A house with ghosts.",
+"af_heart",
+0.88,
+1
+],
+"pDpdinosaur": [
+"Dinosaur. It lived long, long ago.",
+"af_heart",
+0.88,
+1
+],
+"pDppaw": [
+"Paw. It is a cat's foot.",
+"af_heart",
+0.88,
+1
+],
+"pDpstraw": [
+"Straw. You sip your drink with it.",
+"af_heart",
+0.88,
+1
+],
+"pDpsaw": [
+"Saw. It cuts wood.",
+"af_heart",
+0.88,
+1
+],
+"pDpclaw": [
+"Claw. A crab pinches with it.",
+"af_heart",
+0.88,
+1
+],
+"pDpdraw": [
+"Draw. Make a picture.",
+"af_heart",
+0.88,
+1
+],
+"pDpjaw": [
+"Jaw. It moves when you chew.",
+"af_heart",
+0.88,
+1
+],
+"pDpyawn": [
+"Yawn. You do this when you are sleepy.",
+"af_heart",
+0.88,
+1
+],
+"pDpcrawl": [
+"Crawl. Babies do this before they walk.",
+"af_heart",
+0.88,
+1
+],
+"pDpcoin": [
+"Coin. It is round, and it is money.",
+"af_heart",
+0.88,
+1
+],
+"pDpsoil": [
+"Soil. Plants grow in it.",
+"af_heart",
+0.88,
+1
+],
+"pDpoil": [
+"Oil. You cook with it.",
+"af_heart",
+0.88,
+1
+],
+"pDpboil": [
+"Boil. Make water very hot.",
+"af_heart",
+0.88,
+1
+],
+"pDppoint": [
+"Point. Do this with your finger.",
+"af_heart",
+0.88,
+1
+],
+"pDpnoise": [
+"Noise. A loud sound.",
+"af_heart",
+0.88,
+1
+],
+"pDpfoil": [
+"Foil. Shiny paper for food.",
+"af_heart",
+0.88,
+1
+],
+"pDptoilet": [
+"Toilet. You flush it.",
+"af_heart",
+0.88,
+1
+],
+"pDptoy": [
+"Toy. You play with it.",
+"af_heart",
+0.88,
+1
+],
+"pDpboy": [
+"Boy. He is not a girl.",
+"af_heart",
+0.88,
+1
+],
+"pDpjoy": [
+"Joy. A big, happy feeling.",
+"af_heart",
+0.88,
+1
+],
+"pDpcowboy": [
+"Cowboy. He rides a horse and wears a hat.",
+"af_heart",
+0.88,
+1
+],
+"pDpenjoy": [
+"Enjoy. Like something a lot.",
+"af_heart",
+0.88,
+1
+],
+"pDpannoy": [
+"Annoy. Make somebody a bit angry.",
+"af_heart",
+0.88,
+1
+],
+"pDpdestroy": [
+"Destroy. Break something to bits.",
+"af_heart",
+0.88,
+1
+],
+"pDphouse": [
+"House. You live in it.",
+"af_heart",
+0.88,
+1
+],
+"pDpmouse": [
+"Mouse. It is tiny and says squeak.",
+"af_heart",
+0.88,
+1
+],
+"pDpround": [
+"Round. The shape of a ball.",
+"af_heart",
+0.88,
+1
+],
+"pDploud": [
+"Loud. Not quiet.",
+"af_heart",
+0.88,
+1
+],
+"pDpshout": [
+"Shout. Talk in a very big voice.",
+"af_heart",
+0.88,
+1
+],
+"pDpcount": [
+"Count. Say one, two, three.",
+"af_heart",
+0.88,
+1
+],
+"pDpcouch": [
+"Couch. A long, soft seat.",
+"af_heart",
+0.88,
+1
+],
+"pDpmountain": [
+"Mountain. A very, very big hill.",
+"af_heart",
+0.88,
+1
+],
+"pDpcow": [
+"Cow. It gives us milk.",
+"af_heart",
+0.88,
+1
+],
+"pDpowl": [
+"Owl. This bird is awake at night.",
+"af_heart",
+0.88,
+1
+],
+"pDpdown": [
+"Down. Not up.",
+"af_heart",
+0.88,
+1
+],
+"pDptown": [
+"Town. It has shops and houses.",
+"af_heart",
+0.88,
+1
+],
+"pDpcrown": [
+"Crown. A king wears it.",
+"af_heart",
+0.88,
+1
+],
+"pDpbrown": [
+"Brown. The color of chocolate.",
+"af_heart",
+0.88,
+1
+],
+"pDptowel": [
+"Towel. You dry yourself with it.",
+"af_heart",
+0.88,
+1
+],
+"pDpshower": [
+"Shower. You wash standing up in it.",
+"af_heart",
+0.88,
+1
+],
+"pSpbell": [
+"Bell. Ding dong! You ring it.",
+"af_heart",
+0.88,
+1
+],
+"pSpkiss": [
+"Kiss. Mwah! You give one on the cheek.",
+"af_heart",
+0.88,
+1
+],
+"pSphill": [
+"Hill. Jack and Jill went up it.",
+"af_heart",
+0.88,
+1
+],
+"pSpdress": [
+"Dress. You can wear it to a party.",
+"af_heart",
+0.88,
+1
+],
+"pSpbuzz": [
+"Buzz. A bee says this.",
+"af_heart",
+0.88,
+1
+],
+"pSppuff": [
+"Puff. A little bit of smoke or air.",
+"af_heart",
+0.88,
+1
+],
+"pSpcliff": [
+"Cliff. A very steep rock by the sea.",
+"af_heart",
+0.88,
+1
+],
+"pSpdoll": [
+"Doll. You can dress her up.",
+"af_heart",
+0.88,
+1
+],
+"pSpchess": [
+"Chess. A game with a king and a queen.",
+"af_heart",
+0.88,
+1
+],
+"pSpmess": [
+"Mess. You have to tidy it up.",
+"af_heart",
+0.88,
+1
+],
+"pSpcat": [
+"Cat. It says meow.",
+"af_heart",
+0.88,
+1
+],
+"pSpcup": [
+"Cup. You drink from it.",
+"af_heart",
+0.88,
+1
+],
+"pSpcake": [
+"Cake. You eat it on your birthday.",
+"af_heart",
+0.88,
+1
+],
+"pSpcamel": [
+"Camel. It has a hump.",
+"af_heart",
+0.88,
+1
+],
+"pSpcar": [
+"Car. You ride in it.",
+"af_heart",
+0.88,
+1
+],
+"pSpcorn": [
+"Corn. It is yellow, and it can pop.",
+"af_heart",
+0.88,
+1
+],
+"pSpcut": [
+"Cut. Do this with scissors.",
+"af_heart",
+0.88,
+1
+],
+"pSpcomb": [
+"Comb. You do your hair with it.",
+"af_heart",
+0.88,
+1
+],
+"pSpkitten": [
+"Kitten. It is a baby cat.",
+"af_heart",
+0.88,
+1
+],
+"pSpking": [
+"King. He wears a crown.",
+"af_heart",
+0.88,
+1
+],
+"pSpkey": [
+"Key. It opens a lock.",
+"af_heart",
+0.88,
+1
+],
+"pSpkite": [
+"Kite. It flies on a string.",
+"af_heart",
+0.88,
+1
+],
+"pSpkid": [
+"Kid. Another word for child.",
+"af_heart",
+0.88,
+1
+],
+"pSpkettle": [
+"Kettle. It makes water hot.",
+"af_heart",
+0.88,
+1
+],
+"pSpkitchen": [
+"Kitchen. We cook dinner there.",
+"af_heart",
+0.88,
+1
+],
+"pSptruck": [
+"Truck. It is bigger than a car.",
+"af_heart",
+0.88,
+1
+],
+"pSplock": [
+"Lock. You open it with a key.",
+"af_heart",
+0.88,
+1
+],
+"pSpback": [
+"Back. Not the front.",
+"af_heart",
+0.88,
+1
+],
+"pSpstick": [
+"Stick. A dog likes to fetch it.",
+"af_heart",
+0.88,
+1
+],
+"pSpneck": [
+"Neck. A giraffe has a very long one.",
+"af_heart",
+0.88,
+1
+],
+"pSpduck": [
+"Duck. It says quack.",
+"af_heart",
+0.88,
+1
+],
+"pSpsock": [
+"Sock. You wear it on your foot.",
+"af_heart",
+0.88,
+1
+],
+"pSpclock": [
+"Clock. Tick tock!",
+"af_heart",
+0.88,
+1
+],
+"pSpmilk": [
+"Milk. It is white, and you drink it.",
+"af_heart",
+0.88,
+1
+],
+"pSppark": [
+"Park. You play on the swings there.",
+"af_heart",
+0.88,
+1
+],
+"pSpfork": [
+"Fork. You eat noodles with it.",
+"af_heart",
+0.88,
+1
+],
+"pSpshark": [
+"Shark. A big fish with sharp teeth.",
+"af_heart",
+0.88,
+1
+],
+"pSpbank": [
+"Bank. You keep money there.",
+"af_heart",
+0.88,
+1
+],
+"pSpdesk": [
+"Desk. You sit at it to write.",
+"af_heart",
+0.88,
+1
+],
+"pSpmask": [
+"Mask. You wear it on your face.",
+"af_heart",
+0.88,
+1
+],
+"pSpweek": [
+"Week. It has seven days.",
+"af_heart",
+0.88,
+1
+],
+"y_bl": [
+"B and L. You can hear both sounds.",
+"af_heart",
+0.95,
+1
+],
+"y_cl": [
+"C and L. You can hear both sounds.",
+"af_heart",
+0.95,
+1
+],
+"y_fl": [
+"F and L. You can hear both sounds.",
+"af_heart",
+0.95,
+1
+],
+"y_gl": [
+"G and L. You can hear both sounds.",
+"af_heart",
+0.95,
+1
+],
+"y_pl": [
+"P and L. You can hear both sounds.",
+"af_heart",
+0.95,
+1
+],
+"y_sl": [
+"S and L. You can hear both sounds.",
+"af_heart",
+0.95,
+1
+],
+"y_sc": [
+"S and C. You can hear both sounds.",
+"af_heart",
+0.95,
+1
+],
+"y_sm": [
+"S and M. You can hear both sounds.",
+"af_heart",
+0.95,
+1
+],
+"y_sn": [
+"S and N. You can hear both sounds.",
+"af_heart",
+0.95,
+1
+],
+"y_sp": [
+"S and P. You can hear both sounds.",
+"af_heart",
+0.95,
+1
+],
+"y_st": [
+"S and T. You can hear both sounds.",
+"af_heart",
+0.95,
+1
+],
+"y_sw": [
+"S and W. You can hear both sounds.",
+"af_heart",
+0.95,
+1
+],
+"y_ch": [
+"C and H work together to make one sound.",
+"af_heart",
+0.95,
+1
+],
+"y_sh": [
+"S and H work together to make one sound.",
+"af_heart",
+0.95,
+1
+],
+"y_ph": [
+"P and H together sound like the letter F.",
+"af_heart",
+0.95,
+1
+],
+"y_th": [
+"T and H work together. This one is quiet, like in thumb.",
+"af_heart",
+0.95,
+1
+],
+"y_th2": [
+"T and H work together. This one buzzes, like in mother.",
+"af_heart",
+0.95,
+1
+],
+"y_wh": [
+"W and H work together to make one sound.",
+"af_heart",
+0.95,
+1
+],
+"y_ck": [
+"C K comes right after a short vowel.",
+"af_heart",
+0.95,
+1
+],
+"y_qu": [
+"Q always brings U along.",
+"af_heart",
+0.95,
+1
+],
+"y_ai": [
+"A I usually goes in the middle of a word.",
+"af_heart",
+0.95,
+1
+],
+"y_ay": [
+"A Y usually goes at the end of a word.",
+"af_heart",
+0.95,
+1
+],
+"y_oa": [
+"O A usually goes in the middle of a word.",
+"af_heart",
+0.95,
+1
+],
+"y_ea": [
+"E and A work together. Here they say long E.",
+"af_heart",
+0.95,
+1
+],
+"y_ee": [
+"Two Es work together. They say long E.",
+"af_heart",
+0.95,
+1
+],
+"y_ie": [
+"I and E work together. Here they say long I.",
+"af_heart",
+0.95,
+1
+],
+"y_ue": [
+"U E usually goes at the end of a word.",
+"af_heart",
+0.95,
+1
+],
+"y_ui": [
+"U and I work together, like in fruit.",
+"af_heart",
+0.95,
+1
+],
+"y_ew": [
+"E W usually goes at the end of a word.",
+"af_heart",
+0.95,
+1
+],
+"y_oo": [
+"This double O is long, like in moon.",
+"af_heart",
+0.95,
+1
+],
+"y_oo2": [
+"This double O is short, like in book.",
+"af_heart",
+0.95,
+1
+],
+"y_ow": [
+"O W often goes at the end. Here it says long O.",
+"af_heart",
+0.95,
+1
+],
+"y_au": [
+"A U usually goes inside a word.",
+"af_heart",
+0.95,
+1
+],
+"y_aw": [
+"A W often goes at the end of a word.",
+"af_heart",
+0.95,
+1
+],
+"y_oi": [
+"O I usually goes in the middle of a word.",
+"af_heart",
+0.95,
+1
+],
+"y_oy": [
+"O Y usually goes at the end of a word.",
+"af_heart",
+0.95,
+1
+],
+"y_ou": [
+"O U usually goes in the middle of a word.",
+"af_heart",
+0.95,
+1
+],
+"y_Dpow": [
+"Here, O W sounds like in cow.",
+"af_heart",
+0.95,
+1
+],
+"y_Spfl": [
+"Short vowel, then F, L, S or Z at the end. So we double it.",
+"af_heart",
+0.95,
+1
+],
+"y_Spcc": [
+"We use C before A, O and U.",
+"af_heart",
+0.95,
+1
+],
+"y_Spkk": [
+"We use K before E and I.",
+"af_heart",
+0.95,
+1
+],
+"y_Spck": [
+"After a short vowel, we use C K.",
+"af_heart",
+0.95,
+1
+],
+"y_Spke": [
+"After a long vowel or another consonant, we use just K.",
+"af_heart",
+0.95,
+1
+],
+"fam_n": [
+"Surprise! Look who it is!",
+"af_heart",
+0.95,
 1
 ]
 }

@@ -73,7 +73,7 @@ function squish(e,id){var k=STK[id].photo?'soft':'sq';rem(e,k);void e.offsetWidt
 /* ---------- Winning stickers. Every fifth right answer or find, and every solved mystery. Nothing is ever taken away. ---------- */
 function cleanBook(b){var r={own:{},pg:[[],[],[]],n:0},k,i,j,p;b=b||{};for(k in b.own||{})if(STK[k]&&b.own[k]>0)r.own[k]=Math.min(99,b.own[k]|0);r.n=(b.n|0)%5;for(i=0;i<3;i++){p=(b.pg||[])[i]||[];for(j=0;j<p.length&&j<PAGE;j++)if(p[j]&&r.own[p[j][0]])r.pg[i].push([p[j][0],p[j][1]|0,p[j][2]|0]);}return r;}
 var PAGE=24,won=[],popAt=0;
-SAVE.fam=cleanFam(SAVE.fam);SAVE.seen=SAVE.seen||{};famReady();
+SAVE.fam=cleanFam(SAVE.fam);SAVE.seen=SAVE.seen||{};babySwap();famReady();save();
 (function(){var i,k,b,o=SAVE.stk||[],r=[];for(i=0;i<2;i++){b=cleanBook(o[i]);if(!o[i]){b.own={fB:1,fF:1,gK:1};for(k in SAVE.got)if(STK['f'+k])b.own['f'+k]=1;}r.push(b);}SAVE.stk=r;})();
 function me(){return kids().length>1?turn%2:0;}
 function draw1(i,k){var own=SAVE.stk[i].own,a=[],b=[],r=[],x;for(x in STK){if(STK[x].photo)continue;if(STK[x].rare){r.push(x);continue;}if(x.charAt(0)=='f'&&!SAVE.got[x.charAt(1)])continue;(own[x]?b:a).push(x);}
@@ -124,7 +124,9 @@ function grab(id,from,el){var h=$('album'),p=from<0?null:SAVE.stk[bk.kid].pg[bk.
 function homeStickers(b){var a=[],i,k,j=me(),o;for(i=0;i<2&&!a.length;i++){o=SAVE.stk[(j+i)%2].own;for(k in o)if(STK[k])a.unshift(k);}for(i=0;i<3&&i<a.length;i++){var c=sticker(a[i],112,b,'tile');c.style.left=(4+i*90)+'px';c.style.top=(62+(i%2)*18)+'px';}}
 
 /* ---------- Family surprises. The photos and labels come only from the locked pack on this device. ---------- */
-function cleanFam(a){var r=[],i,f;for(i=0;a&&i<a.length&&i<8;i++){f=a[i]||{};if(/^[mdbgf]$/.test(f.k)&&goodPhoto(f.p))r.push({k:f.k,n:String(f.n||'').slice(0,20),p:f.p});}return r;}
+function cleanFam(a){var r=[],i,f;for(i=0;a&&i<a.length&&i<8;i++){f=a[i]||{};if(/^[mdbgfn]$/.test(f.k)&&goodPhoto(f.p))r.push({k:f.k,n:String(f.n||'').slice(0,20),p:f.p});}return r;}
+/* A child's baby photo becomes the player photo. The photo it replaces takes the baby's place as a surprise. Matched by name, so nothing is mixed up. */
+function babySwap(){var i,j,f,k,p;for(i=0;i<SAVE.kids.length;i++){k=SAVE.kids[i];for(j=0;j<SAVE.fam.length;j++){f=SAVE.fam[j];if(k.name&&k.photo&&f.k=='b'&&f.n.toLowerCase().slice(-k.name.length-1)==' '+k.name.toLowerCase()){p=k.photo;k.photo=f.p;f.p=p;f.k='n';f.n=k.name;SAVE.seen[j]=0;}}}}
 function famReady(){var i,f,id;for(i=0;i<SAVE.fam.length;i++){f=SAVE.fam[i];id='y'+i;delete SHOP[id];if(f.k!='f')STK[id]={n:f.n,t:'glitter',rare:1,photo:f.p};}}
 /* The first surprise comes before the second or third round after unlocking, then about one round in four */
 function famTime(){var i,n=0,w;for(i=0;i<SAVE.fam.length;i++)if(SAVE.fam[i].k!='f')n++;if(!n)return false;w=typeof SAVE.famW=='number'?SAVE.famW:1+rnd(2);if(w>0){SAVE.famW=w-1;save();return false;}SAVE.famW=3+rnd(3);save();return true;}
@@ -133,7 +135,7 @@ function parents(){var m=famOf('m'),d=famOf('d');return m>=0&&d>=0&&SAVE.seen[m]
 function img(src,cls,par){var i=document.createElement('img');i.alt='';i.className=cls;i.src=src;par.appendChild(i);return i;}
 function famFrame(p){var f=famOf('f');if(f<0||!parents())return;var d=mk('fram','',p);img(SAVE.fam[f].p,'',d);}
 /* Something rustles where nobody should be */
-function famHide(){var a=[],i,w,s,rank='mdgb';for(i=0;i<SAVE.fam.length;i++)if(SAVE.fam[i].k!='f')a.push(i);if(a.length>1)a=a.filter(function(i){return i!==SAVE.famL;});a=mix(a).sort(function(x,y){function v(i){return SAVE.seen[i]?9:rank.indexOf(SAVE.fam[i].k);}return v(x)-v(y);});if(SAVE.seen[a[0]])a=mix(a);w=a[0];SAVE.famL=w;i=rnd(8);s=spots[i];busy=true;clue(T('Shh! What was that?'));
+function famHide(){var a=[],i,w,s,rank='mdgbn';for(i=0;i<SAVE.fam.length;i++)if(SAVE.fam[i].k!='f')a.push(i);if(a.length>1)a=a.filter(function(i){return i!==SAVE.famL;});a=mix(a).sort(function(x,y){function v(i){return SAVE.seen[i]?9:rank.indexOf(SAVE.fam[i].k);}return v(x)-v(y);});if(SAVE.seen[a[0]])a=mix(a);w=a[0];SAVE.famL=w;i=rnd(8);s=spots[i];busy=true;clue(T('Shh! What was that?'));
  again=function(){say(['shh']);add(s.el,'wig');setTimeout(function(){rem(s.el,'wig');},520);};
  again();after(900,function(){add(s.el,'wig');});after(1500,function(){rem(s.el,'wig');target=i;mode='peek';busy=false;clue(T('Who is hiding there?'));first();});
  MISSION.hit=function(j){busy=true;mode='';var f=SAVE.fam[w],had=parents();s.cr.innerHTML='';img(f.p,'peek',s.cr);add(s.el,'pop');sfx('pop');after(900,function(){famCard(f,w,function(){SAVE.seen[w]=1;save();var both=!had&&parents()&&famOf('f')>=0;function end(){var o=SAVE.stk[1-me()].own,d=duo();if(d)o['y'+w]=(o['y'+w]||0)+1;d=d?say(['surp']):0;after(Math.max(d,give(me(),'',true,'y'+w))+200,function(){mission();});}if(both)famCard(SAVE.fam[famOf('f')],-1,end);else end();});});};}
