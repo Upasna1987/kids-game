@@ -1,69 +1,57 @@
 
-/* ---------- Stickers: our own friends in five textures. Each is drawn once to a small canvas, so moving it is cheap. ---------- */
-function crown(c,g){return P('M28 40 L22 8 L42 24 L60 0 L78 24 L98 8 L92 40z',c)+R(28,34,64,12,5,g)+C(22,8,5,g)+C(60,1,6,g)+C(98,8,5,g)+C(44,40,3.5,'#fff')+C(60,40,4.5,'#19c3c9')+C(76,40,3.5,'#fff');}
-function tiara(c){return L('M24 44 Q60 10 96 44',c,8)+flower(60,18,c,8)+C(38,31,5,'#fff')+C(82,31,5,'#fff');}
-function onHead(k,s){var w=WEAR[k];return G('translate('+(w[0]-13*w[2])+' '+(w[1]-6-14*w[2])+') scale('+w[2]*1.22+')',s);}
-function cape(c){return P('M28 44 Q60 30 92 44 L118 112 Q104 122 92 114 Q76 124 60 115 Q44 124 28 114 Q16 122 2 112z',c)+L('M3 111 Q16 121 28 113 Q44 123 60 114 Q76 123 92 113 Q104 121 117 111','#fff',6);}
-function clasp(c){return L('M36 74 Q60 90 84 74','#ffd21f',4)+C(60,82,7,c)+C(60,82,3,'#fff');}
-function gown(a,b){var i,s=P('M30 84 Q60 72 90 84 L116 114 Q106 124 95 116 Q84 126 72 118 Q60 126 48 118 Q36 126 25 116 Q14 124 4 114z',a);for(i=0;i<3;i++)s+=L('M'+(40+i*20)+' 86 L'+(26+i*34)+' 112',b,4);return s+P('M60 84 L44 76 V92z M60 84 L76 76 V92z',b)+C(60,84,5,'#fff')+C(20,106,3,'#fff')+C(44,108,3,'#fff')+C(76,108,3,'#fff')+C(100,106,3,'#fff');}
-function wand(c){return L('M112 96 L104 60','#8a5a34',5)+star(102,48,17,c)+C(102,49,4,'#fff');}
-function shield(){return P('M84 72 H116 V94 Q114 110 100 118 Q86 110 84 94z','#19a7ce')+P('M88 76 H100 V113 Q89 106 88 94z','#8fdcf5')+star(100,93,9,'#ffd21f');}
+/* ---------- Stickers: our own friends as soft 3D pictures. Each is drawn once to a small canvas, so moving it is cheap. ---------- */
 function castle(a,b,c){return R(8,52,28,64,3,a)+R(84,52,28,64,3,a)+R(30,66,60,50,0,b)+R(42,30,36,50,3,a)+P('M4 54 L22 22 L40 54z M80 54 L98 22 L116 54z',c)+P('M36 34 L60 0 L84 34z',c)+P('M30 66 h10 v-8 h10 v8 h20 v-8 h10 v8 h10 v10 H30z',b)+P('M48 116 V96 Q48 82 60 82 Q72 82 72 96 V116z','#5b3fa8')+C(68,102,2.5,'#ffd21f')+C(60,50,9,'#ffe3b3')+C(57,47,1.8,'#a5532a')+C(63,47,1.8,'#a5532a')+C(57,53,1.8,'#a5532a')+C(63,53,1.8,'#a5532a')+R(17,70,10,16,5,'#fff0b8')+R(93,70,10,16,5,'#fff0b8')+S('M12 108 H32 M88 108 H108 M42 76 H78');}
-function royal(k,back,front){return function(){return back+CAST[k].d()+front+(royal.top[k]?onHead(k,royal.top[k]):'');};}
-royal.top={B:crown('#ffc629','#ff9f1c'),M:crown('#ff86ba','#f0569a'),N:crown('#ffc629','#ff9f1c'),L:tiara('#f0569a'),F:tiara('#8b3fc9'),P:tiara('#ffc629'),D:tiara('#ffc629'),Z:crown('#8fdcf5','#19a7ce')};
-/* A power picture: the friend in front of its own element */
-function burst(k,back,m){return function(){var i,s=back,p=[[-8,-8],[90,-10],[-12,72],[92,74]];s+=G('translate(12 12) scale(.8)',CAST[k].d());for(i=0;i<4;i++)s+=G('translate('+p[i][0]+' '+p[i][1]+') scale('+(m||.9)+')',TR[k](i));return s;};}
-function ring(n,r,f){var i,a,s='';for(i=0;i<n;i++){a=i*6.2832/n;s+=G('translate('+(60+r*Math.cos(a)).toFixed(1)+' '+(60+r*Math.sin(a)).toFixed(1)+') rotate('+(a*57.296+90).toFixed(0)+')',f(i));}return s;}
+/* The pictures are our own 3D models, made with models/book.py and models/mkstick.py and kept in stick3d.json. t is how it sounds and feels. */
 var STK={
-fB:{n:'Button',t:'puffy'},fS:{n:'Sock',t:'jelly'},fL:{n:'Lumi',t:'foil'},fT:{n:'Tuffet',t:'fuzzy'},fM:{n:'Mop',t:'fuzzy'},fF:{n:'Fluff',t:'puffy'},fN:{n:'Nib',t:'jelly'},fZ:{n:'Zippy',t:'glitter'},fP:{n:'Pip',t:'foil'},fC:{n:'Cobble',t:'glitter'},fD:{n:'Dumdum',t:'fuzzy'},
-rB:{n:'Queen Button',t:'puffy',a:royal('B',cape('#8b3fc9'),clasp('#8b3fc9'))},
-rL:{n:'Princess Lumi',t:'glitter',a:royal('L','',gown('#ff86ba','#e84f8a')+wand('#ffd21f'))},
-rF:{n:'Princess Fluff',t:'puffy',a:royal('F','',gown('#b9a4ff','#8b3fc9')+wand('#ff86ba'))},
-rP:{n:'Princess Pip',t:'glitter',a:royal('P','',gown('#ffd45e','#ff9f1c'))},
-rZ:{n:'Princess Zippy',t:'jelly',a:royal('Z','',gown('#7be0d2','#0fa3a3')+wand('#ffd21f'))},
-rM:{n:'Queen Mop',t:'fuzzy',a:royal('M',cape('#e84f8a'),clasp('#e84f8a'))},
-rN:{n:'King Nib',t:'foil',a:royal('N',cape('#e8412f'),clasp('#e8412f'))},
-rC:{n:'Sir Cobble',t:'puffy',a:royal('C',cape('#2c6bed'),shield())},
-rD:{n:'Princess Dumdum',t:'glitter',a:royal('D','',gown('#ffd45e','#f0569a')+wand('#6fce4a'))},
-gC:{n:'Castle',t:'puffy',a:function(){return castle('#ff9ec4','#ffd3e6','#8b3fc9');}},
-gK:{n:'Crown',t:'foil',a:function(){return G('translate(0 26) scale(1 1.7)',crown('#ffc629','#ff9f1c'));}},
-gW:{n:'Magic wand',t:'glitter',a:function(){return L('M44 112 L64 62','#8b3fc9',10)+P('M58 78 q-26 -8 -30 14 q18 4 30 -14z M58 78 q18 16 34 2 q-12 -16 -34 -2z','#f0569a')+star(70,40,38,'#ffd21f')+C(70,42,9,'#fff');}},
-gG:{n:'Heart gem',t:'jelly',a:function(){return P('M60 112 Q4 72 8 38 Q18 2 60 30 Q102 2 112 38 Q116 72 60 112z','#f0569a')+P('M60 112 L34 46 L60 30 L86 46z','#ff86ba')+P('M34 46 L8 40 Q16 12 38 18 L60 30z','#ffb3d3')+L('M34 46 H86 L60 112z','#fff',2.5);}},
-pL:{n:'Sunny Lumi',t:'foil',a:burst('L',ring(12,46,function(i){return P('M-11 8 L0 -20 L11 8z',i%2?'#ffd21f':'#ff9f1c');})+C(60,60,48,'#ffe98a'))},
-pT:{n:'Bloomy Tuffet',t:'fuzzy',a:burst('T',ring(8,42,function(i){return E(0,0,19,24,i%2?'#ff8fb8':'#ffd3e6');})+C(60,60,44,'#fff0b8'))},
-pF:{n:'Snowy Fluff',t:'glitter',a:burst('F',ring(6,30,function(){return L('M0 30 V-32 M-11 -26 L0 -14 L11 -26','#4c93c4',8);})+C(60,60,42,'#cdeeff'))},
-pN:{n:'Splashy Nib',t:'jelly',a:burst('N',P('M60 -12 Q118 52 114 78 Q106 124 60 124 Q14 124 6 78 Q2 52 60 -12z','#8fdcf5'))},
-pP:{n:'Windy Pip',t:'puffy',a:burst('P',C(60,60,56,'#d6fbf3')+L('M14 40 Q60 0 100 34 M8 66 Q20 110 70 112 M112 56 Q116 92 88 106','#36c2a4',7))},
-pC:{n:'Rocky Cobble',t:'puffy',a:burst('C',P('M4 70 L18 24 L52 2 L94 14 L118 58 L106 104 L60 122 L18 108z','#e9bd84')+P('M4 70 L18 24 L46 46 L34 90z M94 14 L118 58 L90 60z','#d9a05a'))},
-pD:{n:'Crayon Dumdum',t:'fuzzy',a:burst('D',P('M2 24 L30 8 L34 20 L70 0 L72 14 L112 4 L98 34 L120 50 L104 66 L122 92 L96 96 L98 120 L66 108 L44 124 L36 106 L4 112 L16 84 L-4 66 L14 48z','#ffe98a'))},
-xC:{n:'Rainbow Castle',t:'foil',rare:1,a:function(){var i,c=['#e0302b','#ff8a1f','#ffd21f','#35a24a','#2c6bed'],s='';for(i=0;i<5;i++)s+=L('M'+(-4+i*7)+' 74 A'+(64-i*7)+' '+(64-i*7)+' 0 0 1 '+(124-i*7)+' 74',c[i],8);return s+G('translate(18 32) scale(.7)',castle('#8fdcf5','#d6fbf3','#f0569a'));}},
-xB:{n:'Golden Button',t:'glitter',rare:1,tint:'.55 .55 .2 0 .22  .42 .42 .15 0 .1  .1 .1 .05 0 0',a:royal('B',cape('#c98744'),clasp('#fff'))},
-xZ:{n:'Crystal Zippy',t:'jelly',rare:1,tint:'.62 .3 .1 0 -.05  .2 .8 .2 0 -.02  .1 .3 .75 0 .14',a:royal('Z','',gown('#ffffff','#8fdcf5')+wand('#ffffff'))},
-xM:{n:'Moon Queen Mop',t:'foil',rare:1,a:function(){return P('M78 -8 A66 66 0 1 0 122 96 A56 56 0 0 1 78 -8z','#ffe98a')+star(108,18,13,'#ffd21f')+star(116,52,8,'#fff')+G('translate(8 14) scale(.86)',CAST.M.d()+gown('#5b3fa8','#ffd21f')+onHead('M',crown('#ffc629','#ff9f1c')));}}
+fB:{n:'Button',t:'puffy'},
+fS:{n:'Sock',t:'jelly'},
+fL:{n:'Lumi',t:'foil'},
+fT:{n:'Tuffet',t:'puffy'},
+fM:{n:'Mop',t:'jelly'},
+fF:{n:'Fluff',t:'puffy'},
+fN:{n:'Nib',t:'jelly'},
+fZ:{n:'Zippy',t:'glitter'},
+fP:{n:'Pip',t:'foil'},
+fC:{n:'Cobble',t:'glitter'},
+fD:{n:'Dumdum',t:'puffy'},
+rB:{n:'Queen Button',t:'puffy'},
+rL:{n:'Princess Lumi',t:'glitter'},
+rF:{n:'Princess Fluff',t:'puffy'},
+rP:{n:'Princess Pip',t:'glitter'},
+rZ:{n:'Princess Zippy',t:'jelly'},
+rM:{n:'Queen Mop',t:'jelly'},
+rN:{n:'King Nib',t:'foil'},
+rC:{n:'Sir Cobble',t:'puffy'},
+rD:{n:'Princess Dumdum',t:'glitter'},
+gC:{n:'Castle',t:'puffy'},
+gK:{n:'Crown',t:'foil'},
+gW:{n:'Magic wand',t:'glitter'},
+gG:{n:'Heart gem',t:'jelly'},
+pL:{n:'Sunny Lumi',t:'foil'},
+pT:{n:'Bloomy Tuffet',t:'puffy'},
+pF:{n:'Snowy Fluff',t:'glitter'},
+pN:{n:'Splashy Nib',t:'jelly'},
+pP:{n:'Windy Pip',t:'puffy'},
+pC:{n:'Rocky Cobble',t:'puffy'},
+pD:{n:'Crayon Dumdum',t:'jelly'},
+uU:{n:'Rainbow Unicorn',t:'glitter'},
+uD:{n:'Baby Dragon',t:'jelly'},
+uC:{n:'Cupcake Button',t:'puffy'},
+uT:{n:'Teacup Zippy',t:'foil'},
+xC:{n:'Rainbow Castle',t:'foil',rare:1},
+xB:{n:'Golden Button',t:'glitter',rare:1},
+xZ:{n:'Crystal Zippy',t:'jelly',rare:1},
+xM:{n:'Moon Queen Mop',t:'foil',rare:1}
 };
-(function(){for(var k in STK)if(k.charAt(0)=='f')STK[k].a=(function(c){return function(){return CAST[c].d();};})(k.charAt(1));})();
 /* Which friend a sticker belongs to, if any */
-function owner(id){return /^[frp]/.test(id)?id.charAt(1):{xB:'B',xZ:'Z',xM:'M'}[id]||'';}
-function stickerSvg(id){var q=STK[id],t=q.t,a=q.a(),i,s,d='',n=7,sd=id.charCodeAt(0)*31+id.charCodeAt(1)*17;function r(m){sd=(sd*1103+12345)%65521;return sd%m;}
- var tint=q.tint?'<feColorMatrix in="SourceGraphic" values="'+q.tint+'  0 0 0 1 0" result="g"/>':'<feOffset in="SourceGraphic" result="g"/>',
-  fz=t=='fuzzy'?'<feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="4" result="z"/><feDisplacementMap in="g" in2="z" scale="6" xChannelSelector="R" yChannelSelector="G" result="g"/>':'',
-  up={puffy:[6,7,1.05,18],jelly:[8,9,1.5,34],fuzzy:[5,2,.25,6],glitter:[3,3,.6,16],foil:[2,3,.9,14]}[t],
-  f='<filter id="b" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">'+tint+fz+'<feColorMatrix in="g" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="al"/><feGaussianBlur in="al" stdDeviation="'+up[0]*.55+'" result="bl"/><feDiffuseLighting in="bl" surfaceScale="'+up[1]*.7+'" diffuseConstant="1.25" lighting-color="#fff" result="df"><feDistantLight azimuth="235" elevation="56"/></feDiffuseLighting><feComposite in="g" in2="df" operator="arithmetic" k1=".75" k2=".3" result="m"/><feSpecularLighting in="bl" surfaceScale="'+up[1]+'" specularConstant="'+up[2]+'" specularExponent="'+up[3]+'" lighting-color="#fff" result="sp"><feDistantLight azimuth="235" elevation="50"/></feSpecularLighting><feComposite in="sp" in2="al" operator="in" result="sp"/><feComposite in="m" in2="sp" operator="arithmetic" k2="1" k3="'+(t=='fuzzy'?.4:.85)+'" result="l"/><feComposite in="l" in2="al" operator="in"/></filter>',
-  edge=q.rare?'#ffd21f':t=='jelly'?'#e6fbff':'#fff',
-  o='<filter id="o" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="4.2"/><feComponentTransfer result="w"><feFuncA type="linear" slope="18" intercept="-1.6"/></feComponentTransfer><feGaussianBlur in="w" stdDeviation="2.5"/><feOffset dy="3"/><feComponentTransfer result="s"><feFuncA type="linear" slope=".38"/></feComponentTransfer><feFlood flood-color="'+edge+'"/><feComposite in2="w" operator="in" result="e"/><feMerge><feMergeNode in="s"/><feMergeNode in="e"/></feMerge></filter>',
-  w='<filter id="w"><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0"/></filter><mask id="m" maskUnits="userSpaceOnUse" x="-20" y="-20" width="160" height="160"><g filter="url(#w)">'+a+'</g></mask>';
- if(t=='glitter'||q.rare)for(i=0;i<(q.rare&&t!='glitter'?70:190);i++){s=.7+r(16)/10;d+=C(r(150)-15,r(150)-15,s,['#fff','#fff','#fff3b0','#ffc1dc','#c9f1ff'][r(5)],'opacity=".'+(5+r(5))+'"');}
- if(t=='glitter')for(i=0;i<7;i++){var x=r(120),y=r(120),z=4+r(4);d+=P('M'+x+' '+(y-z)+' L'+(x+z*.25)+' '+(y-z*.25)+' L'+(x+z)+' '+y+' L'+(x+z*.25)+' '+(y+z*.25)+' L'+x+' '+(y+z)+' L'+(x-z*.25)+' '+(y+z*.25)+' L'+(x-z)+' '+y+' L'+(x-z*.25)+' '+(y-z*.25)+'z','#fff');}
- if(t=='foil'){d+=R(-20,-20,160,160,0,'url(#rb)','opacity=".2"');for(i=0;i<5;i++)d+=P('M'+(-30+i*36)+' 140 L'+(30+i*36)+' -20 h'+(6+i%2*8)+' L'+(-24+i*36+i%2*8)+' 140z','#fff','opacity=".26"');}
- if(t=='jelly')for(i=0;i<9;i++)d+=C(15+r(90),25+r(85),1.5+r(3),'#fff','opacity=".55"');
- return '<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260" viewBox="-20 -20 160 160"><defs>'+f+o+w+'<linearGradient id="rb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5da2"/><stop offset=".25" stop-color="#ffe14d"/><stop offset=".5" stop-color="#4de3c1"/><stop offset=".75" stop-color="#5aa9ff"/><stop offset="1" stop-color="#c46bff"/></linearGradient></defs><g transform="translate(8 9) scale(.87)"><g filter="url(#o)">'+a+'</g><g filter="url(#b)"'+(t=='jelly'?' opacity=".93"':'')+'>'+a+'</g><g mask="url(#m)">'+d+'</g></g></svg>';}
+function owner(id){return /^[frp]/.test(id)?id.charAt(1):{xB:'B',xZ:'Z',xM:'M',uC:'B',uT:'Z'}[id]||'';}
 /* Drawn one at a time with a short rest between, so a slow TV keeps answering the remote */
 var SHOP={},ART=[];function nextArt(){var f=ART.shift();if(f)f();else nextArt.on=0;}
 /* A canvas with the sticker on it. The first one drawn is kept and copied. */
-function sticker(id,z,par,cls){var c=mk('stk '+(cls||''),'',par,'canvas'),m=SHOP[id];c.width=c.height=z>170?260:200;c.style.width=c.style.height=z+'px';
+function sticker(id,z,par,cls){var c=mk('stk '+(cls||''),'',par,'canvas'),m=SHOP[id];c.width=c.height=z>170?330:200;c.style.width=c.style.height=z+'px';
  function put(){try{c.getContext('2d').drawImage(m.c,0,0,c.width,c.height);}catch(e){}}
- if(m&&m.ok){put();return c;}if(!m){m=SHOP[id]={w:[]};m.c=document.createElement('canvas');m.c.width=m.c.height=260;var i=new Image();
-  i.onload=function(){try{m.c.getContext('2d').drawImage(i,0,0,260,260);}catch(e){}m.ok=1;for(var j=0;j<m.w.length;j++)m.w[j]();m.w=[];setTimeout(nextArt,25);};i.onerror=function(){setTimeout(nextArt,25);};ART.push(function(){i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(stickerSvg(id));});if(!nextArt.on){nextArt.on=1;setTimeout(nextArt,0);}}
+ if(m&&m.ok){put();return c;}if(!m){m=SHOP[id]={w:[]};m.c=document.createElement('canvas');m.c.width=m.c.height=330;var i=new Image();
+  i.onload=function(){try{m.c.getContext('2d').drawImage(i,0,0,330,330);}catch(e){}m.ok=1;for(var j=0;j<m.w.length;j++)m.w[j]();m.w=[];setTimeout(nextArt,25);};i.onerror=function(){setTimeout(nextArt,25);};ART.push(function(){i.src=STICK3D[id];});if(!nextArt.on){nextArt.on=1;setTimeout(nextArt,0);}}
  m.w.push(put);return c;}
 SND.puffy=[[420,160,0,.12,'sine'],[180,520,.12,.2,'sine']];SND.jelly=[[300,170,0,.1,'sine'],[170,340,.1,.1,'sine'],[340,210,.2,.1,'sine'],[210,380,.3,.16,'sine']];SND.fuzzy=[[190,150,0,.16,'sine'],[230,170,.16,.2,'sine']];SND.glitter=[[1568,1568,0,.18,'sine'],[2093,2093,.08,.18,'sine'],[2637,2637,.16,.35,'sine']];SND.foil=[[988,1319,0,.14],[1319,1976,.12,.35,'sine']];
 function nameLine(id){return id.charAt(0)=='f'?'me'+id.charAt(1):'s_'+id;}
