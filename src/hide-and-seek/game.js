@@ -108,7 +108,7 @@ function title(){var t=$('title'),i,s=R(0,0,1280,720,0,'#5b3fa8'),x;
 function home(first){var h=$('home'),i,s;show('home');room=-1;h.innerHTML='';
  s=R(0,0,1280,720,0,'#ff7a59')+E(200,150,150,40,'#ff9a7f')+E(1130,110,130,34,'#ff9a7f')+P('M0 610 Q640 560 1280 610 V720 H0z','#19a78b');
  s+=P('M640 8 L978 236 H302z','#5b3fa8')+P('M640 8 L1000 250 L978 264 L640 40 L302 264 L280 250z','#3a2478')+R(322,236,636,450,0,'#7b5fd0')+R(850,40,46,110,4,'#3a2478')+S('M322 676 H958');
- mk('bg',svg(1280,720,s),h);mk('','Pick a room',h,'h1').style.fontSize='60px';mk('say',(SAVE.gems||0)+' gems so far!',h,'p');
+ mk('bg',svg(1280,720,s),h);mk('','Pick a room',h,'h1');treasure(h);
  var pos=[[470,98,340,134],[336,250,300,204],[644,250,300,204],[336,470,300,204],[985,276,262,194],[1000,64,236,150],[985,484,262,194]],f=null;
  for(i=0;i<7;i++)(function(i){var lock=i==5&&total()<OPEN,r=ROOMS[i],q=pos[i],b=btn('room','',h,q[0],q[1],r.n,function(){if(lock)say(['locked']);else enter(i);}),j,st='';b.style.width=q[2]+'px';b.style.height=q[3]+'px';
   mk('in',svg(1280,720,r.bg(),'preserveAspectRatio="xMidYMid slice"'),b);if(lock){mk('lkd','<div>'+LOCK+'</div>'+(OPEN-total())+' more star'+(OPEN-total()==1?'':'s'),b);return;}
@@ -119,6 +119,20 @@ function home(first){var h=$('home'),i,s;show('home');room=-1;h.innerHTML='';
  b=btn('pill',sndName(),h,44,470,'Sound',function(b){audioOn();SAVE.snd=(SAVE.snd+1)%3;save();setSnd();b.innerHTML=sndName();});b.style.width='230px';
  b=btn('pill','Grown-ups',h,44,556,'Grown-ups',gate);b.style.width='230px';
  corner(h,44,262,0,118);(function(){var a=h.querySelectorAll('.ge'),i;for(i=0;i<a.length;i++)a[i].style.display='none';})();focusOn(f,true);if(first)say(['hello']);}
+/* The treasure tray: ten gems to a row, each row its own color, so tens and ones can be seen. A full hundred becomes one big gem. */
+var GC=[['#19c3c9','#6fe6e4'],['#f0569a','#ffa6cd'],['#ffb52e','#ffe08a'],['#8b5fe0','#c9b1ff'],['#35a24a','#9be3a6'],['#e8412f','#ffa294'],['#3f7ff5','#a9c9ff'],['#ff8a1f','#ffc78f'],['#c43fc0','#f0a5ee'],['#0f8a8f','#7fd3d0']];
+function gemAt(x,y,z,r,o){var c=GC[r%10];return G('translate('+x+' '+y+') scale('+z/48+')',P('M14 4 H34 L45 17 L24 44 L3 17z',c[0])+P('M14 4 L24 17 L34 4z M14 17 H34 L24 44z',c[1]));}
+function gemRows(n,from,z,w){var i,s='';for(i=from;i<n;i++)s+=gemAt((i%10)*w+(i%10>4?w*.35:0),Math.floor(i/10)*z,z,Math.floor(i/10));return s;}
+function treasure(h){var n=SAVE.gems||0,m=n%100,was=Math.min(n,SAVE.gemSeen||0),k=Math.max(0,m-(n-was)),z=Math.min(24,Math.floor(116/Math.max(1,Math.ceil(m/10)))),b=btn('tray','<b>'+n+'</b><span>gem'+(n==1?'':'s')+'</span>',h,28,88,n+' gems. Count them',count10),j,H='';
+ for(j=0;j<Math.min(5,Math.floor(n/100));j++)H+='<i>'+svg(48,48,gemAt(0,0,48,0))+'</i>';if(H)mk('hun',H,b);
+ mk('gr',svg(250,120,gemRows(k,0,z,24)),b);if(!n)mk('nog','Win gems in the rooms!',b);if(m>k)mk('gr drop',svg(250,120,gemRows(m,k,z,24)),b);if(SAVE.gemSeen!==n){SAVE.gemSeen=n;save();if(m>k)after(450,function(){sfx('pop');});}}
+/* A closer look: count the rows in tens, then the ones */
+function count10(){var n=SAVE.gems||0,m=n%100,t=Math.floor(m/10),o=m%10,hu=n-m,z=Math.min(66,Math.floor(400/Math.max(1,Math.ceil(m/10)))),c=card('ask','<h2></h2>'),i,rows=[],b,w=mk('tot','',c),x=(1160-10.35*70)/2-60,at=0;
+ c.firstChild.innerHTML=(hu?hu/100+' hundred'+(hu>100?'s':'')+', ':'')+t+' ten'+(t==1?'':'s')+' and '+o+' one'+(o==1?'':'s');
+ for(i=0;i*10<m;i++){b=mk('grow',svg(740,z,G('translate(0 '+(-i*z)+')',gemRows(Math.min(m,i*10+10),i*10,z,70))),c);b.style.left=x+'px';b.style.top=(116+i*z)+'px';b.style.height=z+'px';rows.push(b);}
+ b=btn('big','Back',c,440,548,'Back to the house',function(){home();});b.style.width='280px';focusOn(b,true);w.innerHTML=String(hu);
+ function next(){if(at>=rows.length)return;var v=Math.min(m,at*10+10);add(rows[at],'lit');pluck(at);w.innerHTML=String(hu+v);at++;var d=VOICE.i['#'+(hu+v)]?say(['#'+(hu+v)]):0;after(Math.max(800,d+150),next);}
+ after(500,next);}
 function sndName(){return['Music on','Voice only','Quiet'][SAVE.snd];}
 
 /* ---------- Friends shelf ---------- */
@@ -344,7 +358,7 @@ function setup(msg,at){at=at||0;var h=$('setup'),i;if(cur!='setup'){show('setup'
  var b=btn('pill','Badge file',h,60,546,'Load badge file',function(){pf.click();});b.style.width='165px';
  b=btn('pill','Practice list',h,240,546,'Practice list',practice);b.style.width='190px';
  b=btn('pill','Unlock photos',h,445,546,'Unlock photos',codepad);b.style.width='205px';
- b=btn('pill','Reset stars',h,665,546,'Reset stars and friends',function(){if(!b2.sure){b2.sure=1;b2.innerHTML='Press again';return;}SAVE.stars=[0,0,0,0,0,0,0];SAVE.got={};SAVE.know={};SAVE.gold={};SAVE.gems=0;SAVE.miss=MISS={};save();b2.innerHTML='Done';});b.style.width='175px';var b2=b;
+ b=btn('pill','Reset stars',h,665,546,'Reset stars and friends',function(){if(!b2.sure){b2.sure=1;b2.innerHTML='Press again';return;}SAVE.stars=[0,0,0,0,0,0,0];SAVE.got={};SAVE.know={};SAVE.gold={};SAVE.gems=0;SAVE.gemSeen=0;SAVE.miss=MISS={};save();b2.innerHTML='Done';});b.style.width='175px';var b2=b;
  b=btn('pill','Cancel',h,850,546,'Cancel',back);b.style.width='150px';b=btn('pill','Save',h,1020,546,'Save',function(){SAVE.kids=cleanKids(draft);if(save())back();else setup('This browser will not save. The names will stay until you close the page.');});b.style.width='200px';b.style.background='#ffd21f';
  var n=mk('','',h,'p');n.id='note';n.appendChild(document.createTextNode(msg||'Names and photos stay on this device. On a TV, press Unlock photos. To test your remote, press its number buttons here.'));if(msg)focusOn(b,true);}
 /* The photo pack is locked with AES-256-GCM. The key comes from a 20 digit code (PBKDF2, 600,000 rounds). */
