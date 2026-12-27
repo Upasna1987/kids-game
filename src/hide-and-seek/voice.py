@@ -1,12 +1,17 @@
-import json,subprocess,os,base64,wave
-L=json.load(open('lines.json'));os.makedirs('/tmp/vo',exist_ok=True)
-out=bytearray();idx={};SR=16000
-for k,t in L.items():
-    open('/tmp/vo/t.txt','w').write(t)
-    r=subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i','flite=textfile=/tmp/vo/t.txt:voice=slt','-af','silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,asetrate=16000*1.07,aresample=16000,atempo=0.9,loudnorm=I=-17','-ar',str(SR),'-ac','1','-f','s16le','-'],capture_output=True)
-    if len(r.stdout)<2000: print('BAD',k,r.stderr[-200:])
-    out+=bytes(int(SR*.12)*2);idx[k]=[round(len(out)/2/SR,3),round(len(r.stdout)/2/SR,3)];out+=r.stdout+bytes(int(SR*.12)*2)
-w=wave.open('/tmp/vo/a.wav','wb');w.setparams((1,2,SR,0,'NONE',''));w.writeframes(bytes(out));w.close()
-subprocess.run(['ffmpeg','-v','error','-y','-i','/tmp/vo/a.wav','-b:a','24k','/tmp/vo/a.mp3'],check=True)
-json.dump({'i':idx,'t':L,'b':base64.b64encode(open('/tmp/vo/a.mp3','rb').read()).decode()},open('voice.json','w'))
-print(len(out)/2/SR,os.path.getsize('/tmp/vo/a.mp3'))
+"""Makes voice.json from lines.json with the open Kokoro-82M voice model (Apache 2.0).
+Needs: pip install kokoro-onnx soundfile, ffmpeg, and KOKORO=<folder with k.onnx and v.bin>.
+Each line is [text, voice, speed, pitch]."""
+import json,os,subprocess,base64,numpy as np
+from kokoro_onnx import Kokoro
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+D=os.environ['KOKORO'];K=Kokoro(D+'/k.onnx',D+'/v.bin');SR=24000;L=json.load(open('lines.json'))
+out=[];idx={};n=0;gap=np.zeros(int(SR*.12),dtype='f4')
+for k,(t,v,sp,p) in L.items():
+    x,_=K.create(t,voice=v,speed=sp/p,lang='en-gb' if v[0]=='b' else 'en-us')
+    if p!=1: x=np.interp(np.arange(0,len(x),p),np.arange(len(x)),x).astype('f4')
+    e=np.where(np.abs(x)>.012)[0];x=x[max(0,e[0]-700):e[-1]+1800];x=x*min(.92/np.abs(x).max(),.115/np.sqrt((x**2).mean()))
+    idx[k]=[round((n+len(gap))/SR,3),round(len(x)/SR,3)];out+=[gap,x,gap];n+=len(x)+2*len(gap)
+a=(np.concatenate(out)*32767).astype('<i2').tobytes()
+m=subprocess.run(['ffmpeg','-v','error','-f','s16le','-ar',str(SR),'-ac','1','-i','-','-b:a','32k','-f','mp3','-'],input=a,capture_output=True,check=True).stdout
+open(os.environ.get('WAV','/tmp/voice.raw'),'wb').write(a)
+json.dump({'i':idx,'b':base64.b64encode(m).decode()},open('voice.json','w'));print(len(L),'lines',round(n/SR),'s',len(m)//1024,'KB')

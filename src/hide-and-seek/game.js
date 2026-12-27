@@ -7,7 +7,7 @@ function rem(e,c){e.className=(' '+e.className+' ').replace(' '+c+' ',' ').repla
 function rnd(n){return Math.floor(Math.random()*n);}
 function mix(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function keys(o){var a=[],k;for(k in o)a.push(k);return a;}
-function btn(cls,html,par,x,y,name,fn){var b=mk('nav '+cls,html,par,'button');b.type='button';b.style.left=x+'px';b.style.top=y+'px';if(name)b.setAttribute('aria-label',name);b.go=fn;b.onclick=function(){focusOn(b);fn(b);};return b;}
+function btn(cls,html,par,x,y,name,fn){var b=mk('nav '+cls,html,par,'button');b.type='button';b.style.left=x+'px';b.style.top=y+'px';if(name)b.setAttribute('aria-label',name);b.go=fn;return b;}
 
 /* ---------- Saved on this device only ---------- */
 var KEY='tuckaway1',SAVE={stars:[0,0,0,0,0],got:{},snd:0,kids:[]};
@@ -23,21 +23,17 @@ function b64(s){var b=atob(s),n=b.length,u=new Uint8Array(n);while(n--)u[n]=b.ch
 function audioOn(){
  if(AC){if(AC.state=='suspended'&&AC.resume)AC.resume();return;}
  var A=window.AudioContext||window.webkitAudioContext;if(!A)return;
- try{AC=new A();vBus=AC.createGain();vBus.connect(AC.destination);mBus=AC.createGain();mBus.connect(AC.destination);setSnd();if(AC.resume)AC.resume();
+ try{try{AC=new A({sampleRate:24000});}catch(x){AC=new A();}vBus=AC.createGain();vBus.connect(AC.destination);mBus=AC.createGain();mBus.connect(AC.destination);setSnd();if(AC.resume)AC.resume();
  AC.decodeAudioData(b64(VOICE.b),function(b){vBuf=b;if(wait){var w=wait;wait=null;say(w);}},function(){});music();}catch(e){}
 }
 function setSnd(){if(!AC)return;mBus.gain.value=SAVE.snd==0?.5:0;vBus.gain.value=SAVE.snd<2?1:0;if(SAVE.snd==2)hush();}
-var wait=null,srcs=[],TV=/TV|Tizen|Web0S|WebOS|BRAVIA|AFT|SMART|Viera|NetCast|HbbTV|CrKey/i.test(navigator.userAgent);
-/* Phones and computers often have a nicer voice built in. Use it only when it is stored on the device. */
-function nice(){if(TV||!window.speechSynthesis||!window.SpeechSynthesisUtterance)return null;var v=speechSynthesis.getVoices(),i,p,w=['Samantha','Karen','Moira','Tessa','Zira','Aria'];
- for(p=0;p<w.length;p++)for(i=0;i<v.length;i++)if(v[i].localService&&v[i].name.indexOf(w[p])>=0&&/^en/.test(v[i].lang))return v[i];return null;}
-function hush(){var i;for(i=0;i<srcs.length;i++)try{srcs[i].stop(0);}catch(e){}srcs=[];try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}}
+var wait=null,srcs=[];
+function hush(){var i;for(i=0;i<srcs.length;i++)try{srcs[i].stop(0);}catch(e){}srcs=[];}
 function say(list){
- var i,t,s,c,len=0,v;for(i=0;i<list.length;i++)len+=(VOICE.i[list[i]]||[0,0])[1]+.06;
+ var i,t,s,c,len=0;for(i=0;i<list.length;i++)len+=(VOICE.i[list[i]]||[0,0])[1]+.06;
  if(!AC||SAVE.snd==2)return len*1000;hush();
- v=nice();if(v){t='';for(i=0;i<list.length;i++)t+=VOICE.t[list[i]]+' ';var u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.88;u.pitch=1.15;speechSynthesis.speak(u);}
- else{if(!vBuf){wait=list;return len*1000;}t=AC.currentTime+.05;for(i=0;i<list.length;i++){c=VOICE.i[list[i]];if(!c)continue;s=AC.createBufferSource();s.buffer=vBuf;s.connect(vBus);s.start(t,Math.max(0,c[0]-.03),c[1]+.1);srcs.push(s);t+=c[1]+.06;}}
- if(SAVE.snd==0){try{mBus.gain.setTargetAtTime(.2,AC.currentTime,.1);mBus.gain.setTargetAtTime(.5,AC.currentTime+len,.5);}catch(e){}}
+ if(!vBuf){wait=list;return len*1000;}t=AC.currentTime+.05;for(i=0;i<list.length;i++){c=VOICE.i[list[i]];if(!c)continue;s=AC.createBufferSource();s.buffer=vBuf;s.connect(vBus);s.start(t,Math.max(0,c[0]-.03),c[1]+.1);srcs.push(s);t+=c[1]+.06;}
+ if(SAVE.snd==0){try{mBus.gain.cancelScheduledValues(AC.currentTime);mBus.gain.setTargetAtTime(.12,AC.currentTime,.08);mBus.gain.setTargetAtTime(.5,AC.currentTime+len,.5);}catch(e){}}
  return len*1000;
 }
 function hz(n){return 220*Math.pow(2,n/12);}
@@ -62,17 +58,27 @@ function move(dx,dy){var a=navs(),i,r,b=null,best=1e9,f,x,y,al,ac,d;if(!foc||a.i
   if(dy){ac=Math.max(0,Math.max(r.left-f.right,f.left-r.right))+ac*.35;}
   if(al<f.height*.25)continue;d=al+ac*(dx?2.6:1.6);if(d<best){best=d;b=a[i];}}
  if(b)focusOn(b);}
-document.addEventListener('keydown',function(e){var k=e.keyCode,n=e.key,inp=document.activeElement&&document.activeElement.type=='text';
+/* Shows which remote button arrived, on the Grown-ups screen */
+function remote(e){var n=$('note');if(cur=='setup'&&n)n.innerHTML='Remote check: this TV sent button '+(e.keyCode>=48&&e.keyCode<=57?'<b>'+(e.keyCode-48)+'</b>, ':'')+'code '+(e.keyCode|0);}
+document.addEventListener('keydown',function(e){var k=e.keyCode,n=e.key,inp=false;
+ remote(e);
+ if(typing){if(k==8){typing.del();e.preventDefault();return;}if((k>=48&&k<=57)||(k>=96&&k<=105)){typing.put(String((k-48)%48));e.preventDefault();return;}if(k>=65&&k<=90&&!e.ctrlKey&&!e.metaKey){typing.put(String.fromCharCode(k));e.preventDefault();return;}if(k==461||k==10009||k==27||n=='GoBack'||n=='BrowserBack'){typing.end();e.preventDefault();return;}}
  if(k==37||n=='ArrowLeft'){if(inp)return;move(-1,0);}else if(k==39||n=='ArrowRight'){if(inp)return;move(1,0);}else if(k==38||n=='ArrowUp')move(0,-1);else if(k==40||n=='ArrowDown')move(0,1);
  else if(k==13||(k==32&&!inp)||n=='Enter'||k==23||k==195){if(e.repeat){e.preventDefault();return;}if(inp){if(k==32)return;move(0,1);}else if(foc&&navs().indexOf(foc)>=0)foc.go(foc);else move(0,1);}
  else if(k==461||k==10009||k==27||n=='GoBack'||n=='BrowserBack'||(k==8&&!inp)){if(cur=='title'||cur=='home')return;back();}
  else return;e.preventDefault();});
-document.addEventListener('keyup',function(e){if(e.keyCode==32&&document.activeElement.type!='text')e.preventDefault();});
-document.addEventListener('mouseover',function(e){var t=e.target;while(t&&t!=document){if(t.className&&typeof t.className=='string'&&has(t,'nav')&&t.type!='text'){if(!has(t,'off')&&navs().indexOf(t)>=0)focusOn(t,true);return;}t=t.parentNode;}});
+document.addEventListener('keyup',function(e){if(e.keyCode==32)e.preventDefault();});
+/* Pointer remotes: the nearest button lights up, wherever the pointer is, and OK presses it. */
+var px=-99,py=-99,fresh=0;
+function near(x,y){var a=navs(),i,r,dx,dy,d,b=null,best=1e9;for(i=0;i<a.length;i++){r=a[i].getBoundingClientRect();dx=Math.max(r.left-x,0,x-r.right);dy=Math.max(r.top-y,0,y-r.bottom);d=Math.sqrt(dx*dx+dy*dy)*1000+Math.abs(x-r.left-r.width/2)+Math.abs(y-r.top-r.height/2);if(a[i]==foc)d-=14000;if(d<best){best=d;b=a[i];}}return b;}
+document.addEventListener('mousemove',function(e){if(Math.abs(e.clientX-px)+Math.abs(e.clientY-py)<5)return;px=e.clientX;py=e.clientY;var b=near(px,py);if(b&&b!=foc)focusOn(b,true);});
+/* Every click goes to the lit button, so a small slip while pressing OK does not matter. */
+document.addEventListener('click',function(e){if(e.target&&e.target.type=='file')return;e.stopPropagation();e.preventDefault();if(!e.isTrusted&&e.target.go){e.target.go(e.target);return;}
+ var t=new Date().getTime();if(t-fresh<250)return;fresh=t;var b;if(e.detail===0&&foc)b=foc;else{b=near(e.clientX,e.clientY);}if(b){focusOn(b,true);b.go(b);}},true);
 /* The TV Back button usually goes back one page, so each inner screen adds one. */
 function back(){if(location.hash=='#play')history.back();else home();}
 window.addEventListener('hashchange',function(){if(location.hash!='#play'&&cur!='home'&&cur!='title')home();});
-function show(id){hush();run++;$('over').style.display='none';$(cur).className='scr';cur=id;$(id).className='scr on';if(foc)rem(foc,'foc');foc=null;if(id!='title'&&id!='home'&&location.hash!='#play')location.hash='play';}
+function show(id){hush();run++;typing=null;$('card').className='';$('over').style.display='none';$(cur).className='scr';cur=id;$(id).className='scr on';if(foc)rem(foc,'foc');foc=null;if(id!='title'&&id!='home'&&location.hash!='#play')location.hash='play';}
 var run=0;function after(ms,fn){var r=run;setTimeout(function(){if(r==run)fn();},ms);}
 function fit(){var w=window.innerWidth||1280,h=window.innerHeight||720,s=Math.min(w/1280,h/720),t='translate('+Math.round((w-1280*s)/2)+'px,'+Math.round((h-720*s)/2)+'px) scale('+s+')',e=$('stage').style;e.webkitTransform=t;e.transform=t;}
 window.addEventListener('resize',fit);
@@ -203,18 +209,46 @@ function win3(){var o=$('over'),i,h='',seen={},n=0,b;if(SAVE.stars[room]<3)SAVE.
 function gate(){var o=$('over'),a=3+rnd(5),b=6+rnd(4),r=mix([a+b,a+b+2,a+b-3]),i;$('card').innerHTML='<h2 style="margin-top:80px">Grown-ups only</h2><p style="font-size:44px;margin-top:20px">'+a+' + '+b+' = ?</p>';o.style.display='block';rem(foc,'foc');foc=null;
  for(i=0;i<3;i++)(function(v,i){var x=btn('big alt',v,$('card'),130+i*240,330,String(v),function(){if(v==a+b)setup();else home();});x.style.width='200px';if(!i)focusOn(x,true);})(r[i],i);}
 var draft;
-function setup(msg){var h=$('setup'),i;if(cur!='setup'){show('setup');draft=cleanKids(SAVE.kids);while(draft.length<2)draft.push({name:'',av:draft.length,photo:''});}h.innerHTML='';foc=null;
+/* Our own letters, so the TV keyboard never opens. A real keyboard works here too. */
+var typing=null;
+function letters(k,i){var o=$('over'),c=$('card'),s=k.name,low='ABCDEFGHIJKLMNOPQRSTUVWXYZ',j,t,f;
+ function draw(){t.innerHTML='';t.appendChild(document.createTextNode(s+(s.length<12?'_':'')));}
+ function put(ch){if(s.length<12&&!/\d/.test(ch)){s+=s&&s.slice(-1)!=' '?ch.toLowerCase():ch;draw();}}
+ function del(){s=s.slice(0,-1);draw();}
+ function end(){typing=null;o.style.display='none';c.className='';k.name=s.replace(/^\s+|\s+$/g,'');foc=null;setup('',i);}
+ c.className='keys';c.innerHTML='<h2>Type a name</h2>';t=mk('typed','',c);draw();o.style.display='block';if(foc)rem(foc,'foc');foc=null;
+ for(j=0;j<26;j++)(function(ch,j){var b=btn('key',ch,c,44+(j%9)*96,206+Math.floor(j/9)*92,ch,function(){put(ch);});if(!j)f=b;})(low.charAt(j),j);
+ j=btn('key','&larr;',c,44+8*96,390,'Delete',del);
+ j=btn('big alt','Clear',c,200,492,'Clear',function(){s='';draw();});j.style.width='220px';j=btn('big','Done',c,460,492,'Done',end);j.style.width='280px';
+ typing={put:put,del:del,end:end};focusOn(f,true);}
+function setup(msg,at){at=at||0;var h=$('setup'),i;if(cur!='setup'){show('setup');draft=cleanKids(SAVE.kids);while(draft.length<2)draft.push({name:'',av:draft.length,photo:''});}h.innerHTML='';foc=null;
  mk('bg',svg(1280,720,R(0,0,1280,720,0,'#5b3fa8')),h);mk('head','Who is playing?',h,'h1');
  for(i=0;i<2;i++)(function(i){var k=draft[i],b=mk('box','',h),m,t,j,f;b.style.left=(60+i*600)+'px';m=mk('me','',b);m.appendChild(face(k));
-  t=mk('','Name',b,'label');t.htmlFor='nm'+i;t=document.createElement('input');t.type='text';t.id='nm'+i;t.maxLength=12;t.value=k.name;t.autocomplete='off';t.className='nav';t.oninput=function(){k.name=t.value;};t.onfocus=function(){focusOn(t,true);};t.go=function(){};b.appendChild(t);if(!i)setTimeout(function(){if(cur=='setup'&&!foc)focusOn(h.querySelector('.av'),true);},30);
+  mk('lb','Name',b);t=btn('nm','',b,186,60,'Name. Press to change',function(){letters(k,i);});t.appendChild(document.createTextNode(k.name||'Press to add'));if(i==at)setTimeout(function(){if(cur=='setup')focusOn(t,true);},20);
   for(j=0;j<6;j++)(function(j){btn('av',kidPic(j),b,26+j*87,190,'Drawn face '+(j+1),function(){k.av=j;k.photo='';setup();});})(j);
   f=document.createElement('input');f.type='file';f.accept='image/*';f.className='file';f.tabIndex=-1;b.appendChild(f);f.onchange=function(){if(f.files[0])shrink(f.files[0],function(p){if(p){k.photo=p;setup();}else setup('That photo did not open. Try a JPG.');});};
   var x=btn('pill',k.photo?'Change photo':'Add photo',b,26,300,'Add photo',function(){f.click();});x.style.width='240px';x=btn('pill','Clear',b,290,300,'Clear this child',function(){draft[i]={name:'',av:i,photo:''};setup();});x.style.width='160px';})(i);
  var pf=document.createElement('input');pf.type='file';pf.className='file';pf.tabIndex=-1;h.appendChild(pf);pf.onchange=function(){var r=new FileReader();r.onload=function(){try{var a=JSON.parse(r.result);if(!a.tuckaway)throw 0;draft=cleanKids(a.kids);while(draft.length<2)draft.push({name:'',av:1,photo:''});setup('Loaded. Press Save.');}catch(e){setup('That is not a badge file.');}};r.readAsText(pf.files[0]);};
  var b=btn('pill','Load badge file',h,60,546,'Load badge file',function(){pf.click();});b.style.width='270px';
- b=btn('pill','Reset stars',h,350,546,'Reset stars and friends',function(){if(!b2.sure){b2.sure=1;b2.innerHTML='Press again';return;}SAVE.stars=[0,0,0,0,0];SAVE.got={};save();b2.innerHTML='Done';});b.style.width='220px';var b2=b;
- b=btn('pill','Cancel',h,800,546,'Cancel',back);b.style.width='170px';b=btn('pill','Save',h,990,546,'Save',function(){SAVE.kids=cleanKids(draft);if(save())back();else setup('This browser will not save. The names will stay until you close the page.');});b.style.width='230px';b.style.background='#ffd21f';
- var n=mk('','',h,'p');n.id='note';n.appendChild(document.createTextNode(msg||'Names and photos stay on this device. No photo button on your TV? Pick a drawn face.'));if(msg)focusOn(b,true);}
+ b=btn('pill','Unlock photos',h,350,546,'Unlock photos',codepad);b.style.width='240px';
+ b=btn('pill','Reset stars',h,610,546,'Reset stars and friends',function(){if(!b2.sure){b2.sure=1;b2.innerHTML='Press again';return;}SAVE.stars=[0,0,0,0,0];SAVE.got={};save();b2.innerHTML='Done';});b.style.width='220px';var b2=b;
+ b=btn('pill','Cancel',h,850,546,'Cancel',back);b.style.width='150px';b=btn('pill','Save',h,1020,546,'Save',function(){SAVE.kids=cleanKids(draft);if(save())back();else setup('This browser will not save. The names will stay until you close the page.');});b.style.width='200px';b.style.background='#ffd21f';
+ var n=mk('','',h,'p');n.id='note';n.appendChild(document.createTextNode(msg||'Names and photos stay on this device. On a TV, press Unlock photos. To test your remote, press its number buttons here.'));if(msg)focusOn(b,true);}
+/* The photo pack is locked with AES-256-GCM. The key comes from a 20 digit code (PBKDF2, 600,000 rounds). */
+function bytes(s){return new Uint8Array(b64(s));}
+function unlock(code,cb){var c=window.crypto&&(crypto.subtle||crypto.webkitSubtle),u=new Uint8Array(20),i;for(i=0;i<20;i++)u[i]=code.charCodeAt(i);
+ if(!c){cb(null,'This browser is too old to unlock photos. Pick a drawn face.');return;}
+ try{c.importKey('raw',u,{name:'PBKDF2'},false,['deriveKey']).then(function(k){return c.deriveKey({name:'PBKDF2',salt:bytes(LOCKED.s),iterations:LOCKED.n,hash:{name:'SHA-256'}},k,{name:'AES-GCM',length:256},false,['decrypt']);}).then(function(k){return c.decrypt({name:'AES-GCM',iv:bytes(LOCKED.iv)},k,bytes(LOCKED.d));}).then(function(p){var a=new Uint8Array(p),t='',i;for(i=0;i<a.length;i++)t+=String.fromCharCode(a[i]);cb(JSON.parse(decodeURIComponent(escape(t))));},function(){cb(null,'That code did not work. Check it and try again.');});}
+ catch(e){cb(null,'This browser cannot unlock photos. Pick a drawn face.');}}
+function codepad(){var o=$('over'),c=$('card'),s='',t,j,f,wait=false;
+ function draw(){var h='',i;for(i=0;i<20;i++)h+=(i&&i%4==0?' &nbsp;':'')+(s.charAt(i)||'_');t.innerHTML=h;}
+ function put(ch){if(wait||!/\d/.test(ch)||s.length>19)return;s+=ch;draw();if(s.length==20){wait=true;t.innerHTML='Unlocking...';var r=run;setTimeout(function(){unlock(s,function(p,m){if(r!=run)return;typing=null;o.style.display='none';c.className='';foc=null;if(p){SAVE.kids=cleanKids(p.kids);draft=cleanKids(p.kids);setup(save()?'Unlocked and saved on this device.':'Unlocked, but this browser will not remember it.');}else setup(m);});},60);}}
+ function del(){if(!wait){s=s.slice(0,-1);draw();}}
+ function end(){if(wait)return;typing=null;o.style.display='none';c.className='';foc=null;setup();}
+ c.className='keys';c.innerHTML='<h2>Type the photo code</h2>';t=mk('typed code','',c);draw();o.style.display='block';if(foc)rem(foc,'foc');foc=null;
+ for(j=0;j<10;j++)(function(n,j){var b=btn('key wide',n,c,130+(j%5)*140,206+Math.floor(j/5)*110,n,function(){put(n);});if(!j)f=b;})(String((j+1)%10),j);
+ j=btn('big alt','Back',c,200,470,'Back',end);j.style.width='220px';j=btn('big alt','&larr; Delete',c,460,470,'Delete',del);j.style.width='280px';
+ typing={put:put,del:del,end:end};focusOn(f,true);}
 function shrink(file,cb){var u=(window.URL||window.webkitURL).createObjectURL(file),i=new Image();i.onerror=function(){cb('');};i.onload=function(){var c=document.createElement('canvas'),w=i.width,h=i.height,z=Math.min(w,h);c.width=c.height=200;c.getContext('2d').drawImage(i,(w-z)/2,(h-z)*.3,z,z,0,0,200,200);cb(c.toDataURL('image/jpeg',.8));};i.src=u;}
 
 if(location.hash=='#play'&&window.history.replaceState)try{history.replaceState(null,'','#house');}catch(e){}

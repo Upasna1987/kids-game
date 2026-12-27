@@ -1,8 +1,578 @@
-{"hello":"Welcome to Tuckaway House! Pick a room.","peek":"Friends are hiding! Look for peeking eyes.","who":"Who is hiding?","behind":"Look behind the","number":"Find the number","count":"Count the cookies. Find that number.","more":"One more cookie! How many now?","letter":"Find the letter","small":"Find the small letter","starts":"Which letter starts the name","next":"What comes next?","color":"Look behind the color","mix":"Mix","and":"and","make":"What color do we make?","look":"Look carefully! Remember where they hide.","where":"Where is","nobody":"Nobody here. Try again!","oops":"Oops! Just a ladybug.","close":"So close! Look again.","other":"Peekaboo! That is","hint":"Here is a little help.","found":"You found","all":"You found them all!","starw":"Hooray! You won a star!","ten":"Wow! You found all ten friends!","isfor":"is for","shelf":"These are your friends.","notyet":"Still hiding!",
-"n1":"One!","n2":"Two!","n3":"Three!","n4":"Four!","n5":"Five!","n6":"Six!","n7":"Seven!","n8":"Eight!","n9":"Nine!",
-"LA":"A.","LB":"B.","LC":"C.","LD":"D.","LE":"E.","LF":"F.","LG":"G.","LH":"H.","LK":"K.","LM":"M.","LN":"N.","LP":"P.","LR":"R.","LS":"S.","LT":"T.","LL":"L.","LZ":"Z.",
-"circle":"circle","square":"square","triangle":"triangle","star":"star","heart":"heart","diamond":"diamond","moon":"moon","oval":"oval",
-"red":"red","orange":"orange","yellow":"yellow","green":"green","blue":"blue","purple":"purple","pink":"pink","brown":"brown",
-"FB":"Button","FS":"Sock","FL":"Loomy","FT":"Tuffet","FM":"Mop","FF":"Fluff","FN":"Nib","FZ":"Zippy","FP":"Pip","FC":"Cobble",
-"WB":"Button blows bubbles.","WS":"Sock stretches up tall.","WL":"Loomy glows in the dark.","WT":"Tuffet grows flowers.","WM":"Mop makes music.","WF":"Fluff makes it snow.","WN":"Nib paints rainbows.","WZ":"Zippy zooms so fast.","WP":"Pip makes the wind blow.","WC":"Cobble pops out stars.",
-"r0":"The craft attic.","r1":"The cookie kitchen.","r2":"The bubble bathroom.","r3":"The bedtime room.","r4":"The moonlight garden."}
+{
+"hello": [
+"Welcome to Tuckaway House! Pick a room.",
+"af_heart",
+0.92,
+1
+],
+"peek": [
+"Friends are hiding! Look for peeking eyes.",
+"af_heart",
+0.92,
+1
+],
+"who": [
+"Who is hiding?",
+"af_heart",
+0.92,
+1
+],
+"behind": [
+"Look behind the",
+"af_heart",
+0.92,
+1
+],
+"number": [
+"Find the number",
+"af_heart",
+0.92,
+1
+],
+"count": [
+"Count the cookies. Find that number.",
+"af_heart",
+0.92,
+1
+],
+"more": [
+"One more cookie! How many now?",
+"af_heart",
+0.92,
+1
+],
+"letter": [
+"Find the letter",
+"af_heart",
+0.92,
+1
+],
+"small": [
+"Find the small letter",
+"af_heart",
+0.92,
+1
+],
+"starts": [
+"Which letter starts the name",
+"af_heart",
+0.92,
+1
+],
+"next": [
+"What comes next?",
+"af_heart",
+0.92,
+1
+],
+"color": [
+"Look behind the color",
+"af_heart",
+0.92,
+1
+],
+"mix": [
+"Mix",
+"af_heart",
+0.92,
+1
+],
+"and": [
+"and",
+"af_heart",
+0.92,
+1
+],
+"make": [
+"What color do we make?",
+"af_heart",
+0.92,
+1
+],
+"look": [
+"Look carefully! Remember where they hide.",
+"af_heart",
+0.92,
+1
+],
+"where": [
+"Where is",
+"af_heart",
+0.92,
+1
+],
+"nobody": [
+"Nobody here. Try again!",
+"af_heart",
+0.92,
+1
+],
+"oops": [
+"Oops! Just a ladybug.",
+"af_heart",
+0.92,
+1
+],
+"close": [
+"So close! Look again.",
+"af_heart",
+0.92,
+1
+],
+"other": [
+"Peekaboo! That is",
+"af_heart",
+0.92,
+1
+],
+"hint": [
+"Here is a little help.",
+"af_heart",
+0.92,
+1
+],
+"found": [
+"You found",
+"af_heart",
+0.92,
+1
+],
+"all": [
+"You found them all!",
+"af_heart",
+0.92,
+1
+],
+"starw": [
+"Hooray! You won a star!",
+"af_heart",
+0.92,
+1
+],
+"ten": [
+"Wow! You found all ten friends!",
+"af_heart",
+0.92,
+1
+],
+"isfor": [
+"is for",
+"af_heart",
+0.92,
+1
+],
+"shelf": [
+"These are your friends.",
+"af_heart",
+0.92,
+1
+],
+"notyet": [
+"Still hiding!",
+"af_heart",
+0.92,
+1
+],
+"n1": [
+"One!",
+"af_heart",
+0.92,
+1
+],
+"n2": [
+"Two!",
+"af_heart",
+0.92,
+1
+],
+"n3": [
+"Three!",
+"af_heart",
+0.92,
+1
+],
+"n4": [
+"Four!",
+"af_heart",
+0.92,
+1
+],
+"n5": [
+"Five!",
+"af_heart",
+0.92,
+1
+],
+"n6": [
+"Six!",
+"af_heart",
+0.92,
+1
+],
+"n7": [
+"Seven!",
+"af_heart",
+0.92,
+1
+],
+"n8": [
+"Eight!",
+"af_heart",
+0.92,
+1
+],
+"n9": [
+"Nine!",
+"af_heart",
+0.92,
+1
+],
+"LA": [
+"A.",
+"af_heart",
+0.92,
+1
+],
+"LB": [
+"B.",
+"af_heart",
+0.92,
+1
+],
+"LC": [
+"C.",
+"af_heart",
+0.92,
+1
+],
+"LD": [
+"D.",
+"af_heart",
+0.92,
+1
+],
+"LE": [
+"E.",
+"af_heart",
+0.92,
+1
+],
+"LF": [
+"F.",
+"af_heart",
+0.92,
+1
+],
+"LG": [
+"G.",
+"af_heart",
+0.92,
+1
+],
+"LH": [
+"H.",
+"af_heart",
+0.92,
+1
+],
+"LK": [
+"K.",
+"af_heart",
+0.92,
+1
+],
+"LM": [
+"M.",
+"af_heart",
+0.92,
+1
+],
+"LN": [
+"N.",
+"af_heart",
+0.92,
+1
+],
+"LP": [
+"P.",
+"af_heart",
+0.92,
+1
+],
+"LR": [
+"R.",
+"af_heart",
+0.92,
+1
+],
+"LS": [
+"S.",
+"af_heart",
+0.92,
+1
+],
+"LT": [
+"T.",
+"af_heart",
+0.92,
+1
+],
+"LL": [
+"L.",
+"af_heart",
+0.92,
+1
+],
+"LZ": [
+"Z.",
+"af_heart",
+0.92,
+1
+],
+"circle": [
+"circle",
+"af_heart",
+0.92,
+1
+],
+"square": [
+"square",
+"af_heart",
+0.92,
+1
+],
+"triangle": [
+"triangle",
+"af_heart",
+0.92,
+1
+],
+"star": [
+"star",
+"af_heart",
+0.92,
+1
+],
+"heart": [
+"heart",
+"af_heart",
+0.92,
+1
+],
+"diamond": [
+"diamond",
+"af_heart",
+0.92,
+1
+],
+"moon": [
+"moon",
+"af_heart",
+0.92,
+1
+],
+"oval": [
+"oval",
+"af_heart",
+0.92,
+1
+],
+"red": [
+"red",
+"af_heart",
+0.92,
+1
+],
+"orange": [
+"orange",
+"af_heart",
+0.92,
+1
+],
+"yellow": [
+"yellow",
+"af_heart",
+0.92,
+1
+],
+"green": [
+"green",
+"af_heart",
+0.92,
+1
+],
+"blue": [
+"blue",
+"af_heart",
+0.92,
+1
+],
+"purple": [
+"purple",
+"af_heart",
+0.92,
+1
+],
+"pink": [
+"pink",
+"af_heart",
+0.92,
+1
+],
+"brown": [
+"brown",
+"af_heart",
+0.92,
+1
+],
+"FB": [
+"Button",
+"af_heart",
+0.92,
+1
+],
+"FS": [
+"Sock",
+"af_heart",
+0.92,
+1
+],
+"FL": [
+"Loomie",
+"af_heart",
+0.92,
+1
+],
+"FT": [
+"Tuffet",
+"af_heart",
+0.92,
+1
+],
+"FM": [
+"Mop",
+"af_heart",
+0.92,
+1
+],
+"FF": [
+"Fluff",
+"af_heart",
+0.92,
+1
+],
+"FN": [
+"Nib",
+"af_heart",
+0.92,
+1
+],
+"FZ": [
+"Zippy",
+"af_heart",
+0.92,
+1
+],
+"FP": [
+"Pip",
+"af_heart",
+0.92,
+1
+],
+"FC": [
+"Cobble",
+"af_heart",
+0.92,
+1
+],
+"WB": [
+"Button blows bubbles.",
+"af_heart",
+0.92,
+1
+],
+"WS": [
+"Sock stretches up tall.",
+"af_heart",
+0.92,
+1
+],
+"WL": [
+"Loomie glows in the dark.",
+"af_heart",
+0.92,
+1
+],
+"WT": [
+"Tuffet grows flowers.",
+"af_heart",
+0.92,
+1
+],
+"WM": [
+"Mop makes music.",
+"af_heart",
+0.92,
+1
+],
+"WF": [
+"Fluff makes it snow.",
+"af_heart",
+0.92,
+1
+],
+"WN": [
+"Nib paints rainbows.",
+"af_heart",
+0.92,
+1
+],
+"WZ": [
+"Zippy zooms so fast.",
+"af_heart",
+0.92,
+1
+],
+"WP": [
+"Pip makes the wind blow.",
+"af_heart",
+0.92,
+1
+],
+"WC": [
+"Cobble pops out stars.",
+"af_heart",
+0.92,
+1
+],
+"r0": [
+"The craft attic.",
+"af_heart",
+0.92,
+1
+],
+"r1": [
+"The cookie kitchen.",
+"af_heart",
+0.92,
+1
+],
+"r2": [
+"The bubble bathroom.",
+"af_heart",
+0.92,
+1
+],
+"r3": [
+"The bedtime room.",
+"af_heart",
+0.92,
+1
+],
+"r4": [
+"The moonlight garden.",
+"af_heart",
+0.92,
+1
+]
+}
