@@ -25,6 +25,9 @@ var PIN={oo:'moon',oo2:'book',th:'thumb',th2:'mother',ow:'window',Dpow:'cow'};
 /* The pot bubbles over, something silly pops out, then the clue opens */
 function brewed(c,p,won,op,cb,words){var k=deckOf('silly',keys(SILLY)),s,r=[];add(p,'sq');s=mk('silly',svg(360,210,SILLY[k]()),c);dash(c,250,250,'C',7);sfx('win');if(won&&!op.free)gems(1);save();
  r=(words||[]).concat(['z_'+k]);after(500,function(){after(Math.max(1700,say(r)+350),function(){uncard();cb();});});}
+/* Why this word does not go in the pot */
+function whyJar(x,g,k){var a,b;if(g=='Sp')return k=='fl'?{t:x.w+' does not double its last letter.',s:['e_nodub']}:{t:WHY['Sp'+x.k],s:['e_other','y_Sp'+x.k]};a=likeKey(x.g,x.k);b=likeKey(g,k);
+ return{t:x.w+' has '+x.k.replace(/\d/,'')+' like in '+LIKE[a]+'. We need '+k.replace(/\d/,'')+' like in '+LIKE[b]+'.',s:['whas','k_'+a,'weneed','k_'+b]};}
 function spell(g,k,cb,op){op=op||{};
  if(!op.on&&!taught('pot'+(g=='Sp'?'S':''))){var ks=keys(WORDS[g]);spell(g,ks[(ks.indexOf(k)+1)%ks.length],function(){taught('pot'+(g=='Sp'?'S':''),1);after(say(['talone'])+100,function(){spell(g,k,cb,{on:1});});},{on:1,lit:1,free:1});return;}
  busy=true;var J=brew(g,k),c=card('ask pn','<h2></h2>'),y=WHY[g+k]?g+k:k,n=J.length,got1=0,miss=0,over=false,bs=[],i,p,cnt,why,M=missed(),col=BREW[rnd(3)],ch=k.replace(/\d/,'');
@@ -43,8 +46,8 @@ function spell(g,k,cb,op){op=op||{};
      var d=say(['p'+g+x.w].concat(['y_'+y]));mk('why','',why).appendChild(document.createTextNode(WHY[y]));after(Math.max(900,d+150),function(){brewed(c,p,!miss,op,cb);});}
     else{say(['p'+g+x.w]);if(op.lit)glow();}return;}
    /* A wrong word: the pot turns gray and says why. After two, the right ones are shown and a new potion starts. */
-   miss++;add(b,'off');sfx('bad');p.innerHTML=pot('#8d8478');add(p,'wob');M[g+':'+k]=Math.min(4,(M[g+':'+k]||0)+1);save();mk('why','',why).appendChild(document.createTextNode(WHY[y]));over=true;
-   var d1=say([miss>1?'tno':'potbad','y_'+y]);if(miss>1)for(var j=0;j<n;j++)if(J[j].ok){add(bs[j],'lit');bs[j].firstChild.innerHTML=jarText(J[j],g,k,1);}
+   miss++;add(b,'off');sfx('bad');p.innerHTML=pot('#8d8478');add(p,'wob');M[g+':'+k]=Math.min(4,(M[g+':'+k]||0)+1);save();var z=whyJar(x,g,k);mk('why','',why).appendChild(document.createTextNode(z.t));over=true;
+   var d1=say(z.s.concat(miss>1?['tsee']:[]));if(miss>1)for(var j=0;j<n;j++)if(J[j].ok){add(bs[j],'lit');bs[j].firstChild.innerHTML=jarText(J[j],g,k,1);}
    after(miss>1?Math.max(3000,d1+900):Math.max(1300,d1),function(){if(miss>1){uncard();spell(g,k,cb,{on:1,free:1,lit:op.free?1:0});return;}over=false;rem(p,'wob');p.innerHTML=pot(col);});});
   b.innerHTML='<span>'+b.innerHTML+'</span>';b.style.width='306px';key(b,i+1);bs.push(b);})(J[i],i);
  count();again();if(op.lit)glow();}

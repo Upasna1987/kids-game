@@ -304,3 +304,7 @@ button{position:absolute;padding:0;margin:0;border:0;background:none;cursor:inhe
 .mine .ph{display:inline-block;vertical-align:middle;width:92px;height:92px;border-radius:50%;overflow:hidden;border:6px solid #ffd21f;box-sizing:border-box;background:#fff;margin-right:12px}
 .mine .ph img,.mine .ph svg{width:100%;height:100%;display:block}
 .mine b{display:inline-block;vertical-align:middle;max-width:154px;overflow:hidden;color:#fff;font-size:34px;line-height:46px}
+/* why a pick was wrong */
+#card h2.yy{font-size:38px;line-height:46px;padding:0 120px;min-height:55px;color:#b3261a}
+#card.board h2.yy{padding:0 130px 0 190px}
+.slot.look{box-shadow:0 0 0 8px #ffd21f;background:#fff3b8}

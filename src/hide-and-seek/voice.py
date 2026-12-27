@@ -21,7 +21,7 @@ for k,(t,v,sp,p) in L.items():
         if os.environ.get('CACHE'): np.save(f,x)
     if p!=1: x=np.interp(np.arange(0,len(x),p),np.arange(len(x)),x).astype('f4')
     e=np.where(np.abs(x)>.012)[0];x=x[max(0,e[0]-700):e[-1]+1800];x=x*min(.92/np.abs(x).max(),.115/np.sqrt((x**2).mean()))
-    if re.match(r'p(Lb|Sb|Di|Vt|Dp|Sp)|y_',k):
+    if re.match(r'p(Lb|Sb|Di|Vt|Dp|Sp)|y_|k_',k):
         a=(np.concatenate([gap[:1200],x,gap[:1200]])*32767).astype('<i2').tobytes()
         m=subprocess.run(['ffmpeg','-v','error','-f','s16le','-ar',str(SR),'-ac','1','-i','-','-b:a','24k','-write_xing','0','-id3v2_version','0','-f','mp3','-'],input=a,capture_output=True,check=True).stdout
         one[k]=[round(len(a)/2/SR,3),base64.b64encode(m).decode()]

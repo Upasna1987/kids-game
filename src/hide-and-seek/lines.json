@@ -4126,5 +4126,539 @@
 "af_heart",
 0.92,
 1
+],
+"k_bl": [
+"B L, like in black.",
+"af_heart",
+0.92,
+1
+],
+"k_cl": [
+"C L, like in clock.",
+"af_heart",
+0.92,
+1
+],
+"k_fl": [
+"F L, like in flag.",
+"af_heart",
+0.92,
+1
+],
+"k_gl": [
+"G L, like in glue.",
+"af_heart",
+0.92,
+1
+],
+"k_pl": [
+"P L, like in plate.",
+"af_heart",
+0.92,
+1
+],
+"k_sl": [
+"S L, like in sleep.",
+"af_heart",
+0.92,
+1
+],
+"k_sc": [
+"S C, like in scarf.",
+"af_heart",
+0.92,
+1
+],
+"k_sm": [
+"S M, like in smile.",
+"af_heart",
+0.92,
+1
+],
+"k_sn": [
+"S N, like in snake.",
+"af_heart",
+0.92,
+1
+],
+"k_sp": [
+"S P, like in spoon.",
+"af_heart",
+0.92,
+1
+],
+"k_st": [
+"S T, like in star.",
+"af_heart",
+0.92,
+1
+],
+"k_sw": [
+"S W, like in swim.",
+"af_heart",
+0.92,
+1
+],
+"k_ch": [
+"C H, like in chair.",
+"af_heart",
+0.92,
+1
+],
+"k_sh": [
+"S H, like in ship.",
+"af_heart",
+0.92,
+1
+],
+"k_ph": [
+"P H, like in phone.",
+"af_heart",
+0.92,
+1
+],
+"k_th": [
+"T H, like in thumb.",
+"af_heart",
+0.92,
+1
+],
+"k_th2": [
+"T H, like in mother.",
+"af_heart",
+0.92,
+1
+],
+"k_wh": [
+"W H, like in whale.",
+"af_heart",
+0.92,
+1
+],
+"k_ck": [
+"C K, like in duck.",
+"af_heart",
+0.92,
+1
+],
+"k_qu": [
+"Q U, like in queen.",
+"af_heart",
+0.92,
+1
+],
+"k_ai": [
+"A I, like in rain.",
+"af_heart",
+0.92,
+1
+],
+"k_oa": [
+"O A, like in boat.",
+"af_heart",
+0.92,
+1
+],
+"k_ea": [
+"E A, like in leaf.",
+"af_heart",
+0.92,
+1
+],
+"k_ee": [
+"Double E, like in tree.",
+"af_heart",
+0.92,
+1
+],
+"k_ay": [
+"A Y, like in play.",
+"af_heart",
+0.92,
+1
+],
+"k_ie": [
+"I E, like in pie.",
+"af_heart",
+0.92,
+1
+],
+"k_ue": [
+"U E, like in blue.",
+"af_heart",
+0.92,
+1
+],
+"k_ui": [
+"U I, like in fruit.",
+"af_heart",
+0.92,
+1
+],
+"k_ew": [
+"E W, like in chew.",
+"af_heart",
+0.92,
+1
+],
+"k_oo": [
+"Double O, like in moon.",
+"af_heart",
+0.92,
+1
+],
+"k_oo2": [
+"Double O, like in book.",
+"af_heart",
+0.92,
+1
+],
+"k_ow": [
+"O W, like in window.",
+"af_heart",
+0.92,
+1
+],
+"k_au": [
+"A U, like in sauce.",
+"af_heart",
+0.92,
+1
+],
+"k_aw": [
+"A W, like in paw.",
+"af_heart",
+0.92,
+1
+],
+"k_oi": [
+"O I, like in coin.",
+"af_heart",
+0.92,
+1
+],
+"k_oy": [
+"O Y, like in toy.",
+"af_heart",
+0.92,
+1
+],
+"k_ou": [
+"O U, like in house.",
+"af_heart",
+0.92,
+1
+],
+"k_Dpow": [
+"O W, like in cow.",
+"af_heart",
+0.92,
+1
+],
+"upick": [
+"You picked",
+"af_heart",
+0.95,
+1
+],
+"uneed": [
+"But this word needs",
+"af_heart",
+0.95,
+1
+],
+"whas": [
+"That word has",
+"af_heart",
+0.95,
+1
+],
+"weneed": [
+"But we need",
+"af_heart",
+0.95,
+1
+],
+"o_short": [
+"That is one short.",
+"af_heart",
+0.95,
+1
+],
+"o_over": [
+"That is one too many.",
+"af_heart",
+0.95,
+1
+],
+"o_low": [
+"That is too small.",
+"af_heart",
+0.95,
+1
+],
+"o_high": [
+"That is too big.",
+"af_heart",
+0.95,
+1
+],
+"o_first": [
+"One short! Start counting after the stone you are on.",
+"af_heart",
+0.95,
+1
+],
+"o_notless": [
+"That is not less. Counting back means the numbers get smaller.",
+"af_heart",
+0.95,
+1
+],
+"o_far": [
+"That is too far. We only want one less.",
+"af_heart",
+0.95,
+1
+],
+"tcjump": [
+"Let us count the jump.",
+"af_heart",
+0.95,
+1
+],
+"tcback": [
+"Let us count back together.",
+"af_heart",
+0.95,
+1
+],
+"keep": [
+"Keep the big number in your head.",
+"af_heart",
+0.95,
+1
+],
+"cnton": [
+"Now count on!",
+"af_heart",
+0.95,
+1
+],
+"cntback": [
+"Now count back!",
+"af_heart",
+0.95,
+1
+],
+"and": [
+"and",
+"af_heart",
+0.95,
+1
+],
+"make": [
+"make",
+"af_heart",
+0.95,
+1
+],
+"need10": [
+"But we need ten.",
+"af_heart",
+0.95,
+1
+],
+"need20": [
+"But we need twenty.",
+"af_heart",
+0.95,
+1
+],
+"nobig": [
+"is not bigger than",
+"af_heart",
+0.95,
+1
+],
+"nosmall": [
+"is not smaller than",
+"af_heart",
+0.95,
+1
+],
+"iseven": [
+"can go in pairs. So it is even, not odd.",
+"af_heart",
+0.95,
+1
+],
+"isodd": [
+"has one left over. So it is odd, not even.",
+"af_heart",
+0.95,
+1
+],
+"patwhy": [
+"Look at the part that repeats. Then the pattern starts again.",
+"af_heart",
+0.95,
+1
+],
+"e_one": [
+"One letter is not enough. After a short vowel, we double it.",
+"af_heart",
+0.95,
+1
+],
+"e_start": [
+"The double letters go at the end, not at the start.",
+"af_heart",
+0.95,
+1
+],
+"e_ckst": [
+"We never start a word with C K.",
+"af_heart",
+0.95,
+1
+],
+"e_k": [
+"K goes before E or I. This word needs C.",
+"af_heart",
+0.95,
+1
+],
+"e_c": [
+"Before E or I, C can sound like S. This word needs K.",
+"af_heart",
+0.95,
+1
+],
+"e_cend": [
+"This word does not end with just C.",
+"af_heart",
+0.95,
+1
+],
+"e_kshort": [
+"This vowel is short, so K needs C next to it.",
+"af_heart",
+0.95,
+1
+],
+"e_ckend": [
+"C K only comes right after a short vowel.",
+"af_heart",
+0.95,
+1
+],
+"e_nodub": [
+"That word does not double its last letter.",
+"af_heart",
+0.95,
+1
+],
+"e_other": [
+"That word follows a different rule.",
+"af_heart",
+0.95,
+1
+],
+"x_kit": [
+"This one is a kitty.",
+"af_heart",
+0.95,
+1
+],
+"x_nokit": [
+"This one is not a kitty.",
+"af_heart",
+0.95,
+1
+],
+"x_len3": [
+"This name has three letters.",
+"af_heart",
+0.95,
+1
+],
+"x_len4": [
+"This name has four letters.",
+"af_heart",
+0.95,
+1
+],
+"x_len5": [
+"This name has five letters.",
+"af_heart",
+0.95,
+1
+],
+"x_len6": [
+"This name has six letters.",
+"af_heart",
+0.95,
+1
+],
+"x_dbl": [
+"This name has double letters.",
+"af_heart",
+0.95,
+1
+],
+"x_nodbl": [
+"This name has no double letters.",
+"af_heart",
+0.95,
+1
+],
+"x_tr": [
+"That trail belongs to a different friend.",
+"af_heart",
+0.95,
+1
+],
+"x_st": [
+"This name starts with a different sound.",
+"af_heart",
+0.95,
+1
+],
+"x_rh": [
+"This name does not rhyme.",
+"af_heart",
+0.95,
+1
+],
+"x_pic": [
+"Look at the clue again. It does not match.",
+"af_heart",
+0.95,
+1
+],
+"x_more": [
+"Open one more clue to be sure.",
+"af_heart",
+0.95,
+1
+],
+"x_other": [
+"That is a different friend.",
+"af_heart",
+0.95,
+1
+],
+"x_trail": [
+"Nobody here! The trail stopped somewhere else. Watch again.",
+"af_heart",
+0.95,
+1
+],
+"x_moved": [
+"Nobody here! They moved when they swapped.",
+"af_heart",
+0.95,
+1
 ]
 }
