@@ -5158,5 +5158,185 @@
 "af_heart",
 0.95,
 1
+],
+"i_sq": [
+"This is a square. It has four sides, all the same size.",
+"af_heart",
+0.93,
+1
+],
+"f_sq": [
+"Find the square!",
+"af_heart",
+0.93,
+1
+],
+"i_re": [
+"This is a rectangle. It has two long sides and two short sides.",
+"af_heart",
+0.93,
+1
+],
+"f_re": [
+"Find the rectangle!",
+"af_heart",
+0.93,
+1
+],
+"i_tr": [
+"This is a triangle. It has three sides and three corners.",
+"af_heart",
+0.93,
+1
+],
+"f_tr": [
+"Find the triangle!",
+"af_heart",
+0.93,
+1
+],
+"i_ci": [
+"This is a circle. It is round, with no corners.",
+"af_heart",
+0.93,
+1
+],
+"f_ci": [
+"Find the circle!",
+"af_heart",
+0.93,
+1
+],
+"i_hc": [
+"This is a half circle. It has one straight side and one curve.",
+"af_heart",
+0.93,
+1
+],
+"f_hc": [
+"Find the half circle!",
+"af_heart",
+0.93,
+1
+],
+"i_qc": [
+"This is a quarter circle. It has two straight sides and one curve.",
+"af_heart",
+0.93,
+1
+],
+"f_qc": [
+"Find the quarter circle!",
+"af_heart",
+0.93,
+1
+],
+"b_tr": [
+"The hiding house needs a roof. Which piece fits?",
+"af_heart",
+0.93,
+1
+],
+"b_sq": [
+"The hiding house needs a wall. Which piece fits?",
+"af_heart",
+0.93,
+1
+],
+"b_re": [
+"The bus needs its long side. Which piece fits?",
+"af_heart",
+0.93,
+1
+],
+"b_ci": [
+"The bike needs a wheel. Which piece fits?",
+"af_heart",
+0.93,
+1
+],
+"b_hc": [
+"The umbrella needs a top. Which piece fits?",
+"af_heart",
+0.93,
+1
+],
+"b_qc": [
+"One slice of pizza is missing. Which piece fits?",
+"af_heart",
+0.93,
+1
+],
+"jhc": [
+"Push two half circles together. What do they make?",
+"af_heart",
+0.93,
+1
+],
+"jqc": [
+"Push two quarter circles together. What do they make?",
+"af_heart",
+0.93,
+1
+],
+"jtr": [
+"Push these two triangles together. What do they make?",
+"af_heart",
+0.93,
+1
+],
+"jsq": [
+"Push two squares together. What do they make?",
+"af_heart",
+0.93,
+1
+],
+"w_tr": [
+"I have three corners. Which shape am I?",
+"af_heart",
+0.93,
+1
+],
+"w_sq": [
+"I have four sides, all the same. Which shape am I?",
+"af_heart",
+0.93,
+1
+],
+"w_ci": [
+"I have no corners and no straight sides. Which shape am I?",
+"af_heart",
+0.93,
+1
+],
+"st_play": [
+"friends are playing.",
+"af_heart",
+0.93,
+1
+],
+"st_come": [
+"more come to play. How many are there now?",
+"af_heart",
+0.93,
+1
+],
+"st_hide": [
+"hide. How many can you still see?",
+"af_heart",
+0.93,
+1
+],
+"st_add": [
+"More friends came, so we add. Keep the big number, and count on.",
+"af_heart",
+0.93,
+1
+],
+"st_sub": [
+"Some friends hid, so we take away. Keep the big number, and count back.",
+"af_heart",
+0.93,
+1
 ]
 }

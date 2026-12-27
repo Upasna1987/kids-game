@@ -344,3 +344,22 @@ button{position:absolute;padding:0;margin:0;border:0;background:none;cursor:inhe
 .sign{position:absolute;left:150px;top:96px;width:170px;height:200px}
 .sum{position:absolute;left:380px;top:140px;width:640px;font-size:96px;line-height:120px;font-weight:600;text-align:left;white-space:nowrap}
 .lbox{position:absolute;left:0;top:290px;width:1160px;height:200px}
+/* shapes and number stories */
+.bld{height:196px;white-space:nowrap}
+.bld>svg,.bld b{display:inline-block;vertical-align:middle}
+.bld>svg{width:262px;height:196px}
+.bld b{margin-left:30px;font-size:34px}
+.shp{position:absolute;left:400px;top:120px;width:360px;height:360px}
+.shp svg{width:360px;height:360px}
+.shpt{position:absolute;left:0;top:500px;width:1160px;font-size:64px;font-weight:600;color:#5b3fa8}
+.crowd{white-space:nowrap;height:110px;margin-top:14px}
+.crowd span{position:relative;display:inline-block;width:104px;height:104px}
+.crowd svg{width:100px;height:100px}
+.crowd .new1{border-bottom:8px solid #35a24a;box-sizing:border-box}
+.crowd .hid1 svg{opacity:.75}
+.crowd i{position:absolute;left:2px;top:52px;width:100px;height:54px;border-radius:12px;background:#b9772f}
+.crowd .gone1{opacity:.16}
+.more1{display:inline-block;vertical-align:middle;font-size:56px;font-weight:600;color:#5b3fa8}
+.stb{position:absolute;left:0;top:130px;width:1160px;height:170px}
+.actor{position:absolute;top:20px;width:115px;height:115px;-webkit-transition:-webkit-transform .8s,opacity .8s;transition:transform .8s,opacity .8s}
+.actor.away{opacity:0;-webkit-transform:translateY(120px) scale(.4);transform:translateY(120px) scale(.4)}

@@ -51,4 +51,4 @@ function doors(cb,op){op=op||{};if(!op.on&&!op.free&&!taught('ord')){LESSON.ord(
     after(say(end1?['ow2']:['ow1','or'+p,'ow3'])+200,function(){var i=0;(function go(){if(i)rem(bs[i-1],'now');if(i==r){add(bs[r-1],'now');bs[r-1].firstChild.outerHTML=friend(k);tone(k);after(1500,function(){uncard();doors(cb,{on:1,free:1});});return;}add(bs[i],'now');mk('nth',NTH[i+1],bs[i]);pluck(i);i++;after(say(['or'+i])+120,go);})();});}});
   b.num=p<10?p:0;bs[p-1]=b;})(i+1);
  again();if(op.lit){add(bs[r-1],'lit');focusOn(bs[r-1],true);}}
-function learn(cb){var a=['bond','big','ord','door'].filter(function(k){return !SAVE.off[k=='door'?'ord':k];}),k;if(!a.length){ask(topicQ(ROOMQ[room]),cb);return;}k=deckOf('learn',a);if(k=='door')doors(cb);else{k=gen(k);ask(k,cb);}}
+function learn(cb){var a=['bond','big','shape','ord','story','door'].filter(function(k){return !SAVE.off[k=='door'?'ord':k];}),k;if(!a.length){ask(topicQ(ROOMQ[room]),cb);return;}k=deckOf('learn',a);if(k=='door')doors(cb);else{k=gen(k);ask(k,cb);}}
