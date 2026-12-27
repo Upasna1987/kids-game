@@ -185,3 +185,46 @@ button{position:absolute;padding:0;margin:0;border:0;background:none;cursor:inhe
 #note{position:absolute;left:70px;top:632px;width:1140px;margin:0;font-size:23px;line-height:1.35;color:#fff;text-align:center}
 .file{position:absolute;left:-999px;top:0;width:10px;height:10px;opacity:0}
 @media (prefers-reduced-motion:reduce){.kid.turn .ph,.hop{-webkit-animation:none;animation:none}}
+/* stickers */
+.stk{display:inline-block;vertical-align:top}
+.sq{-webkit-animation:sq .7s;animation:sq .7s}
+@-webkit-keyframes sq{0%,100%{-webkit-transform:scale(1,1)}20%{-webkit-transform:scale(1.28,.68)}42%{-webkit-transform:scale(.8,1.24)}62%{-webkit-transform:scale(1.12,.9)}80%{-webkit-transform:scale(.95,1.05)}}
+@keyframes sq{0%,100%{transform:scale(1,1)}20%{transform:scale(1.28,.68)}42%{transform:scale(.8,1.24)}62%{transform:scale(1.12,.9)}80%{transform:scale(.95,1.05)}}
+.soft{-webkit-animation:soft .7s;animation:soft .7s}
+@-webkit-keyframes soft{30%{-webkit-transform:scale(1.15)}60%{-webkit-transform:scale(.95)}}
+@keyframes soft{30%{transform:scale(1.15)}60%{transform:scale(.95)}}
+.in{-webkit-animation:sq .9s .4s;animation:sq .9s .4s}
+.room .tile{position:absolute}
+.won{position:absolute;left:20px;top:130px;width:170px;z-index:70;text-align:center;pointer-events:none;-webkit-transition:-webkit-transform .55s ease-in,opacity .55s ease-in;transition:transform .55s ease-in,opacity .55s ease-in}
+.won.lg{left:490px;top:170px;width:300px}
+.won b{display:inline-block;background:#fff;border-radius:20px;padding:2px 16px;font-size:22px;white-space:nowrap}
+.won.lg b{font-size:38px;padding:4px 26px;border-radius:30px}
+.won.rr b{background:#ffd21f}
+#album .scene{position:absolute;left:40px;top:116px;width:880px;height:570px;border-radius:34px;overflow:hidden}
+.tab.cur{background:#ffd21f}
+#album .pill{overflow:hidden;white-space:nowrap}
+.cnt{position:absolute;left:990px;top:36px;width:250px;font-size:32px;color:#fff;text-align:center}
+.put{width:130px;height:130px;border-radius:30px}
+.tr{width:126px;height:140px;border-radius:26px;background:#fff}
+.tr .stk{margin:6px 1px}
+.tr .rk{left:-6px;top:-8px;width:38px;height:38px;line-height:38px;font-size:23px}
+.x{position:absolute;right:4px;bottom:4px;background:#ffd21f;border-radius:14px;padding:0 9px;font-size:22px;line-height:28px}
+.none{position:absolute;left:966px;top:240px;width:254px;font-size:29px;line-height:1.3;text-align:center}
+.zone,.tip{display:none;position:absolute}
+.zone{left:946px;top:116px;width:294px;height:570px;border-radius:34px;background:#fff6e0;text-align:center;font-size:32px}
+.zone div{margin-top:90px}
+.zone.hot{background:#ffd21f}
+.tip{left:210px;top:634px;width:540px;height:46px;line-height:46px;border-radius:23px;background:#2b2350;color:#fff;font-size:26px;text-align:center}
+.hold .zone,.hold .tip{display:block}
+.hold .rk,.hold .x{display:none}
+.held{position:absolute;left:0;top:0;width:150px;height:150px;z-index:40;-webkit-transition:-webkit-transform .1s linear;transition:transform .1s linear}
+/* family surprises and the puppy */
+.peek{width:104px;height:104px;border-radius:50%;border:5px solid #ffc629;box-sizing:border-box}
+.gold{width:400px;height:400px;margin:22px auto 0;border-radius:50%;border:20px solid #ffc629;box-shadow:0 0 0 8px #d98c00,inset 0 0 0 4px #fff3b0;overflow:hidden;box-sizing:border-box}
+.gold.gsq{border-radius:26px;width:490px;height:490px}
+.gold img{width:100%;height:100%;display:block}
+.fram{position:absolute;left:545px;top:136px;width:190px;height:190px;border:14px solid #ffc629;border-radius:16px;box-sizing:border-box;box-shadow:0 0 0 5px #d98c00;overflow:hidden}
+.fram img{width:100%;height:100%;display:block}
+.pup{position:absolute;left:0;top:0;width:200px;height:136px;z-index:26;pointer-events:none;-webkit-transition:-webkit-transform 1.1s linear,opacity .4s;transition:transform 1.1s linear,opacity .4s}
+.pup b{position:absolute;left:40px;top:-26px;background:#fff;border-radius:14px;padding:0 12px;font-size:21px;line-height:28px}
+.pup.yap svg{-webkit-animation:hop .4s 4;animation:hop .4s 4}

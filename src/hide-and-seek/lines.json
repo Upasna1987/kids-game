@@ -1756,5 +1756,245 @@
 "af_heart",
 0.95,
 1
+],
+"sticker": [
+"You won a sticker!",
+"af_heart",
+0.95,
+1
+],
+"rare": [
+"Ooh! A rare, sparkly sticker!",
+"af_heart",
+0.95,
+1
+],
+"page": [
+"This is your sticker page. Put your stickers anywhere you like!",
+"af_heart",
+0.95,
+1
+],
+"full": [
+"This page is full. Try the next page!",
+"af_heart",
+0.95,
+1
+],
+"allten": [
+"You found all ten friends!",
+"af_heart",
+0.95,
+1
+],
+"t_puffy": [
+"So squishy!",
+"af_heart",
+0.95,
+1
+],
+"t_jelly": [
+"So wobbly!",
+"af_heart",
+0.95,
+1
+],
+"t_fuzzy": [
+"So fuzzy!",
+"af_heart",
+0.95,
+1
+],
+"t_glitter": [
+"So sparkly!",
+"af_heart",
+0.95,
+1
+],
+"t_foil": [
+"So shiny!",
+"af_heart",
+0.95,
+1
+],
+"s_rB": [
+"Queen Button!",
+"af_heart",
+0.95,
+1
+],
+"s_rL": [
+"Princess Loomie!",
+"af_heart",
+0.95,
+1
+],
+"s_rF": [
+"Princess Fluff!",
+"af_heart",
+0.95,
+1
+],
+"s_rP": [
+"Princess Pip!",
+"af_heart",
+0.95,
+1
+],
+"s_rZ": [
+"Princess Zippy!",
+"af_heart",
+0.95,
+1
+],
+"s_rM": [
+"Queen Mop!",
+"af_heart",
+0.95,
+1
+],
+"s_rN": [
+"King Nib!",
+"af_heart",
+0.95,
+1
+],
+"s_rC": [
+"Sir Cobble!",
+"af_heart",
+0.95,
+1
+],
+"s_gC": [
+"Castle!",
+"af_heart",
+0.95,
+1
+],
+"s_gK": [
+"Crown!",
+"af_heart",
+0.95,
+1
+],
+"s_gW": [
+"Magic wand!",
+"af_heart",
+0.95,
+1
+],
+"s_gG": [
+"Heart gem!",
+"af_heart",
+0.95,
+1
+],
+"s_pL": [
+"Sunny Loomie!",
+"af_heart",
+0.95,
+1
+],
+"s_pT": [
+"Bloomy Tuffet!",
+"af_heart",
+0.95,
+1
+],
+"s_pF": [
+"Snowy Fluff!",
+"af_heart",
+0.95,
+1
+],
+"s_pN": [
+"Splashy Nib!",
+"af_heart",
+0.95,
+1
+],
+"s_pP": [
+"Windy Pip!",
+"af_heart",
+0.95,
+1
+],
+"s_pC": [
+"Rocky Cobble!",
+"af_heart",
+0.95,
+1
+],
+"s_xC": [
+"Rainbow Castle!",
+"af_heart",
+0.95,
+1
+],
+"s_xB": [
+"Golden Button!",
+"af_heart",
+0.95,
+1
+],
+"s_xZ": [
+"Crystal Zippy!",
+"af_heart",
+0.95,
+1
+],
+"s_xM": [
+"Moon Queen Mop!",
+"af_heart",
+0.95,
+1
+],
+"shh": [
+"Shh! Did you hear something?",
+"af_heart",
+0.95,
+1
+],
+"fam_m": [
+"Surprise! It is Mummy!",
+"af_heart",
+0.95,
+1
+],
+"fam_d": [
+"Surprise! It is Daddy!",
+"af_heart",
+0.95,
+1
+],
+"fam_b": [
+"Surprise! Who is this baby?",
+"af_heart",
+0.95,
+1
+],
+"fam_g": [
+"Surprise! Woof, woof!",
+"af_heart",
+0.95,
+1
+],
+"fam_f": [
+"Hooray! You found Mummy and Daddy!",
+"af_heart",
+0.95,
+1
+],
+"puppy": [
+"Sniff, sniff! The puppy knows where to look!",
+"af_heart",
+0.95,
+1
+],
+"room6": [
+"The flower bedroom.",
+"af_heart",
+0.95,
+1
 ]
 }
