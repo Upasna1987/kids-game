@@ -4030,5 +4030,101 @@
 "af_heart",
 0.95,
 1
+],
+"potfind": [
+"Magic potion! Put in three words with this sound.",
+"af_heart",
+0.92,
+1
+],
+"potrule": [
+"Magic potion! Find the three words that follow this rule.",
+"af_heart",
+0.92,
+1
+],
+"potbad": [
+"Splat! That word does not fit. Listen.",
+"af_heart",
+0.92,
+1
+],
+"potmore": [
+"Magic potion! Add drops until there are enough. Then stir!",
+"af_heart",
+0.92,
+1
+],
+"potless": [
+"Too many drops! Take some out. Then stir!",
+"af_heart",
+0.92,
+1
+],
+"potdub": [
+"Double potion! Put in the same number again. Then stir!",
+"af_heart",
+0.92,
+1
+],
+"potlow": [
+"Not enough drops yet.",
+"af_heart",
+0.92,
+1
+],
+"pothigh": [
+"Too many drops!",
+"af_heart",
+0.92,
+1
+],
+"z_sprink": [
+"Pop! It is raining sprinkles!",
+"af_heart",
+0.92,
+1
+],
+"z_jelly": [
+"Wobble, wobble! A giant jelly!",
+"af_heart",
+0.92,
+1
+],
+"z_frogs": [
+"Ribbit! Tiny frogs jumped out!",
+"af_heart",
+0.92,
+1
+],
+"z_rainb": [
+"Whoosh! You made a rainbow!",
+"af_heart",
+0.92,
+1
+],
+"z_hiccup": [
+"Hic! The pot has the hiccups!",
+"af_heart",
+0.92,
+1
+],
+"allback": [
+"All your stickers are back! Now make a new page. Want the old one? Press undo.",
+"af_heart",
+0.92,
+1
+],
+"undone": [
+"Your stickers are back how they were!",
+"af_heart",
+0.92,
+1
+],
+"whosebook": [
+"Whose sticker book is it? Pick your face.",
+"af_heart",
+0.92,
+1
 ]
 }

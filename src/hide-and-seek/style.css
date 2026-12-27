@@ -192,7 +192,6 @@ button{position:absolute;padding:0;margin:0;border:0;background:none;cursor:inhe
 .won.lg b{font-size:38px;padding:4px 26px;border-radius:30px}
 .won.rr b{background:#ffd21f}
 #album .scene{position:absolute;left:40px;top:116px;width:880px;height:570px;border-radius:34px;overflow:hidden}
-.tab.cur{background:#ffd21f}
 #album .pill{overflow:hidden;white-space:nowrap}
 .cnt{position:absolute;left:990px;top:36px;width:250px;font-size:32px;color:#fff;text-align:center}
 .put{width:130px;height:130px;border-radius:30px}
@@ -278,3 +277,30 @@ button{position:absolute;padding:0;margin:0;border:0;background:none;cursor:inhe
 .far .ob img{width:236px;height:236px;left:-37px;top:-48px}
 .nigh .ob img{width:296px;height:296px;left:-67px;top:-100px}
 .nigh .cr{width:132px;height:132px;left:19px;top:22px}
+/* potions */
+.need{position:absolute;left:0;width:1160px;top:100px;font-size:38px;line-height:62px}
+.need b{font-size:54px;color:#c0271a}
+.pot{position:absolute;left:70px;top:246px;width:360px;height:300px}
+.silly{position:absolute;left:70px;top:128px;width:360px;height:210px;z-index:8;-webkit-animation:hop .5s 5;animation:hop .5s 5}
+.cnt3{position:absolute;left:70px;top:186px;width:360px;height:60px}
+.cnt3 i{display:inline-block;width:60px;height:60px;margin:0 8px;opacity:.2}
+.cnt3 i.f{opacity:1}
+.cnt3 svg{width:60px;height:60px}
+.pwhy{position:absolute;left:30px;top:552px;width:430px}
+#card .pwhy .why{font-size:24px;padding:8px 16px}
+.jar{height:134px;font-size:56px;border-color:#8b7bd8}
+.jar u{color:#c0271a;text-decoration-thickness:5px}
+.dr{position:absolute;left:520px;top:276px;width:560px;text-align:left}
+.cnt2{position:absolute;left:520px;top:172px;width:560px;font-size:78px;line-height:1.2;text-align:left;color:#5b3fa8}
+.pk{background:#fff;color:#2b2350;box-shadow:0 7px 0 #b9aee0}
+.pk svg{position:absolute;left:28px;top:16px;width:60px;height:60px}
+.pk span{margin-left:60px}
+.pn .big{font-size:38px}
+.big.lit{box-shadow:0 0 0 9px #ffd21f}
+.pot.up{top:222px}
+#album #more,#album #allb{padding:0;text-align:center}
+/* whose sticker book it is */
+.mine{position:absolute;left:136px;top:12px;width:262px;height:92px;white-space:nowrap;overflow:hidden;text-align:left}
+.mine .ph{display:inline-block;vertical-align:middle;width:92px;height:92px;border-radius:50%;overflow:hidden;border:6px solid #ffd21f;box-sizing:border-box;background:#fff;margin-right:12px}
+.mine .ph img,.mine .ph svg{width:100%;height:100%;display:block}
+.mine b{display:inline-block;vertical-align:middle;max-width:154px;overflow:hidden;color:#fff;font-size:34px;line-height:46px}

@@ -70,7 +70,7 @@ function nameLine(id){return id.charAt(0)=='f'?'me'+id.charAt(1):'s_'+id;}
 function squish(e,id){var k='sq';rem(e,k);void e.offsetWidth;add(e,k);tone(STK[id].t);setTimeout(function(){rem(e,k);},720);}
 
 /* ---------- Winning stickers. Every fifth right answer or find, and every solved mystery. Nothing is ever taken away. ---------- */
-function cleanBook(b){var r={own:{},pg:[[],[],[]],n:0},k,i,j,p;b=b||{};for(k in b.own||{})if(STK[k]&&b.own[k]>0)r.own[k]=Math.min(99,b.own[k]|0);r.n=(b.n|0)%5;for(i=0;i<3;i++){p=(b.pg||[])[i]||[];for(j=0;j<p.length&&j<PAGE;j++)if(p[j]&&r.own[p[j][0]])r.pg[i].push([p[j][0],p[j][1]|0,p[j][2]|0]);}return r;}
+function cleanBook(b){var r={own:{},pg:[[],[],[]],n:0},k,i,j,p;b=b||{};for(k in b.own||{})if(STK[k]&&b.own[k]>0)r.own[k]=Math.min(99,b.own[k]|0);r.n=(b.n|0)%5;for(i=0;i<3;i++){p=(b.pg||[])[i]||[];for(j=0;j<p.length&&j<PAGE;j++)if(p[j]&&r.own[p[j][0]])r.pg[i].push([p[j][0],p[j][1]|0,p[j][2]|0]);}if(b.old)r.old=cleanBook({own:b.own,pg:b.old}).pg;return r;}
 var PAGE=24,won=[],popAt=0;
 /* Family photos from earlier versions are cleared from this device. A photo on a player stays. */
 ['fam','pics','seen','famW','famL','pack'].forEach(function(k){delete SAVE[k];});save();
@@ -97,20 +97,29 @@ function(){var i,c=['#ff7a7a','#ffb25e','#ffe26b','#7fd99a','#7db4ff','#b99aff']
 function(){var i,s=R(0,0,880,570,0,'#241a63')+C(690,120,62,'#ffeaa0')+C(664,104,10,'#efd07a')+C(712,144,14,'#efd07a');for(i=0;i<46;i++)s+=C(12+(i*173)%860,14+(i*97)%360,1.5+(i%3),'#fff','opacity=".85"');for(i=0;i<8;i++)s+=star(60+(i*211)%800,50+(i*83)%260,9,'#ffd21f');
  return s+P('M0 420 Q200 330 420 400 T880 380 V570 H0z','#5b3fa8')+P('M0 480 Q260 420 500 470 T880 450 V570 H0z','#8b6fe0')+P('M120 440 l16 -54 l18 54z M160 446 l12 -36 l14 36z M640 424 l18 -62 l20 62z M690 428 l12 -38 l14 38z','#8fdcf5')+P('M120 440 l16 -54 l2 54z M640 424 l18 -62 l2 62z','#d6fbf3');}];
 var hold=null,bk={kid:0,sc:0,at:0};
-function album(){var n=kids().length;if(bk.kid>=Math.max(1,n))bk.kid=0;show('album');bk.at=0;drawBook();say(['page']);}
+/* Every child has their own book. With two or more players the book is always chosen first, and an open book only ever shows and moves that child's stickers. */
+function album(){var a=kids(),c,f,b,w;if(a.length<2){openBook(0);return;}w=me();c=card('who','<h2>Whose sticker book?</h2>');
+ f=cards(c,a.length,150,function(b,i){key(b,i+1);mk('ph','',b).appendChild(face(a[i]));label(b,nameOf(i));b.go=function(){uncard();openBook(i);};});
+ b=btn('pill','Back',c,540,604,'Back',back);b.style.width='200px';focusOn(f[w]||f[0],true);again=function(){say(['whosebook']);};again();}
+function openBook(i){bk.kid=i;bk.at=0;bk.sc=0;show('album');drawBook();say(['page']);}
 function left(b){var u={},i,j,a=[],k;for(i=0;i<3;i++)for(j=0;j<b.pg[i].length;j++)u[b.pg[i][j][0]]=(u[b.pg[i][j][0]]||0)+1;for(k in b.own)if(STK[k]&&b.own[k]>(u[k]||0))a.unshift([k,b.own[k]-(u[k]||0)]);return a;}
 function drawBook(want){var h=$('album'),b=SAVE.stk[bk.kid],a=kids(),i,e,t=left(b),n=0,k,f=null,pg=b.pg[bk.sc],pages=Math.max(1,Math.ceil(t.length/6));hold=null;foc=null;if(bk.at>=pages)bk.at=pages-1;h.innerHTML='';
  mk('bg',svg(1280,720,R(0,0,1280,720,0,['#e84f8a','#0f9a94','#7a5bd0','#d98a1f'][bk.kid])+R(946,116,294,570,34,'#fff6e0')),h);e=mk('scene',svg(880,570,SCENE[bk.sc]()),h);
  btn('ico',HOUSE,h,34,20,'Back to the house',back);
- for(i=0;i<Math.max(1,a.length);i++)(function(i){var q=btn('pill tab'+(i==bk.kid?' cur':''),'',h,136+i*(a.length>2?452/a.length:226),26,'Sticker page',function(){bk.kid=i;bk.at=0;drawBook('tab'+i);});q.id='tab'+i;q.style.width=(a.length>2?452/a.length-12:212)+'px';if(a.length>2)q.style.fontSize='18px';q.appendChild(document.createTextNode(a[i]&&a[i].name?a[i].name:'My stickers'));})(i);
+ e=mk('mine','',h);if(a[bk.kid])mk('ph','',e).appendChild(face(a[bk.kid]));k=a.length?nameOf(bk.kid):'My stickers';e=mk('','',e,'b');e.style.fontSize=Math.min(34,Math.floor(255/k.length))+'px';e.appendChild(document.createTextNode(k));
+ if(a.length>1){e=btn('pill','Other book',h,410,26,'Other book',album);e.style.width='180px';}
  e=btn('pill','Next page',h,604,26,'Next page',function(){bk.sc=(bk.sc+1)%3;drawBook('next');});e.id='next';e.style.width='190px';
  e=btn('pill','Friends',h,810,26,'Friends',shelf);e.style.width='170px';for(k in b.own)n+=b.own[k];mk('cnt',n+' sticker'+(n==1?'':'s'),h);
  for(i=0;i<pg.length;i++)(function(p,i){var q=btn('put','',h,40+p[1]-65,116+p[2]-65,STK[p[0]].n,function(){grab(p[0],i,q);});sticker(p[0],130,q);if(want===i)f=q;})(pg[i],i);
  for(i=0;i<6&&bk.at*6+i<t.length;i++)(function(p,i){var q=btn('tr','',h,960+(i%2)*138,130+Math.floor(i/2)*150,STK[p[0]].n,function(){if(pg.length>=PAGE){say(['full']);squish(q.firstChild,p[0]);return;}grab(p[0],-1,q);});sticker(p[0],124,q);if(p[1]>1)mk('x','x'+p[1],q);key(q,i+1);if(!f&&(want===undefined||want==='tray'))f=q;})(t[bk.at*6+i],i);
  if(!t.length)mk('none','All your stickers are on your pages! You can move them.',h);
- if(pages>1){e=btn('pill','More',h,1000,598,'More stickers',function(){bk.at=(bk.at+1)%pages;drawBook('more');});e.id='more';e.style.width='186px';e.style.background='#ffd21f';}
+ if(pages>1){e=btn('pill','More',h,960,598,'More stickers',function(){bk.at=(bk.at+1)%pages;drawBook('more');});e.id='more';e.style.width='116px';e.style.background='#ffd21f';}
+ k=b.pg.some(function(g){return g.length;});if(k||b.old){e=btn('pill',k?'All back':'Undo',h,pages>1?1086:1018,598,k?'Put all stickers back':'Put them back how they were',k?allBack:undoBack);e.id='allb';e.style.width='146px';if(!k)e.style.background='#ffd21f';}
  mk('zone','<div>Put back here</div>',h).id='zone';mk('tip','Arrows move it. OK sticks it.',h).id='tip';
  if(typeof want=='string'&&want!='tray')f=$(want);focusOn(f||navs()[1],true);}
+/* Takes every sticker off this child's pages, ready for a fresh start. Undo stays until a new sticker is placed. */
+function allBack(){var b=SAVE.stk[bk.kid];b.old=b.pg;b.pg=[[],[],[]];save();bk.at=0;drawBook('allb');sfx('pop');$('tip').innerHTML='Oops? Press Undo.';say(['allback']);}
+function undoBack(){var b=SAVE.stk[bk.kid];if(!b.old)return;b.pg=b.old;delete b.old;save();bk.at=0;drawBook('allb');sfx('good');say(['undone']);}
 /* A sticker in the hand: arrows or the pointer move it, OK sticks it down. It is saved only when it lands, so leaving loses nothing. */
 function grab(id,from,el){var h=$('album'),p=from<0?null:SAVE.stk[bk.kid].pg[bk.sc][from],e=mk('held','',h),o={id:id,from:from,x:p?p[1]:440,y:p?p[2]:300,tray:false};sticker(id,150,e);squish(e.firstChild,id);say([nameLine(id),'t_'+STK[id].t]);
  el.style.visibility=from<0?'':'hidden';if(foc)rem(foc,'foc');foc=null;add(h,'hold');
@@ -118,7 +127,7 @@ function grab(id,from,el){var h=$('album'),p=from<0?null:SAVE.stk[bk.kid].pg[bk.
  function lim(){o.x=Math.max(65,Math.min(815,o.x));o.y=Math.max(65,Math.min(505,o.y));}
  o.move=function(dx,dy){if(o.tray){if(dx<0){o.tray=false;o.x=815;}}else if(dx>0&&o.x>=815)o.tray=true;else{o.x+=dx*42;o.y+=dy*42;lim();}draw();};
  o.to=function(cx,cy){var r=$('stage').getBoundingClientRect(),s=r.width/1280,x=(cx-r.left)/s,y=(cy-r.top)/s;o.tray=x>932;if(!o.tray){o.x=Math.round(x-40);o.y=Math.round(y-116);lim();}draw();};
- o.drop=function(){var g=SAVE.stk[bk.kid].pg[bk.sc],at;if(from>=0)g.splice(from,1);if(!o.tray)g.push([id,o.x,o.y]);at=g.length-1;var ok=save(),put=!o.tray,q;rem(h,'hold');drawBook(from<0||!put?'tray':at);if(put){q=h.querySelectorAll('.put')[at];squish(q.firstChild,id);dash(h,40+g[at][1],100+g[at][2],'C',STK[id].rare?6:3);}else sfx('pop');if(!ok)$('album').querySelector('.cnt').innerHTML='Not saved';};
+ o.drop=function(){var g=SAVE.stk[bk.kid].pg[bk.sc],at;if(from>=0)g.splice(from,1);if(!o.tray){g.push([id,o.x,o.y]);delete SAVE.stk[bk.kid].old;}at=g.length-1;var ok=save(),put=!o.tray,q;rem(h,'hold');drawBook(from<0||!put?'tray':at);if(put){q=h.querySelectorAll('.put')[at];squish(q.firstChild,id);dash(h,40+g[at][1],100+g[at][2],'C',STK[id].rare?6:3);}else sfx('pop');if(!ok)$('album').querySelector('.cnt').innerHTML='Not saved';};
  o.undo=function(){rem(h,'hold');drawBook(from<0?'tray':from);};
  hold=o;draw();}
 
