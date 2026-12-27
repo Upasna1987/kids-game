@@ -1463,36 +1463,6 @@
 0.95,
 1
 ],
-"fam_m": [
-"Surprise! It is Mummy!",
-"af_heart",
-0.95,
-1
-],
-"fam_d": [
-"Surprise! It is Daddy!",
-"af_heart",
-0.95,
-1
-],
-"fam_b": [
-"Surprise! Who is this baby?",
-"af_heart",
-0.95,
-1
-],
-"fam_g": [
-"Surprise! Woof, woof!",
-"af_heart",
-0.95,
-1
-],
-"fam_f": [
-"Hooray! You found Mummy and Daddy!",
-"af_heart",
-0.95,
-1
-],
 "puppy": [
 "Sniff, sniff! The puppy knows where to look!",
 "af_heart",
@@ -3989,14 +3959,8 @@
 0.95,
 1
 ],
-"fam_n": [
-"Surprise! Look who it is!",
-"af_heart",
-0.95,
-1
-],
 "pickpal": [
-"Pick a friend to be. Then type your name.",
+"Pick your picture. Then type your name.",
 "af_heart",
 0.92,
 1
@@ -4060,5 +4024,11 @@
 "af_jessica",
 0.95,
 1.1
+],
+"glint": [
+"Surprise! A rare, sparkly friend!",
+"af_heart",
+0.95,
+1
 ]
 }

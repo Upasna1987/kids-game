@@ -60,35 +60,32 @@ function stickerSvg(id){var q=STK[id],t=q.t,a=q.a(),i,s,d='',n=7,sd=id.charCodeA
 /* Drawn one at a time with a short rest between, so a slow TV keeps answering the remote */
 var SHOP={},ART=[];function nextArt(){var f=ART.shift();if(f)f();else nextArt.on=0;}
 /* A canvas with the sticker on it. The first one drawn is kept and copied. */
-/* Family stickers: the photo as it is, in a round gold frame. Only on a device with unlocked photos. */
-function famPic(m,src){var i=new Image();i.onload=function(){var x=m.c.getContext('2d'),j,g=x.createLinearGradient(20,10,240,250);g.addColorStop(0,'#fff3b0');g.addColorStop(.35,'#ffc629');g.addColorStop(.6,'#fff0a0');g.addColorStop(1,'#d98c00');x.fillStyle=g;for(j=0;j<18;j++){x.beginPath();x.arc(130+106*Math.cos(j*.3491),130+106*Math.sin(j*.3491),20,0,7);x.fill();}x.beginPath();x.arc(130,130,112,0,7);x.fill();x.save();x.beginPath();x.arc(130,130,94,0,7);x.clip();x.drawImage(i,36,36,188,188);x.restore();m.ok=1;for(j=0;j<m.w.length;j++)m.w[j]();m.w=[];};i.src=src;}
-function cutPic(m,src){var i=new Image();i.onload=function(){m.c.getContext('2d').drawImage(i,0,0,260,260);m.ok=1;for(var j=0;j<m.w.length;j++)m.w[j]();m.w=[];};i.src=src;}
 function sticker(id,z,par,cls){var c=mk('stk '+(cls||''),'',par,'canvas'),m=SHOP[id];c.width=c.height=z>170?260:200;c.style.width=c.style.height=z+'px';
  function put(){try{c.getContext('2d').drawImage(m.c,0,0,c.width,c.height);}catch(e){}}
- if(m&&m.ok){put();return c;}if(!m){m=SHOP[id]={w:[]};m.c=document.createElement('canvas');m.c.width=m.c.height=260;var i=new Image();if(STK[id].photo){(STK[id].cut?cutPic:famPic)(m,STK[id].photo);m.w.push(put);return c;}
+ if(m&&m.ok){put();return c;}if(!m){m=SHOP[id]={w:[]};m.c=document.createElement('canvas');m.c.width=m.c.height=260;var i=new Image();
   i.onload=function(){try{m.c.getContext('2d').drawImage(i,0,0,260,260);}catch(e){}m.ok=1;for(var j=0;j<m.w.length;j++)m.w[j]();m.w=[];setTimeout(nextArt,25);};i.onerror=function(){setTimeout(nextArt,25);};ART.push(function(){i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(stickerSvg(id));});if(!nextArt.on){nextArt.on=1;setTimeout(nextArt,0);}}
  m.w.push(put);return c;}
 SND.puffy=[[420,160,0,.12,'sine'],[180,520,.12,.2,'sine']];SND.jelly=[[300,170,0,.1,'sine'],[170,340,.1,.1,'sine'],[340,210,.2,.1,'sine'],[210,380,.3,.16,'sine']];SND.fuzzy=[[190,150,0,.16,'sine'],[230,170,.16,.2,'sine']];SND.glitter=[[1568,1568,0,.18,'sine'],[2093,2093,.08,.18,'sine'],[2637,2637,.16,.35,'sine']];SND.foil=[[988,1319,0,.14],[1319,1976,.12,.35,'sine']];
-/* Photos only grow and shrink a little, so faces keep their shape */
 function nameLine(id){return id.charAt(0)=='f'?'me'+id.charAt(1):'s_'+id;}
-function squish(e,id){var k=STK[id].photo?'soft':'sq';rem(e,k);void e.offsetWidth;add(e,k);tone(STK[id].t);setTimeout(function(){rem(e,k);},720);}
+function squish(e,id){var k='sq';rem(e,k);void e.offsetWidth;add(e,k);tone(STK[id].t);setTimeout(function(){rem(e,k);},720);}
 
 /* ---------- Winning stickers. Every fifth right answer or find, and every solved mystery. Nothing is ever taken away. ---------- */
 function cleanBook(b){var r={own:{},pg:[[],[],[]],n:0},k,i,j,p;b=b||{};for(k in b.own||{})if(STK[k]&&b.own[k]>0)r.own[k]=Math.min(99,b.own[k]|0);r.n=(b.n|0)%5;for(i=0;i<3;i++){p=(b.pg||[])[i]||[];for(j=0;j<p.length&&j<PAGE;j++)if(p[j]&&r.own[p[j][0]])r.pg[i].push([p[j][0],p[j][1]|0,p[j][2]|0]);}return r;}
 var PAGE=24,won=[],popAt=0;
-SAVE.fam=cleanFam(SAVE.fam);SAVE.pics=cleanPics(SAVE.pics);SAVE.seen=SAVE.seen||{};babySwap();famReady();save();
+/* Family photos from earlier versions are cleared from this device. A photo on a player stays. */
+['fam','pics','seen','famW','famL','pack'].forEach(function(k){delete SAVE[k];});save();
 SAVE.stk=SAVE.stk||[];
 function bookFor(i){var k,had=SAVE.stk[i],b=cleanBook(had);if(!had){b.own={fB:1,fF:1,gK:1};for(k in SAVE.got)if(STK['f'+k])b.own['f'+k]=1;}SAVE.stk[i]=b;}
 (function(){for(var i=0;i<MAXP;i++)bookFor(i);})();
 function me(){return turn;}
-function draw1(i,k){var own=SAVE.stk[i].own,a=[],b=[],r=[],x;x=picsLeft(i);if(x.length&&Math.random()<.4)return x[rnd(x.length)];for(x in STK){if(STK[x].photo)continue;if(STK[x].rare){r.push(x);continue;}if(x.charAt(0)=='f'&&!SAVE.got[x.charAt(1)])continue;(own[x]?b:a).push(x);}
+function draw1(i,k){var own=SAVE.stk[i].own,a=[],b=[],r=[],x;for(x in STK){if(STK[x].rare){r.push(x);continue;}if(x.charAt(0)=='f'&&!SAVE.got[x.charAt(1)])continue;(own[x]?b:a).push(x);}
  if(Math.random()<.1){x=r.filter(function(y){return !own[y];});return (x.length?x:r)[rnd((x.length?x:r).length)];}
  x=a.filter(function(y){return owner(y)==k;});if(x.length)return x[rnd(x.length)];if(a.length&&Math.random()<.8)return a[rnd(a.length)];return b.length?b[rnd(b.length)]:a[rnd(a.length)];}
 /* The sticker pops up, then flies to the winner's corner. Big ones speak, small ones only make a sound. */
 function give(i,k,large,fix){var id=fix||draw1(i,k),q=STK[id],b=SAVE.stk[i],t=new Date().getTime(),w=Math.max(0,popAt-t);b.own[id]=(b.own[id]||0)+1;won.push(id);save();popAt=t+w+(large?2700:1900);
  setTimeout(function(){if(cur!='play')return;var e=mk('won'+(large?' lg':'')+(q.rare?' rr':''),'',$('stage')),z=large?300:170,s;sticker(id,z,e);mk('','',e,'b').appendChild(document.createTextNode(q.n));s=e.firstChild;squish(s,id);if(q.rare){sfx('win');dash($('stage'),large?640:110,large?330:260,'C',7);}
   setTimeout(function(){e.style.webkitTransform=e.style.transform='translate('+(88-(large?640:105))+'px,'+(480+i*136-(large?330:215))+'px) scale(.12)';e.style.opacity=0;},large?2000:1300);setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e);},large?2600:1900);},w);
- return w+(large?Math.max(2500,say(fix?['rare']:q.photo?['sticker']:[q.rare?'rare':'sticker',nameLine(id)])+300):0);}
+ return w+(large?Math.max(2500,say(fix?['rare']:[q.rare?'rare':'sticker',nameLine(id)])+300):0);}
 function point(i){var b=SAVE.stk[i];if(++b.n>=5){b.n=0;give(i,'',false);}}
 
 /* ---------- Sticker pages: three scenes for each child ---------- */
@@ -128,37 +125,21 @@ function grab(id,from,el){var h=$('album'),p=from<0?null:SAVE.stk[bk.kid].pg[bk.
 /* The tile in the house shows the newest stickers */
 function homeStickers(b){var a=[],i,k,j=me(),o;for(i=0;i<2&&!a.length;i++){o=SAVE.stk[(j+i)%MAXP].own;for(k in o)if(STK[k])a.unshift(k);}for(i=0;i<3&&i<a.length;i++){var c=sticker(a[i],112,b,'tile');c.style.left=(4+i*90)+'px';c.style.top=(62+(i%2)*18)+'px';}}
 
-/* ---------- Family surprises. The photos and labels come only from the locked pack on this device. ---------- */
-function cleanFam(a){var r=[],i,f;for(i=0;a&&i<a.length&&i<8;i++){f=a[i]||{};if(/^[mdbgfn]$/.test(f.k)&&goodPhoto(f.p))r.push({k:f.k,n:String(f.n||'').slice(0,20),p:f.p});}return r;}
-/* A child's baby photo becomes the player photo. The photo it replaces takes the baby's place as a surprise. Matched by name, so nothing is mixed up. */
-function babySwap(){var i,j,f,k,p;for(i=0;i<SAVE.kids.length;i++){k=SAVE.kids[i];for(j=0;j<SAVE.fam.length;j++){f=SAVE.fam[j];if(k.name&&k.photo&&f.k=='b'&&f.n.toLowerCase().slice(-k.name.length-1)==' '+k.name.toLowerCase()){p=k.photo;k.photo=f.p;f.p=p;f.k='n';f.n=k.name;SAVE.seen[j]=0;}}}}
-function famReady(){var i,f,id;for(i=0;i<SAVE.fam.length;i++){f=SAVE.fam[i];id='y'+i;delete SHOP[id];if(f.k!='f')STK[id]={n:f.n,t:'glitter',rare:1,photo:f.p};}for(i=0;i<40;i++){delete STK['z'+i];delete SHOP['z'+i];}for(i=0;i<SAVE.pics.length;i++)STK['z'+i]={n:SAVE.pics[i].n,t:'puffy',photo:SAVE.pics[i].p,cut:1};}
-/* Photo stickers: cut out with a white edge, faces as they are. They are won like any other sticker, but only on a device with unlocked photos. */
-function cleanPics(a){var r=[],i,f;for(i=0;a&&i<a.length&&i<40;i++){f=a[i]||{};if(goodPhoto(f.p))r.push({n:String(f.n||'').slice(0,24),p:f.p});}return r;}
-function picsLeft(i){var a=[],x;for(x in STK)if(STK[x].cut&&!SAVE.stk[i].own[x])a.push(x);return a;}
-/* Each child has one to play with as soon as the photos are unlocked */
-function firstPics(){var i,a=mix(picsLeft(0));for(i=0;i<SAVE.kids.length;i++){bookFor(i);if(a[i]&&!SAVE.stk[i].own[a[i]]&&picsLeft(i).length==SAVE.pics.length)SAVE.stk[i].own[a[i]]=1;}}
-/* The first surprise comes before the second or third round after unlocking, then about one round in four */
-function famTime(){var i,n=0,w;for(i=0;i<SAVE.fam.length;i++)if(SAVE.fam[i].k!='f')n++;if(!n)return false;w=typeof SAVE.famW=='number'?SAVE.famW:1+rnd(2);if(w>0){SAVE.famW=w-1;save();return false;}SAVE.famW=3+rnd(3);save();return true;}
-function famOf(k){for(var i=0;i<SAVE.fam.length;i++)if(SAVE.fam[i].k==k)return i;return -1;}
-function parents(){var m=famOf('m'),d=famOf('d');return m>=0&&d>=0&&SAVE.seen[m]&&SAVE.seen[d];}
-function img(src,cls,par){var i=document.createElement('img');i.alt='';i.className=cls;i.src=src;par.appendChild(i);return i;}
-function famFrame(p){var f=famOf('f');if(f<0||!parents())return;var d=mk('fram','',p);img(SAVE.fam[f].p,'',d);}
-/* Something rustles where nobody should be */
-function famHide(){var a=[],i,w,s,rank='mdgbn';for(i=0;i<SAVE.fam.length;i++)if(SAVE.fam[i].k!='f')a.push(i);if(a.length>1)a=a.filter(function(i){return i!==SAVE.famL;});a=mix(a).sort(function(x,y){function v(i){return SAVE.seen[i]?9:rank.indexOf(SAVE.fam[i].k);}return v(x)-v(y);});if(SAVE.seen[a[0]])a=mix(a);w=a[0];SAVE.famL=w;i=rnd(8);s=spots[i];busy=true;clue(T('Shh! What was that?'));
+/* ---------- Now and then a rare sparkly friend rustles where nobody should be ---------- */
+function rareTime(){var w=typeof SAVE.rareW=='number'?SAVE.rareW:1+rnd(2);SAVE.rareW=w>0?w-1:3+rnd(3);save();return w<=0;}
+function rareHide(){var a=[],x,i=rnd(8),s=spots[i],id;for(x in STK)if(STK[x].rare&&x!=SAVE.rareL)a.push(x);a=mix(a).sort(function(p,q){var o=SAVE.stk[me()].own;return (o[p]||0)-(o[q]||0);});id=SAVE.rareL=a[0];busy=true;clue(T('Shh! What was that?'));
  again=function(){say(['shh']);add(s.el,'wig');setTimeout(function(){rem(s.el,'wig');},520);};
  again();after(900,function(){add(s.el,'wig');});after(1500,function(){rem(s.el,'wig');target=i;mode='peek';busy=false;clue(T('Who is hiding there?'));first();});
- MISSION.hit=function(j){busy=true;mode='';var f=SAVE.fam[w],had=parents();s.cr.innerHTML='';img(f.p,'peek',s.cr);add(s.el,'pop');sfx('pop');after(900,function(){famCard(f,w,function(){SAVE.seen[w]=1;save();var both=!had&&parents()&&famOf('f')>=0;function end(){var d=duo();group().forEach(function(i){var o=SAVE.stk[i].own;if(i!=me())o['y'+w]=(o['y'+w]||0)+1;});d=d?say(['surp']):0;after(Math.max(d,give(me(),'',true,'y'+w))+200,function(){mission();});}if(both)famCard(SAVE.fam[famOf('f')],-1,end);else end();});});};}
-function famCard(f,w,cb){var c=card('ask fam','<h2></h2>'),o=mk(f.k=='f'?'gold gsq':'gold','',c),t=c.firstChild,baby=f.k=='b',j;img(f.p,'',o);t.innerHTML=baby?'Who is this baby?':'Surprise!';focusOn(btn('hear',EAR,c,1048,14,'Hear it again',function(){again();}),true);
- function show2(){t.innerHTML='';t.appendChild(document.createTextNode(f.n+'!'));sfx('win');for(j=0;j<4;j++)dash($('over'),200+j*290,200+(j%2)*130,['C','L','T','B'][j],5);}
- again=function(){say([baby?'fam_b':'fam_'+f.k]);};var d=say([baby?'fam_b':'fam_'+f.k]);after(baby?d+1500:900,function(){show2();after(3200,function(){uncard();cb();});});}
+ MISSION.hit=function(){busy=true;mode='';s.cr.innerHTML='';sticker(id,114,s.cr);add(s.el,'pop');sfx('pop');power('C',$('play'),pos[i][0]+85,pos[i][1]-10);after(1100,function(){rareCard(id,function(){var d=duo();group().forEach(function(j){var o=SAVE.stk[j].own;if(j!=me())o[id]=(o[id]||0)+1;});d=d?say(['surp']):0;after(Math.max(d,give(me(),'',true,id))+200,function(){mission();});});});};}
+function rareCard(id,cb){var c=card('ask','<h2></h2>'),j;c.firstChild.appendChild(document.createTextNode(STK[id].n+'!'));sticker(id,400,c);focusOn(btn('hear',EAR,c,1048,14,'Hear it again',function(){again();}),true);sfx('win');for(j=0;j<4;j++)dash($('over'),200+j*290,200+(j%2)*130,['C','L','T','B'][j],5);
+ again=function(){say(['glint',nameLine(id)]);};after(Math.max(3200,say(['glint',nameLine(id)])+500),function(){uncard();cb();});}
 
 /* ---------- The puppy sniffs its way to the right place ---------- */
-function sniff(i,cb){var q=pos[i]||[600,500],x=Math.max(20,q[0]-150),y=q[1]<400?q[1]+42:q[1]+44,e=mk('pup',svg(220,150,puppy()),$('play')),g=famOf('g');if(g>=0)mk('','',e,'b').appendChild(document.createTextNode(SAVE.fam[g].n));busy=true;
+function sniff(i,cb){var q=pos[i]||[600,500],x=Math.max(20,q[0]-150),y=q[1]<400?q[1]+42:q[1]+44,e=mk('pup',svg(220,150,puppy()),$('play'));busy=true;
  function at(a,b){e.style.webkitTransform=e.style.transform='translate('+a+'px,'+b+'px)';}
  at(-260,560);say(['puppy']);after(60,function(){at(Math.max(20,x-120),560);});after(1250,function(){at(x,y);});after(2000,function(){tone('woof');add(e,'yap');busy=false;cb();});
  setTimeout(function(){e.style.opacity=0;},4300);setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e);},4700);}
 SND.woof=[[320,150,0,.13,'square'],[360,150,.24,.15,'square']];
 
 if(location.hash=='#play'&&window.history.replaceState)try{history.replaceState(null,'','#house');}catch(e){}
-fit();title();if(FAMILY)setup();
+fit();title();

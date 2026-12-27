@@ -5,35 +5,74 @@ function duo(){return group().length>1;}
 function nextOf(t){var g=group();return g.length?g[(g.indexOf(t)+1)%g.length]:0;}
 function syncTurn(){var g=group();turn=g.indexOf(SAVE.turn)>=0?SAVE.turn:g[0]||0;}
 if(!SAVE.on&&(SAVE.play===0||SAVE.play===1))SAVE.on=[SAVE.play];delete SAVE.play;
-/* What each place in the list was taught, and which sounds it misses */
-function places(){var i;SAVE.taught=SAVE.taught||[];SAVE.missed=SAVE.missed||[];for(i=0;i<MAXP;i++){SAVE.taught[i]=SAVE.taught[i]||{};SAVE.missed[i]=SAVE.missed[i]||{};}}
+/* What each player was taught, which sounds they miss, and their gems. An old shared pile goes to every player already here, so nobody loses gems. */
+function places(){var i;SAVE.taught=SAVE.taught||[];SAVE.missed=SAVE.missed||[];if(!SAVE.purse){SAVE.purse=[];for(i=0;i<MAXP;i++)SAVE.purse[i]=i<Math.max(1,SAVE.kids.length)?SAVE.gems||0:0;SAVE.gemSeen=SAVE.purse.slice();delete SAVE.gems;}for(i=0;i<MAXP;i++){SAVE.purse[i]=SAVE.purse[i]||0;SAVE.gemSeen[i]=SAVE.gemSeen[i]||0;SAVE.taught[i]=SAVE.taught[i]||{};SAVE.missed[i]=SAVE.missed[i]||{};}}
 places();syncTurn();
 /* Everybody gets the same kinds and number of rounds. One player gets four rounds. */
 function each(t){return group().map(function(){return t;});}
 function deal(){var n=group().length;SAVE.pair=SAVE.pair=='swap'?'snap':'swap';mi=0;mis=n>2?each('mystery'):n>1?each('mystery').concat(each(SAVE.pair)):lvl==1?['mystery','swap','mystery','snap']:['mystery'].concat(mix(['mystery','swap','snap']));}
 function redeal(){var m=mis.length-mi;if(duo()&&m>0)mis=mis.slice(0,mi).concat(each('mystery')).concat(m>2&&group().length==2?each(SAVE.pair):[]);}
-function players(cb,first){var a=kids(),n=a.length,c,i,f=[],w=n>2?230:260,x,sel=group(),b,used=false;
- function done(g,t){if(used)return;used=true;SAVE.on=g;if(t!==undefined)SAVE.turn=t;syncTurn();save();hush();sfx('good');uncard();if(cur=='play')showTurn();cb();}
- function tile(x,y,ks,name,k,fn){var b=btn('whop'+(ks.length>1?' both':''),'',c,x,y,name,fn),j;b.style.width=w+'px';for(j=0;j<ks.length;j++)mk('ph','',b).appendChild(ks[j]<0?mk('',svg(100,100,L('M50 22 V78 M22 50 H78','#5b3fa8',12))):face(a[ks[j]]));mk('','',b,'b').appendChild(document.createTextNode(name));key(b,k);return b;}
- function nm(i){return a[i].name||'Player '+(i+1);}
- function order(g){if(g.length<2){done(g);return;}c=card('ask who','<h2>Who goes first?</h2>');var h=[],x0=(1160-g.length*(w+20)+20)/2;for(var j=0;j<g.length;j++)(function(i,j){h.push(tile(x0+j*(w+20),150,[i],nm(i),j+1,function(){done(g,i);}));})(g[j],j);focusOn(h[Math.max(0,g.indexOf(SAVE.turn))],true);again=function(){say(['whofirst']);};again();}
- c=card('ask who'+(n>2?' who3':''),'<h2>Who is playing?</h2>');var cnt=n+(n<MAXP?1:0)+(n==2||!n?1:0),x0=(1160-cnt*(w+20)+20)/2;
- for(i=0;i<n;i++)(function(i){var q=tile(x0+i*(w+20),n>2?116:150,[i],nm(i),i+1,function(){if(n<3){done([i]);return;}var p=sel.indexOf(i);if(p<0)sel.push(i);else if(sel.length>1)sel.splice(p,1);mark();});f.push(q);if(n>2)mk('tick',svg(50,50,C(25,25,23,'#35a24a')+L('M13 26 L22 35 L38 16','#fff',6)),q);})(i);
- function mark(){for(var i=0;i<n;i++)if(sel.indexOf(i)>=0)add(f[i],'in');else rem(f[i],'in');}
- i=n;if(n==2)f.push(tile(x0+2*(w+20),150,[0,1],'Both',++i,function(){order([0,1]);}));
- if(!n){b=tile(x0,150,[],'Just play',++i,function(){done([]);});mk('ph','',b).appendChild(mk('',friend('B')));f.push(b);}
- if(n<MAXP)tile(x0+(cnt-1)*(w+20),n>2?116:150,[-1],'Add a player',i+1,function(){addPlayer(function(){players(cb);},function(){players(cb);});});
- if(n>2){mark();b=btn('big','Play!',c,440,560,'Play',function(){order(sel.sort());});b.style.width='280px';mk('story whoh','Press a face to put it in or out.',c);focusOn(b,true);}
- else focusOn(f[n==2&&sel.length>1?2:n?sel[0]:0],true);
- again=function(){say(['whoplay']);};again();}
-/* A new player: pick one of our friends, then type a name. Saved on this device only, never a photo. */
-function addPlayer(ok,no){var c=card('ask pals','<h2>Pick a friend to be</h2>'),i,used={},f;for(i=0;i<kids().length;i++)used[kids()[i].pal]=1;again=function(){say(['pickpal']);};
- for(i=0;i<11;i++)(function(k,i){var b=btn('pickc',friend(k)+'<b>'+CAST[k].n+'</b>',c,42+(i%6)*181,120+Math.floor(i/6)*212,CAST[k].n,function(){var p={name:'',av:0,pal:k,photo:''};letters(p,0,function(){if(!p.name)p.name=CAST[k].n;SAVE.kids=cleanKids(SAVE.kids.concat([p]));if(SAVE.on)SAVE.on.push(SAVE.kids.length-1);bookFor(SAVE.kids.length-1);save();ok();});});b.style.width='172px';b.style.height='196px';if(used[k])add(b,'off');else if(!f)f=b;})(ORDER[i],i);
- i=btn('pill','Back',c,480,566,'Back',no);i.style.width='200px';focusOn(f,true);again();}
-function dropPlayer(){var c=card('ask','<h2>Remove which player?</h2>'),a=kids(),i,b,x0=(1160-a.length*250+20)/2;
- mk('story','Their stickers go too. Press the same face twice.',c);
- for(i=0;i<a.length;i++)(function(i){var q=btn('whop','',c,x0+i*250,166,'Remove '+(a[i].name||'player'),function(){if(!q.sure){q.sure=1;q.lastChild.innerHTML='Press again';return;}SAVE.kids.splice(i,1);SAVE.stk.splice(i,1);SAVE.taught.splice(i,1);SAVE.missed.splice(i,1);score.splice(i,1);bandOn.splice(i,1);SAVE.on=null;SAVE.turn=0;places();for(var j=0;j<MAXP;j++)bookFor(j);syncTurn();save();home();grown();});q.style.width='230px';mk('ph','',q).appendChild(face(a[i]));mk('','',q,'b').appendChild(document.createTextNode(a[i].name||'Player '+(i+1)));if(!i)focusOn(q,true);})(i);
- b=btn('pill','Back',c,480,600,'Back',function(){grown();});b.style.width='200px';}
+/* The profile screen. Press your face to play. Two or more can also take turns on one screen. */
+function nameOf(i){var k=kids()[i];return k&&k.name||'Player '+(i+1);}
+function done1(g,t,cb){SAVE.on=g;SAVE.turn=t;syncTurn();save();hush();sfx('good');uncard();if(cur=='play')showTurn();cb();}
+/* Evenly spaced cards in the middle of the screen, always with big faces */
+function cards(c,n,at,put){var w=n>3?272:300,g=n>3?28:40,x0=(1280-n*w-(n-1)*g)/2,i,r=[];for(i=0;i<n;i++){var b=btn('whop','',c,x0+i*(w+g),at,'',null);b.style.width=w+'px';put(b,i);r.push(b);}return r;}
+function label(b,t){mk('','',b,'b').appendChild(document.createTextNode(t));b.setAttribute('aria-label',t);}
+function players(cb){var a=kids(),n=a.length,c=card('who','<h2>Who is playing?</h2>'),room1=n<MAXP,cnt=n?n+(room1?1:0):2,f,b,me1=group()[0]||0,x;
+ function redo(){players(cb);}
+ f=cards(c,cnt,132,function(b,i){key(b,i+1);
+  if(i<n){mk('ph','',b).appendChild(face(a[i]));label(b,nameOf(i));b.go=function(){done1([i],i,cb);};}
+  else if(!n&&!i){mk('ph','',b).appendChild(mk('',friend('B')));label(b,'Just play');b.go=function(){done1([],0,cb);};}
+  else{mk('ph new',svg(100,100,L('M50 24 V76 M24 50 H76','#fff',13)),b);label(b,'New player');b.go=function(){newPlayer(redo);};}});
+ for(x=0;x<n;x++)(function(i){var q=btn('pill sml','Change',c,f[i].offsetLeft+f[i].offsetWidth/2-70,534,'Change '+nameOf(i),function(){profile(i,redo);});q.style.width='140px';})(x);
+ if(n>1){b=btn('pill','Take turns',c,500,622,'Take turns on this screen',function(){turns(cb,redo);});b.style.width='280px';b.style.background='#ffd21f';key(b,cnt+1);}
+ focusOn(f[n?me1:1],true);again=function(){say(['whoplay']);};again();}
+/* Taking turns: press the faces in the order they play. The first face goes first. */
+function turns(cb,no){var a=kids(),c=card('who','<h2>Press the faces. First one goes first.</h2>'),o=[],f,go1;
+ function mark(){for(var i=0;i<f.length;i++){var p=o.indexOf(i);f[i].lastChild.innerHTML=p<0?'':String(p+1);if(p<0)rem(f[i],'in');else add(f[i],'in');}if(o.length>1)rem(go1,'off');else add(go1,'off');}
+ f=cards(c,a.length,132,function(b,i){key(b,i+1);mk('ph','',b).appendChild(face(a[i]));label(b,nameOf(i));mk('ord','',b);b.go=function(){var p=o.indexOf(i);if(p<0)o.push(i);else o.splice(p,1);sfx('pop');mark();if(o.length==a.length)focusOn(go1,true);};});
+ go1=btn('big','Play!',c,660,590,'Play',function(){done1(o.slice(),o[0],cb);});go1.style.width='280px';var b=btn('pill','Back',c,390,604,'Back',no);b.style.width='200px';mark();focusOn(f[0],true);again=function(){say(['whofirst']);};again();}
+
+/* A profile has a name and a picture: one of our friends, or a photo cut round. It is saved on this device only and never sent anywhere. */
+function keep(p,i){if(i<0){SAVE.kids=cleanKids(SAVE.kids.concat([p]));i=SAVE.kids.length-1;SAVE.on=[i];SAVE.turn=i;places();bookFor(i);SAVE.purse[i]=i?0:SAVE.purse[0]||0;}else SAVE.kids[i]=cleanKids([p])[0];syncTurn();return save();}
+function newPlayer(ok){var p={name:'',av:0,pal:'',photo:''};picture(p,function(){letters(p,0,function(){if(!p.name)p.name=p.pal?CAST[p.pal].n:'Player '+(kids().length+1);keep(p,-1);ok();});},ok);}
+/* Most TV browsers cannot open a photo, so there we show only the friends */
+function canPhoto(){var f=document.createElement('input');f.type='file';return f.type=='file'&&!f.disabled&&!!window.HTMLCanvasElement&&!!(window.URL||window.webkitURL)&&!/web0s|webos|netcast|smart-?tv|tizen|hbbtv|crkey|aft[a-z]|bravia/i.test(navigator.userAgent);}
+function picture(p,ok,no,msg){var c=card('who','<h2>'+(msg||'Pick your picture')+'</h2>'),i,f,used={},ph=canPhoto();for(i=0;i<kids().length;i++)used[kids()[i].pal]=1;
+ for(i=0;i<11;i++)(function(k,i){var b=btn('pickc',friend(k)+'<b>'+CAST[k].n+'</b>',c,55+(i%6)*197,124+Math.floor(i/6)*232,CAST[k].n,function(){p.pal=k;p.photo='';ok();});if(used[k]&&p.pal!=k)add(b,'off');else if(!f||p.pal==k)f=b;})(ORDER[i],i);
+ if(ph){var u=document.createElement('input');u.type='file';u.accept='image/*';u.className='file';u.tabIndex=-1;c.appendChild(u);u.onchange=function(){if(u.files[0])cropper(u.files[0],function(d){p.photo=d;p.pal='';ok();},function(m){picture(p,ok,no,m);});};
+  i=btn('pickc cam',svg(120,120,R(12,36,96,66,14,'#5b3fa8')+R(42,24,36,20,6,'#5b3fa8')+C(60,69,24,'#fff')+C(60,69,16,'#19a7ce')+C(54,63,5,'#fff')+C(94,50,5,'#ffd21f'))+'<b>My photo</b>',c,55+5*197,356,'My photo',function(){u.click();});}
+ i=btn('pill','Back',c,540,626,'Back',no);i.style.width='200px';focusOn(f,true);again=function(){say(['pickpal']);};if(!msg)again();
+ if(ph)mk('hush','A photo stays on this device. It is never sent anywhere.',c);}
+/* Move and zoom the photo until the face fills the circle */
+function cropper(file,ok,no){var u=(window.URL||window.webkitURL).createObjectURL(file),im=new Image();
+ im.onerror=function(){no('That photo did not open. Try a JPG.');};
+ im.onload=function(){var q=Math.min(1,1200/Math.max(im.width,im.height)),s=document.createElement('canvas'),w=s.width=Math.max(1,Math.round(im.width*q)),h=s.height=Math.max(1,Math.round(im.height*q)),Z=420,base=Z/Math.min(w,h),z=1,x=w/2,y=h>w?Math.max(w/2,h*.4):h/2,c,v,g,b,d=null;s.getContext('2d').drawImage(im,0,0,w,h);(window.URL||window.webkitURL).revokeObjectURL(u);
+  c=card('who','<h2>Put the face in the circle</h2>');v=mk('crop','',c,'canvas');v.width=v.height=Z;g=v.getContext('2d');
+  function draw(){var r=Z/2/(base*z);x=Math.max(r,Math.min(w-r,x));y=Math.max(r,Math.min(h-r,y));g.fillStyle='#fff';g.fillRect(0,0,Z,Z);g.drawImage(s,x-r,y-r,2*r,2*r,0,0,Z,Z);}
+  function step(dx,dy){var r=Z/2/(base*z);x+=dx*r*.18;y+=dy*r*.18;draw();}
+  function zoom(k){z=Math.max(1,Math.min(6,z*k));draw();}
+  function pt(e){var t=e.touches?e.touches[0]:e;return[t.clientX,t.clientY];}
+  function down(e){d=pt(e);e.preventDefault();}
+  function drag(e){if(!d)return;var t=pt(e),k=v.getBoundingClientRect().width/Z*base*z;x-=(t[0]-d[0])/k;y-=(t[1]-d[1])/k;d=t;draw();e.preventDefault();}
+  function up(){if(d){d=null;fresh=new Date().getTime();}}
+  v.addEventListener('mousedown',down);v.addEventListener('mousemove',drag);v.addEventListener('mouseup',up);v.addEventListener('mouseleave',up);v.addEventListener('touchstart',down);v.addEventListener('touchmove',drag);v.addEventListener('touchend',function(e){up();e.preventDefault();});v.addEventListener('wheel',function(e){zoom(e.deltaY<0?1.1:.91);e.preventDefault();});
+  function bt(t,l,X,Y,fn,W){var o=btn('pill arw',t,c,X,Y,l,fn);o.style.width=(W||92)+'px';return o;}
+  function ar(r){return svg(60,60,P('M30 12 L52 44 H8z','#5b3fa8','transform="rotate('+r+' 30 30)"'));}
+  bt(ar(0),'Up',854,150,function(){step(0,-1);});bt(ar(-90),'Left',744,254,function(){step(-1,0);});bt(ar(90),'Right',964,254,function(){step(1,0);});bt(ar(180),'Down',854,358,function(){step(0,1);});
+  bt('+','Bigger',744,470,function(){zoom(1.18);},146).style.fontSize='54px';bt('&minus;','Smaller',910,470,function(){zoom(.85);},146).style.fontSize='54px';
+  b=btn('pill','Back',c,690,604,'Back',function(){no();});b.style.width='180px';b=btn('big','Done',c,900,590,'Done',function(){var o=document.createElement('canvas'),r=Z/2/(base*z);o.width=o.height=240;o.getContext('2d').drawImage(s,x-r,y-r,2*r,2*r,0,0,240,240);ok(o.toDataURL('image/jpeg',.86));});b.style.width='260px';
+  zoom(h>w?1.25:1);focusOn(b,true);again=function(){};};
+ im.src=u;}
+/* Change or remove one profile */
+function profile(i,back1){var k=kids()[i],c=card('who','<h2></h2>'),b,p=mk('ph lone','',c);c.firstChild.appendChild(document.createTextNode(nameOf(i)));p.appendChild(face(k));
+ function redo(){profile(i,back1);}
+ function add1(t,y,fn){var o=btn('big alt',t,c,660,y,t,fn);o.style.width='420px';return o;}
+ b=add1('New name',150,function(){letters(k,0,function(){keep(k,i);redo();});});
+ add1('New picture',270,function(){picture(k,function(){keep(k,i);redo();},redo);});
+ add1('Remove',390,function(o){if(!o.sure){o.sure=1;o.innerHTML='Press again';sfx('bad');return;}SAVE.kids.splice(i,1);SAVE.stk.splice(i,1);SAVE.taught.splice(i,1);SAVE.missed.splice(i,1);SAVE.purse.splice(i,1);SAVE.gemSeen.splice(i,1);score.splice(i,1);bandOn.splice(i,1);SAVE.on=[0];SAVE.turn=0;places();for(var j=0;j<MAXP;j++)bookFor(j);syncTurn();save();back1();});
+ mk('hush','Remove also takes away this player\'s stickers and gems.',c);
+ o=btn('big','Done',c,740,510,'Done',back1);o.style.width='260px';var o;focusOn(o,true);again=function(){};}
 
 /* ---------- Show, then together, then alone. What each child was taught is remembered. ---------- */
 function taught(k,set){var t=SAVE.taught[me()];if(set){t[k]=1;save();}return !!t[k];}
@@ -65,11 +104,3 @@ function lesson(k,cb){var id='hop'+k,ab=Math.abs(k),s=k<0?-1:1,hi=ab==1?10:ab==2
 /* Asks a fresh question of the same kind, with the answers in new places */
 function gen(k,want){var q=WORDS[k]?wordQ(k,want):MATH[k]();q.k=k;return q;}
 function kindOf(k){return k=='Sp'?'spell':WORDS[k]?'sound':k;}
-
-/* ---------- Family photos in Grown-ups: what is loaded, and a way to try one ---------- */
-function photos(){var c=card('ask fams','<h2>Family photos</h2>'),n=0,i,f,b,old=SAVE.fam.length&&SAVE.pack&&SAVE.pack!=LOCKED.s.slice(0,10),r=mk('row','',c);
- for(i=0;i<SAVE.fam.length;i++){f=mk('fm','',r);img(SAVE.fam[i].p,'',f);mk('','',f,'b').appendChild(document.createTextNode(SAVE.fam[i].n));if(SAVE.fam[i].k!='f')n++;}
- mk('story',!n?'No family photos on this TV yet. Press Type the code.':old?'Newer photos are ready. Press Type the code again.':n+' surprises are ready. One hides in the game every few rounds.'+(SAVE.pics.length?'<br>'+SAVE.pics.length+' photo stickers are ready to win.':''),c);
- b=btn('big','Type the code',c,60,520,'Type the code',codepad);b.style.width='360px';if(!n||old)focusOn(b,true);
- if(n){i=btn('big alt','Show me one next',c,450,520,'Show me one next',function(){SAVE.famW=0;save();leave();});i.style.width='400px';if(!old)focusOn(i,true);}
- b=btn('big alt','Back',c,880,520,'Back',function(){uncard();setup();});b.style.width='220px';}

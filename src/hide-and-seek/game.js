@@ -66,7 +66,7 @@ function move(dx,dy){var a=navs(),i,r,b=null,best=1e9,f,x,y,al,ac,d;if(!foc||a.i
   if(al<f.height*.25)continue;d=al+ac*(dx?2.6:1.6);if(d<best){best=d;b=a[i];}}
  if(b)focusOn(b);}
 /* Shows which remote button arrived, on the Grown-ups screen */
-function remote(e){var n=$('note');if(cur=='setup'&&n)n.innerHTML='Remote check: this TV sent button '+(e.keyCode>=48&&e.keyCode<=57?'<b>'+(e.keyCode-48)+'</b>, ':'')+'code '+(e.keyCode|0);}
+function remote(e){var n=$('note');if(n&&n.offsetWidth)n.innerHTML='Remote check: this TV sent button '+(e.keyCode>=48&&e.keyCode<=57?'<b>'+(e.keyCode-48)+'</b>, ':'')+'code '+(e.keyCode|0);}
 document.addEventListener('keydown',function(e){var k=e.keyCode,n=e.key,inp=false;
  remote(e);
  var dg=k>=48&&k<=57?k-48:k>=96&&k<=105?k-96:-1;
@@ -133,11 +133,11 @@ function home(first){var h=$('home'),i,s;show('home');room=-1;h.innerHTML='';
 var GC=[['#19c3c9','#6fe6e4'],['#f0569a','#ffa6cd'],['#ffb52e','#ffe08a'],['#8b5fe0','#c9b1ff'],['#35a24a','#9be3a6'],['#e8412f','#ffa294'],['#3f7ff5','#a9c9ff'],['#ff8a1f','#ffc78f'],['#c43fc0','#f0a5ee'],['#0f8a8f','#7fd3d0']];
 function gemAt(x,y,z,r,o){var c=GC[r%10];return G('translate('+x+' '+y+') scale('+z/48+')',P('M14 4 H34 L45 17 L24 44 L3 17z',c[0])+P('M14 4 L24 17 L34 4z M14 17 H34 L24 44z',c[1]));}
 function gemRows(n,from,z,w){var i,s='';for(i=from;i<n;i++)s+=gemAt((i%10)*w+(i%10>4?w*.35:0),Math.floor(i/10)*z,z,Math.floor(i/10));return s;}
-function treasure(h){var n=SAVE.gems||0,m=n%100,was=Math.min(n,SAVE.gemSeen||0),k=Math.max(0,m-(n-was)),z=Math.min(24,Math.floor(116/Math.max(1,Math.ceil(m/10)))),b=btn('tray','<b>'+n+'</b><span>gem'+(n==1?'':'s')+'</span>',h,28,88,n+' gems. Count them',count10),j,H='';
+function treasure(h){var n=SAVE.purse[me()]||0,m=n%100,was=Math.min(n,SAVE.gemSeen[me()]||0),k=Math.max(0,m-(n-was)),z=Math.min(24,Math.floor(116/Math.max(1,Math.ceil(m/10)))),b=btn('tray','<b>'+n+'</b><span>gem'+(n==1?'':'s')+'</span>',h,28,88,n+' gems. Count them',count10),j,H='';
  for(j=0;j<Math.min(5,Math.floor(n/100));j++)H+='<i>'+svg(48,48,gemAt(0,0,48,0))+'</i>';if(H)mk('hun',H,b);
- mk('gr',svg(250,120,gemRows(k,0,z,24)),b);if(!n)mk('nog','Win gems in the rooms!',b);if(m>k)mk('gr drop',svg(250,120,gemRows(m,k,z,24)),b);if(SAVE.gemSeen!==n){SAVE.gemSeen=n;save();if(m>k)after(450,function(){sfx('pop');});}}
+ mk('gr',svg(250,120,gemRows(k,0,z,24)),b);if(!n)mk('nog','Win gems in the rooms!',b);if(m>k)mk('gr drop',svg(250,120,gemRows(m,k,z,24)),b);if(SAVE.gemSeen[me()]!==n){SAVE.gemSeen[me()]=n;save();if(m>k)after(450,function(){sfx('pop');});}}
 /* A closer look: count the rows in tens, then the ones */
-function count10(){var n=SAVE.gems||0,m=n%100,t=Math.floor(m/10),o=m%10,hu=n-m,z=Math.min(66,Math.floor(400/Math.max(1,Math.ceil(m/10)))),c=card('ask','<h2></h2>'),i,rows=[],b,w=mk('tot','',c),x=(1160-10.35*70)/2-60,at=0;
+function count10(){var n=SAVE.purse[me()]||0,m=n%100,t=Math.floor(m/10),o=m%10,hu=n-m,z=Math.min(66,Math.floor(400/Math.max(1,Math.ceil(m/10)))),c=card('ask','<h2></h2>'),i,rows=[],b,w=mk('tot','',c),x=(1160-10.35*70)/2-60,at=0;
  c.firstChild.innerHTML=(hu?hu/100+' hundred'+(hu>100?'s':'')+', ':'')+t+' ten'+(t==1?'':'s')+' and '+o+' one'+(o==1?'':'s');
  for(i=0;i*10<m;i++){b=mk('grow',svg(740,z,G('translate(0 '+(-i*z)+')',gemRows(Math.min(m,i*10+10),i*10,z,70))),c);b.style.left=x+'px';b.style.top=(116+i*z)+'px';b.style.height=z+'px';rows.push(b);}
  b=btn('big','Back',c,440,548,'Back to the house',function(){home();});b.style.width='280px';focusOn(b,true);w.innerHTML=String(hu);
@@ -161,7 +161,7 @@ function tone(k){if(!AC||SAVE.snd==2)return;var a=SND[k],i,o,g,t,s;for(i=0;i<a.l
 /* ---------- Card helpers ---------- */
 function card(cls,h){var o=$('over'),c=$('card');c.className=cls;c.innerHTML=h;o.style.display='block';if(foc)rem(foc,'foc');foc=null;whose(o,cls);return c;}
 /* Whose round it is stays in view on every card */
-function whose(o,cls){var e=o.querySelector('.whose'),a=kids();if(e)o.removeChild(e);if(cur!='play'||!inRound||a.length<2)return;e=mk('whose','',o);mk('ph','',e).appendChild(face(a[turn]));if(a[turn].name)mk('','',e,'b').appendChild(document.createTextNode(a[turn].name));}
+function whose(o,cls){var e=o.querySelector('.whose'),a=kids();if(e)o.removeChild(e);if(cur!='play'||!inRound||!duo())return;e=mk('whose','',o);mk('ph','',e).appendChild(face(a[turn]));if(a[turn].name)mk('','',e,'b').appendChild(document.createTextNode(a[turn].name));}
 function uncard(){$('over').style.display='none';$('card').className='';if(foc)rem(foc,'foc');foc=null;}
 /* The little dark key shows which number button on the remote picks this answer */
 function key(b,n){b.num=n;mk('rk',String(n),b);return b;}
@@ -263,7 +263,7 @@ function edge(s,w){return '<g stroke="#2b2350" stroke-width="'+w*2+'" stroke-lin
 
 /* ---------- A visit to a room: four missions ---------- */
 var spots=[],lvl=1,mis=[],mi=0,target=-1,wrongs=0,busy=true,mode='',again=function(){},met=[],pos=[],got=0,start=0,sus=[];
-function enter(i){var p=$('play'),r=ROOMS[i],j;show('play');room=i;lvl=Math.min(3,(SAVE.stars[i]||0)+1);met=[];got=0;won=[];mode='';p.innerHTML='';spots=[];mk('bg',svg(1280,720,mute(r.bg())),p);if(i==5)famFrame(p);
+function enter(i){var p=$('play'),r=ROOMS[i],j;show('play');room=i;lvl=Math.min(3,(SAVE.stars[i]||0)+1);met=[];got=0;won=[];mode='';p.innerHTML='';spots=[];mk('bg',svg(1280,720,mute(r.bg())),p);
  btn('ico',HOUSE+'<span>House</span>',p,34,20,'Back to the house',back);
  btn('','',p,0,0,'Say it again',function(){if(!busy)again();}).id='clue';
  btn('ico',HELP+'<span>Help</span>',p,1064,20,'Help',function(){help();});
@@ -271,7 +271,7 @@ function enter(i){var p=$('play'),r=ROOMS[i],j;show('play');room=i;lvl=Math.min(
  for(j=0;j<8;j++)(function(j){var q=r.sp[j],b=btn('spot','<div class="cr"></div><div class="ob">'+svg(150,150,sh()+edge(OBJ[q[0]][1](),5))+'</div>',p,q[1],q[2],OBJ[q[0]][0],function(){tap(j);});b.style.zIndex=j<4?2:4;key(b,j+1);spots.push({el:b,cr:b.firstChild,who:null});})(j);
  showTurn();
  inRound=false;syncTurn();deal();showTurn();clue(T(r.n));after(Math.max(900,say(['room'+i])),mission);}
-function mission(){endRound();if(mi>=mis.length){win3();return;}clear();if(famTime()){famHide();return;}handover(function(){inRound=true;MISSION[mis[mi++]]();});}
+function mission(){endRound();if(mi>=mis.length){win3();return;}clear();if(rareTime()){rareHide();return;}handover(function(){inRound=true;MISSION[mis[mi++]]();});}
 function clue(h){$('clue').innerHTML='<span class="p ear">'+EAR+'</span>'+h;}
 function T(t){return '<span class="t">'+t+'</span>';}
 function V(s,z){return '<span class="p">'+pic(s,z||72)+'</span>';}
@@ -280,11 +280,11 @@ function clear(){var i,s,q;mode='';target=-1;wrongs=0;pos=[];for(i=0;i<8;i++){s=
 function put(i,k){spots[i].who=k;spots[i].cr.innerHTML=friend(k).replace(/^(<svg[^>]*>)([\s\S]*)<\/svg>$/,function(m,a,b){return a+edge(b,5)+'</svg>';});}
 function first(){var a=[],i;for(i=0;i<8;i++)if(i!=target&&!spots[i].who)a.push(i);focusOn(spots[a.length?a[rnd(a.length)]:0].el,true);}
 function pick(n){var a=[],b=[],i;for(i=0;i<ORDER.length;i++)(SAVE.got[ORDER[i]]?b:a).push(ORDER[i]);return mix(mix(a).concat(mix(b)).slice(0,n));}
-function gems(n){var a=kids();SAVE.gems=(SAVE.gems||0)+n;got+=n;score[turn]=(score[turn]||0)+n;showTurn();if(cur=='play')point(me());}
+function gems(n){var a=kids();SAVE.purse[turn]=(SAVE.purse[turn]||0)+n;got+=n;score[turn]=(score[turn]||0)+n;showTurn();if(cur=='play')point(me());}
 /* One child owns a whole round: every clue, the guess, the reveal and the sticker. The turn moves on only when a round is finished, and is remembered. */
 var inRound=false;
 function endRound(){if(!inRound)return;inRound=false;if(duo()){turn=nextOf(turn);SAVE.turn=turn;save();}showTurn();}
-function handover(go){var a=kids(),k,c,b,p;if(a.length<2){go();return;}k=a[turn];busy=true;showTurn();c=card('ask round','<h2></h2>');p=mk('bigph','',c);p.appendChild(face(k));c.firstChild.appendChild(document.createTextNode(k.name?k.name+"'s round!":'Your round!'));mk('story','',c);c.lastChild.appendChild(document.createTextNode('All the clues and the big guess are yours.'));
+function handover(go){var a=kids(),k,c,b,p;if(!duo()){go();return;}k=a[turn];busy=true;showTurn();c=card('ask round','<h2></h2>');p=mk('bigph','',c);p.appendChild(face(k));c.firstChild.appendChild(document.createTextNode(k.name?k.name+"'s round!":'Your round!'));mk('story','',c);c.lastChild.appendChild(document.createTextNode('All the clues and the big guess are yours.'));
  b=btn('big','Go!',c,440,540,'Go',function(){if(b.gone)return;b.gone=1;uncard();sfx('pop');go();});b.style.width='280px';key(b,1);focusOn(b,true);b=btn('pill','Change players',c,860,570,'Change who is playing',function(){players(function(){redeal();handover(go);});});b.style.width='250px';b.style.background='#ffe08a';again=function(){say([duo()?'turn':'ready']);};again();}
 function lineUp(n){var a=[0,1,2,3,4,5,6,7];return mix(a).slice(0,n);}
 
@@ -369,20 +369,18 @@ var OPEN=5;
 function win3(){var i,h='',seen={},n=0,b,was=total(),r=room,st='',a=kids(),c;if((SAVE.stars[r]||0)<3)SAVE.stars[r]=lvl;save();sfx('win');
  for(i=0;i<met.length&&n<5;i++)if(!seen[met[i]]){seen[met[i]]=1;n++;h+='<div class="f hop" style="-webkit-animation-delay:'+i*.12+'s;animation-delay:'+i*.12+'s">'+dressed(met[i])+'</div>';}
  for(i=0;i<3;i++)st+=V(i<SAVE.stars[r]?star(30,32,28,'#ffc629'):star(30,32,28,'#d8d0ee'),84);
- c=card('ask','<h2>You won a star!</h2><div>'+st+'</div><p class="story">Together you found <b>'+got+'</b> gems'+(won.length?' and <b>'+won.length+'</b> sticker'+(won.length>1?'s':''):'')+'!</p><div class="row sm">'+(won.length?'':h)+'</div>');for(i=0;i<won.length&&i<8;i++)sticker(won[i],won.length>6?130:160,c.querySelector('.row'),STK[won[i]].photo?'':'in');
+ c=card('ask','<h2>You won a star!</h2><div>'+st+'</div><p class="story">Together you found <b>'+got+'</b> gems'+(won.length?' and <b>'+won.length+'</b> sticker'+(won.length>1?'s':''):'')+'!</p><div class="row sm">'+(won.length?'':h)+'</div>');for(i=0;i<won.length&&i<8;i++)sticker(won[i],won.length>6?130:160,c.querySelector('.row'),'in');
  b=btn('big',lvl<3?'Harder!':'Again!',c,150,510,'Play again',function(){enter(r);});b.style.width='260px';focusOn(b,true);b=btn('big alt','House',c,750,510,'Back to the house',back);b.style.width='260px';b=btn('big alt','Stickers',c,450,510,'Sticker book',function(){bk.kid=me();album();});b.style.width='260px';
  for(i=0;i<3;i++)power('L',$('over'),250+i*390,170+i%2*60);after(600,function(){var d=say(['star','gems']);if(was<OPEN&&total()>=OPEN)after(d+200,function(){say(['secret']);});});}
 
-/* ---------- Grown-ups: names and photos. Nothing here leaves the device. ---------- */
+/* ---------- Grown-ups. Nothing here leaves the device. ---------- */
 function gate(){var o=$('over'),a=3+rnd(5),b=6+rnd(4),r=mix([a+b,a+b+2,a+b-3]),i;$('card').innerHTML='<h2 style="margin-top:80px">Grown-ups only</h2><p style="font-size:44px;margin-top:20px">'+a+' + '+b+' = ?</p>';o.style.display='block';rem(foc,'foc');foc=null;
  for(i=0;i<3;i++)(function(v,i){var x=btn('big alt',v,$('card'),130+i*240,330,String(v),function(){if(v==a+b)grown();else home();});x.style.width='200px';if(!i)focusOn(x,true);})(r[i],i);}
-var draft;
-/* The shared page has no names, photos or photo pack. Those are on the family page, which saves them on the device. */
-function grown(msg){if(FAMILY){setup(msg);return;}var c,b,y=kids().length?116:150,own=SAVE.kids.length||SAVE.fam.length;if(cur!='home')home();c=card('ask','<h2>Grown-ups</h2>');
- function add1(t,fn){var b=btn('big alt',t,c,380,y,t,fn);b.style.width='400px';y+=104;return b;}
- b=add1('Practice list',practice);if(kids().length)add1('Remove a player',function(){dropPlayer();});if(own&&(SAVE.fam.length||kids().some(function(k){return k.photo;})))add1('Names and photos',function(){location.href='family/';});
- add1('Reset stars',function(b){if(!b.sure){b.sure=1;b.innerHTML='Press again';return;}reset();b.innerHTML='Done';});add1('Back',function(){home();});focusOn(b,true);}
-function reset(){SAVE.stars=[0,0,0,0,0,0,0];SAVE.got={};SAVE.know={};SAVE.gold={};SAVE.gems=0;SAVE.gemSeen=0;SAVE.missed=[];SAVE.taught=[];places();save();}
+function grown(){var c,b,y=150;if(cur!='home')home();c=card('ask','<h2>Grown-ups</h2>');
+ function add1(t,fn){var b=btn('big alt',t,c,380,y,t,fn);b.style.width='400px';y+=112;return b;}
+ b=add1('Practice list',practice);add1('Players',function(){players(function(){home();});});
+ add1('Reset stars',function(b){if(!b.sure){b.sure=1;b.innerHTML='Press again';return;}reset();b.innerHTML='Done';});add1('Back',function(){home();});focusOn(b,true);var n=mk('','Names and photos stay on this device.',c,'p');n.id='note';}
+function reset(){SAVE.stars=[0,0,0,0,0,0,0];SAVE.got={};SAVE.know={};SAVE.gold={};SAVE.purse=[0,0,0,0];SAVE.gemSeen=[0,0,0,0];SAVE.missed=[];SAVE.taught=[];places();save();}
 /* Grown-ups choose what to practice. Missed ones come back by themselves. */
 function practice(){var c=card('ask','<h2>What shall we practice?</h2>'),a=keys(PRACTICE),i,f;for(i=0;i<a.length;i++)(function(k,i){function t(){return (SAVE.off[k]?'Off: ':'On: ')+PRACTICE[k];}var b=btn('pr'+(SAVE.off[k]?' no':''),t(),c,40+(i%3)*364,116+Math.floor(i/3)*96,PRACTICE[k],function(){if(SAVE.off[k])delete SAVE.off[k];else SAVE.off[k]=1;save();b.innerHTML=t();if(SAVE.off[k])add(b,'no');else rem(b,'no');});if(!i)f=b;})(a[i],i);
  i=btn('big','Done',c,860,530,'Done',function(){uncard();grown();});i.style.width='240px';
@@ -396,41 +394,9 @@ function letters(k,i,cb){var o=$('over'),c=$('card'),s=k.name,low='ABCDEFGHIJKLM
  function draw(){t.innerHTML='';t.appendChild(document.createTextNode(s+(s.length<12?'_':'')));}
  function put(ch){if(s.length<12&&!/\d/.test(ch)){s+=s&&s.slice(-1)!=' '?ch.toLowerCase():ch;draw();}}
  function del(){s=s.slice(0,-1);draw();}
- function end(){typing=null;o.style.display='none';c.className='';k.name=s.replace(/^\s+|\s+$/g,'');foc=null;if(cb)cb();else setup('',i);}
+ function end(){typing=null;o.style.display='none';c.className='';k.name=s.replace(/^\s+|\s+$/g,'');foc=null;cb();}
  c.className='keys';c.innerHTML='<h2>Type a name</h2>';t=mk('typed','',c);draw();o.style.display='block';if(foc)rem(foc,'foc');foc=null;
  for(j=0;j<26;j++)(function(ch,j){var b=btn('key',ch,c,44+(j%9)*96,206+Math.floor(j/9)*92,ch,function(){put(ch);});if(!j)f=b;})(low.charAt(j),j);
  j=btn('key','&larr;',c,44+8*96,390,'Delete',del);
  j=btn('big alt','Clear',c,200,492,'Clear',function(){s='';draw();});j.style.width='220px';j=btn('big','Done',c,460,492,'Done',end);j.style.width='280px';
  typing={put:put,del:del,end:end};focusOn(f,true);}
-function leave(){location.href='../';}
-function setup(msg,at){at=at||0;var h=$('setup'),i;if(cur!='setup'){show('setup');draft=cleanKids(SAVE.kids);while(draft.length<2)draft.push({name:'',av:draft.length,photo:''});}h.innerHTML='';foc=null;
- mk('bg',svg(1280,720,R(0,0,1280,720,0,'#5b3fa8')),h);mk('head','Who is playing?',h,'h1');
- for(i=0;i<2;i++)(function(i){var k=draft[i],b=mk('box','',h),m,t,j,f;b.style.left=(60+i*600)+'px';m=mk('me','',b);m.appendChild(face(k));
-  mk('lb','Name',b);t=btn('nm','',b,186,60,'Name. Press to change',function(){letters(k,i);});t.appendChild(document.createTextNode(k.name||'Press to add'));if(i==at)setTimeout(function(){if(cur=='setup')focusOn(t,true);},20);
-  for(j=0;j<6;j++)(function(j){btn('av',kidPic(j),b,26+j*87,190,'Drawn face '+(j+1),function(){k.av=j;k.photo='';k.pal='';setup();});})(j);
-  f=document.createElement('input');f.type='file';f.accept='image/*';f.className='file';f.tabIndex=-1;b.appendChild(f);f.onchange=function(){if(f.files[0])shrink(f.files[0],function(p){if(p){k.photo=p;setup();}else setup('That photo did not open. Try a JPG.');});};
-  var x=btn('pill',k.photo?'Change photo':'Add photo',b,26,300,'Add photo',function(){f.click();});x.style.width='240px';x=btn('pill','Clear',b,290,300,'Clear this child',function(){draft[i]={name:'',av:i,photo:''};setup();});x.style.width='160px';})(i);
- var pf=document.createElement('input');pf.type='file';pf.className='file';pf.tabIndex=-1;h.appendChild(pf);pf.onchange=function(){var r=new FileReader();r.onload=function(){try{var a=JSON.parse(r.result);if(!a.tuckaway)throw 0;draft=cleanKids(a.kids);while(draft.length<2)draft.push({name:'',av:1,photo:''});setup('Loaded. Press Save.');}catch(e){setup('That is not a badge file.');}};r.readAsText(pf.files[0]);};
- var b=btn('pill','Badge file',h,60,546,'Load badge file',function(){pf.click();});b.style.width='165px';
- b=btn('pill','Practice list',h,240,546,'Practice list',practice);b.style.width='190px';
- b=btn('pill','Family photos',h,445,546,'Family photos',photos);b.style.width='205px';
- b=btn('pill','Reset stars',h,665,546,'Reset stars and friends',function(){if(!b2.sure){b2.sure=1;b2.innerHTML='Press again';return;}reset();b2.innerHTML='Done';});b.style.width='175px';var b2=b;
- b=btn('pill','Cancel',h,850,546,'Cancel',leave);b.style.width='150px';b=btn('pill','Save',h,1020,546,'Save',function(){SAVE.kids=cleanKids(draft);SAVE.on=null;places();syncTurn();if(save())leave();else setup('This browser will not save. The names will stay until you close the page.');});b.style.width='200px';b.style.background='#ffd21f';
- var n=mk('','',h,'p');n.id='note';n.appendChild(document.createTextNode(msg||'Names and photos stay on this device. On a TV, press Family photos. To test your remote, press its number buttons here.'));if(msg)focusOn(b,true);}
-/* The photo pack is locked with AES-256-GCM. The key comes from a 20 digit code (PBKDF2, 600,000 rounds). */
-function bytes(s){return new Uint8Array(b64(s));}
-function unlock(code,cb){var c=window.crypto&&(crypto.subtle||crypto.webkitSubtle),u=new Uint8Array(20),i;for(i=0;i<20;i++)u[i]=code.charCodeAt(i);
- if(!c){cb(null,'This browser is too old to unlock photos. Pick a drawn face.');return;}
- try{c.importKey('raw',u,{name:'PBKDF2'},false,['deriveKey']).then(function(k){return c.deriveKey({name:'PBKDF2',salt:bytes(LOCKED.s),iterations:LOCKED.n,hash:{name:'SHA-256'}},k,{name:'AES-GCM',length:256},false,['decrypt']);}).then(function(k){return c.decrypt({name:'AES-GCM',iv:bytes(LOCKED.iv)},k,bytes(LOCKED.d));}).then(function(p){var a=new Uint8Array(p),t='',i;for(i=0;i<a.length;i++)t+=String.fromCharCode(a[i]);cb(JSON.parse(decodeURIComponent(escape(t))));},function(){cb(null,'That code did not work. Check it and try again.');});}
- catch(e){cb(null,'This browser cannot unlock photos. Pick a drawn face.');}}
-function codepad(){var keep;var o=$('over'),c=$('card'),s='',t,j,f,wait=false;
- function draw(){var h='',i;for(i=0;i<20;i++)h+=(i&&i%4==0?' &nbsp;':'')+(s.charAt(i)||'_');t.innerHTML=h;}
- function put(ch){if(wait||!/\d/.test(ch)||s.length>19)return;s+=ch;draw();if(s.length==20){wait=true;t.innerHTML='Unlocking...';var r=run;setTimeout(function(){unlock(s,function(p,m){if(r!=run)return;typing=null;o.style.display='none';c.className='';foc=null;if(p){SAVE.fam=cleanFam(p.fam);SAVE.pics=cleanPics(p.stk);if(SAVE.pack!=LOCKED.s.slice(0,10))SAVE.seen={};SAVE.pack=LOCKED.s.slice(0,10);delete SAVE.famW;keep=SAVE.kids.filter(function(k){return k.pal;});SAVE.kids=cleanKids(p.kids.concat(keep));places();babySwap();famReady();firstPics();draft=cleanKids(SAVE.kids);setup(save()?'Unlocked and saved on this device.':'Unlocked, but this browser will not remember it.');}else setup(m);});},60);}}
- function del(){if(!wait){s=s.slice(0,-1);draw();}}
- function end(){if(wait)return;typing=null;o.style.display='none';c.className='';foc=null;setup();}
- c.className='keys';c.innerHTML='<h2>Type the photo code</h2>';t=mk('typed code','',c);draw();o.style.display='block';if(foc)rem(foc,'foc');foc=null;
- for(j=0;j<10;j++)(function(n,j){var b=btn('key wide',n,c,130+(j%5)*140,206+Math.floor(j/5)*110,n,function(){put(n);});if(!j)f=b;})(String((j+1)%10),j);
- j=btn('big alt','Back',c,200,470,'Back',end);j.style.width='220px';j=btn('big alt','&larr; Delete',c,460,470,'Delete',del);j.style.width='280px';
- typing={put:put,del:del,end:end};focusOn(f,true);}
-function shrink(file,cb){var u=(window.URL||window.webkitURL).createObjectURL(file),i=new Image();i.onerror=function(){cb('');};i.onload=function(){var c=document.createElement('canvas'),w=i.width,h=i.height,z=Math.min(w,h);c.width=c.height=200;c.getContext('2d').drawImage(i,(w-z)/2,(h-z)*.3,z,z,0,0,200,200);cb(c.toDataURL('image/jpeg',.8));};i.src=u;}
-
