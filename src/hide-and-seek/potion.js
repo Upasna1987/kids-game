@@ -53,8 +53,8 @@ function spell(g,k,cb,op){op=op||{};
  count();again();if(op.lit)glow();}
 /* Number potions: add drops, take drops out or double them, then stir */
 function drops(kind,cb,op){op=op||{};if(!op.on&&!taught('drop'+kind)){drops(kind,function(){taught('drop'+kind,1);after(say(['talone'])+100,function(){drops(kind,cb,{on:1});});},{on:1,lit:1,free:1});return;}
- busy=true;var T=[10,12,20][lvl-1],need,s,n,miss=0,over=false,c,p,tray,q,b1,b2,b3,col=BREW[rnd(3)];
- if(kind=='take'){need=3+rnd(T-6);s=need+2+rnd(Math.min(5,T-need-1));}else if(kind=='more'){s=3+rnd([3,4,6][lvl-1]);need=s*2;}else{need=T==12?9+rnd(4):T;s=need-2-rnd(Math.min(6,need-3));}n=s;
+ busy=true;var T=easy()?10:[10,12,20][lvl-1],need,s,n,miss=0,over=false,c,p,tray,q,b1,b2,b3,col=BREW[rnd(3)];
+ if(kind=='take'){need=3+rnd(T-6);s=need+2+rnd(Math.min(5,T-need-1));}else if(kind=='more'){s=3+rnd(easy()?3:[3,4,6][lvl-1]);need=s*2;}else{need=T==12?9+rnd(4):T;s=need-2-rnd(Math.min(6,need-3));}n=s;
  c=card('ask pn','<h2></h2>');head(c.firstChild,op.lit?'do it with me!':'mix the potion!');
  mk('need',kind=='more'?'Double it! Make <b>'+s+' + '+s+'</b> drops':'Make <b>'+need+'</b> drops',c);p=mk('pot up',pot(col),c);q=mk('cnt2','',c);tray=mk('dr','',c);
  again=function(){say([kind=='take'?'potless':kind=='more'?'potdub':'potmore'].concat(op.lit?['ttog']:[]));};focusOn(btn('hear',EAR,c,1048,14,'Hear it again',function(){again();}),true);

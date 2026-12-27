@@ -249,7 +249,7 @@ button{position:absolute;padding:0;margin:0;border:0;background:none;cursor:inhe
 #card .fr i.f{width:38px;margin:3px}
 /* reasons, calm look */
 #card .why{display:inline-block;max-width:1000px;padding:10px 30px;border-radius:26px;background:#dcefff;font-size:33px;line-height:1.25}
-.trk{position:absolute;left:40px;top:540px;width:540px;font-size:23px;line-height:1.3;text-align:left;white-space:pre-line}
+.trk{position:absolute;left:40px;top:548px;width:400px;font-size:21px;line-height:1.3;text-align:left;white-space:pre-line}
 .pill.sml{height:52px;font-size:20px}
 .pup{position:absolute}
 /* who is playing: fills the whole screen, so nothing is cut */

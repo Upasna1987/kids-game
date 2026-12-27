@@ -1,7 +1,13 @@
 /* ---------- Primary 1 maths ideas. Each has a lesson with things that move, then one together, then alone. ---------- */
 /* Every child has a size for each idea. Three right first tries in a row make it bigger, two misses make it smaller. */
 function stepOf(t){var a=SAVE.step=SAVE.step||[],s=a[me()]=a[me()]||{};return s[t]=s[t]||{l:0,r:0};}
-function grew(t,ok,top){var s=stepOf(t);s.r=ok?Math.max(1,s.r+1):Math.min(-1,s.r-1);if(s.r>=3){s.l=Math.min(top,s.l+1);s.r=0;}else if(s.r<=-2){s.l=Math.max(0,s.l-1);s.r=0;}save();}
+function grew(t,ok,top){var s=stepOf(t),m=easy()?CAP[t]:undefined;if(m!==undefined){if(s.l>m)return;top=Math.min(top,m);}s.r=ok?Math.max(1,s.r+1):Math.min(-1,s.r-1);if(s.r>=3){s.l=Math.min(top,s.l+1);s.r=0;}else if(s.r<=-2){s.l=Math.max(0,s.l-1);s.r=0;}save();}
+/* Big numbers are paused unless a grown-up turns them on: sums stay within 10, counting back starts at 20 or less.
+   Each child's saved size is left alone, so everything comes back where it was. */
+var HARD={skip:1,big:1,tens:1},CAP={bond:3,story:1,down:2};
+function easy(){return SAVE.bignum!==1;}
+function open1(k){return !SAVE.off[k]&&!(easy()&&HARD[k]);}
+function sizeNow(t){var l=stepOf(t).l;return easy()&&CAP[t]!==undefined?Math.min(CAP[t],l):l;}
 var TOPS={bond:4,ord:4};
 function txt(x,y,s,z,c){return '<text x="'+x+'" y="'+y+'" font-size="'+z+'" font-weight="600" text-anchor="middle" fill="'+(c||INK)+'" font-family="Fredoka,Verdana,sans-serif">'+s+'</text>';}
 /* Number bonds: a whole on top, two baskets below. The second basket can be covered. */
@@ -9,7 +15,7 @@ function basket(x,n,r,shut){var i,s='',top=n>5?46:74;if(shut)s+=P('M'+(x+6)+' 13
  else for(i=0;i<n;i++)s+=gemAt(x+20+(i%5)*41,top+Math.floor(i/5)*34,36,r);
  return s+P('M'+x+' 122 H'+(x+240)+' L'+(x+216)+' 206 H'+(x+24)+'z','#b9772f')+R(x-6,116,252,18,9,'#d89a4e')+txt(x+120,188,shut?'?':n,52,'#fff');}
 function bondPic(w,a,shut){return svg(900,210,L('M450 50 L190 84 M450 50 L710 84','#8b7bd8',8)+basket(70,a,0,0)+basket(590,w-a,1,shut)+C(450,48,46,'#5b3fa8')+txt(450,66,w,52,'#fff'));}
-MATH.bond=function(){var l=stepOf('bond').l,w=[5,6+rnd(2),8+rnd(2),10,11+rnd(9)][l],a=l==4?10:deckOf('bo'+w,(function(){for(var i=1,r=[];i<w;i++)r.push(i);return r;})());if(l==4&&rnd(2))a=w-10;
+MATH.bond=function(){var l=sizeNow('bond'),w=[5,6+rnd(2),8+rnd(2),10,11+rnd(9)][l],a=l==4?10:deckOf('bo'+w,(function(){for(var i=1,r=[];i<w;i++)r.push(i);return r;})());if(l==4&&rnd(2))a=w-10;
  return{id:'bond',t:'How many in the other basket?',h:bondPic(w,a,1),o:near4(w-a,0,1),r:w-a,x:{a:a,T:w},s:['bq','#'+w,'bq2'],open:function(){return bondPic(w,a,0);}};};
 /* First to tenth */
 var NTH=['','1st','2nd','3rd','4th','5th','6th','7th','8th','9th','10th'],NTHW=['','first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth'];
@@ -20,7 +26,7 @@ MATH.ord=function(){var l=Math.min(3,stepOf('ord').l),n=[5,6,8,10][l],r=1+rnd(Ma
  return{id:'ord',t:'What place is this friend in?',h:'<div class="line1"><i>'+FLAG+'</i>'+h+'</div>',o:o,r:r,d:function(v){return NTH[v];},s:['oq'],x:{n:n}};};
 PRACTICE.bond='Number bonds';PRACTICE.ord='First to tenth';
 /* Lessons. ask() plays one the first time, and again from the Show me button. */
-var LESSON={bond:function(cb){busy=true;var w=stepOf('bond').l<2?5:stepOf('bond').l<4?7:10,c=card('ask teach','<h2></h2>'),i,G0=[],n1,n2,top,on=true;head(c.firstChild,'watch this!');again=function(){};teachBtns(c,'bond',function(){if(on){on=false;hush();uncard();cb();}});
+var LESSON={bond:function(cb){busy=true;var w=sizeNow('bond')<2?5:sizeNow('bond')<4?7:10,c=card('ask teach','<h2></h2>'),i,G0=[],n1,n2,top,on=true;head(c.firstChild,'watch this!');again=function(){};teachBtns(c,'bond',function(){if(on){on=false;hush();uncard();cb();}});
  mk('bk',svg(250,96,P('M4 6 H246 L222 92 H28z','#b9772f')+R(0,0,250,18,9,'#d89a4e')),c).style.left='180px';mk('bk',svg(250,96,P('M4 6 H246 L222 92 H28z','#b9772f')+R(0,0,250,18,9,'#d89a4e')),c).style.left='730px';
  top=mk('whole',String(w),c);n1=mk('part','',c);n1.style.left='180px';n2=mk('part','',c);n2.style.left='730px';for(i=0;i<w;i++)G0.push(mk('gmv',svg(60,60,gemAt(5,5,50,i%2?1:0)),c));
  function put(e,x,y){e.style.webkitTransform=e.style.transform='translate('+x+'px,'+y+'px)';}
@@ -51,4 +57,4 @@ function doors(cb,op){op=op||{};if(!op.on&&!op.free&&!taught('ord')){LESSON.ord(
     after(say(end1?['ow2']:['ow1','or'+p,'ow3'])+200,function(){var i=0;(function go(){if(i)rem(bs[i-1],'now');if(i==r){add(bs[r-1],'now');bs[r-1].firstChild.outerHTML=friend(k);tone(k);after(1500,function(){uncard();doors(cb,{on:1,free:1});});return;}add(bs[i],'now');mk('nth',NTH[i+1],bs[i]);pluck(i);i++;after(say(['or'+i])+120,go);})();});}});
   b.num=p<10?p:0;bs[p-1]=b;})(i+1);
  again();if(op.lit){add(bs[r-1],'lit');focusOn(bs[r-1],true);}}
-function learn(cb){var a=['bond','big','shape','tens','ord','story','door'].filter(function(k){return !SAVE.off[k=='door'?'ord':k];}),k;if(!a.length){ask(topicQ(ROOMQ[room]),cb);return;}k=deckOf('learn',a);if(k=='door')doors(cb);else{k=gen(k);ask(k,cb);}}
+function learn(cb){var a=['bond','big','shape','tens','ord','story','door'].filter(function(k){return open1(k=='door'?'ord':k);}),k;if(!a.length){ask(topicQ(ROOMQ[room]),cb);return;}k=deckOf('learn',a);if(k=='door')doors(cb);else{k=gen(k);ask(k,cb);}}

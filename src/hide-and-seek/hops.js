@@ -5,7 +5,7 @@ function off(f){return function(){return f()+1+rnd(9);};}
 var HOPS=[[[2],[10]],[[5],[10],[-10]],[[10,off(tens(1,4)),1],[-2],[-5]],[[5,function(){return 5*(7+rnd(9));},1],[2,function(){return 2*(20+rnd(24));},1],[-10,off(tens(5,9)),1],[3]],
  [[-5,function(){return 5*(9+rnd(12));},1],[-2,function(){return 2*(20+rnd(31));},1],[2,function(){return 41+2*rnd(24);},1],[10,off(tens(1,4)),1],[-10,off(tens(5,9)),1]]];
 /* The first time, the size follows the room. After that it follows the child. */
-function sizeOf(t){var s=stepOf(t);if(!s.on){s.on=1;s.l=lvl-1;save();}return s.l;}
+function sizeOf(t){var s=stepOf(t);if(!s.on){s.on=1;s.l=lvl-1;save();}return sizeNow(t);}
 function stones(cb){var l=sizeOf('hop'),h=HOPS[l][+deckOf('hop'+l,HOPS[l].map(function(x,i){return String(i);}))],k=h[0];
  function go(){hopOver(k,cb,h[1]);}
  if(h[2]&&!taught('hopbig'+k))bigHop(k,h[1](),go);else if(h[2]||taught('hop'+k))go();else lesson(k,go);}

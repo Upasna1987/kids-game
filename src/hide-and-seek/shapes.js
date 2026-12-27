@@ -44,7 +44,7 @@ LESSON.shape=function(cb){busy=true;var c=card('ask teach','<h2></h2>'),on=true,
 /* ---------- Number stories: friends come to play, or some of them hide ---------- */
 function crowd(k,a,b,up,done){var i,s='',n=up?a+b:a;if(n>10)return '<div class="hold1">'+holds(k,a)+'<div class="more1">'+(up?'+ '+b+' come':b+' hide')+'</div></div>';
  for(i=0;i<n;i++)s+='<span class="'+(up&&i>=a?'new1':!up&&i>=a-b?(done?'gone1':'hid1'):'')+'">'+friend(k)+(!up&&i>=a-b&&!done?'<i></i>':'')+'</span>';return '<div class="crowd">'+s+'</div>';}
-MATH.story=function(){var l=Math.min(3,stepOf('story').l),up=deckOf('stway',['+','-'])=='+',k=deckOf('holder',ORDER),a=[4+rnd(4),7+rnd(3),12+rnd(8),23+rnd(70)][l],b=1+rnd([3,4,4,4][l]),r,o,n=CAST[k].n;if(up&&l<2&&a+b>10)a=10-b;r=up?a+b:a-b;
+MATH.story=function(){var l=Math.min(3,sizeNow('story')),up=deckOf('stway',['+','-'])=='+',k=deckOf('holder',ORDER),a=[4+rnd(4),7+rnd(3),12+rnd(8),23+rnd(70)][l],b=1+rnd([3,4,4,4][l]),r,o,n=CAST[k].n;if(up&&l<2&&a+b>10)a=10-b;r=up?a+b:a-b;
  o=mix([r].concat([r+(up?-1:1),up?a-b:a+b,r+(up?1:-1)].filter(function(v,i,q){return v>=0&&v!==r&&q.indexOf(v)==i;})));
  return{id:'story',t:up?'How many are there now?':'How many can you still see?',h:crowd(k,a,b,up)+'<p class="story">'+a+' friends are playing. '+(up?b+' more '+(b>1?'come':'comes')+'.':b+' of them '+(b>1?'hide':'hides')+'.')+'</p>',o:o,r:r,x:{a:a,b:b,up:up},s:['#'+a,'st_play','#'+b,up?'st_come':'st_hide']};};
 function whyStory(q,v){var x=q.x,y;if(v==(x.up?x.a-x.b:x.a+x.b)&&v!==q.r)return{t:x.up?'More came, so there are more, not fewer.':'Some hid, so there are fewer, not more.',s:[x.up?'st_add':'st_sub',x.up?'cnton':'cntback'],walk:{path:pathOf(x.a,x.b,x.up)}};y=whyBig(q,v);return y;}
