@@ -87,7 +87,7 @@ document.addEventListener('click',function(e){if(e.target&&e.target.type=='file'
  var t=new Date().getTime();if(t-fresh<250)return;fresh=t;var b;if(hold){if(e.detail)hold.to(e.clientX,e.clientY);hold.drop();return;}if(e.detail===0&&foc)b=foc;else{b=near(e.clientX,e.clientY);}if(b){focusOn(b,true);b.go(b);}},true);
 /* The TV Back button usually goes back one page, so each inner screen adds one. */
 function back(){if(location.hash=='#play')history.back();else home();}
-window.addEventListener('hashchange',function(){if(location.hash!='#play'&&cur!='home'&&cur!='title')home();});
+window.addEventListener('hashchange',function(){if(location.hash=='#play'||cur=='home'||cur=='title')return;if(cur=='play'&&npi>=0){location.hash='play';playroom();}else home();});
 function show(id){hush();run++;typing=null;hold=null;var w=$('stage').querySelectorAll('.won'),q;for(q=0;q<w.length;q++)w[q].parentNode.removeChild(w[q]);$('album').className='scr';mode='';$('card').className='';$('over').style.display='none';$(cur).className='scr';cur=id;$(id).className='scr on';if(foc)rem(foc,'foc');foc=null;if(id!='title'&&id!='home'&&location.hash!='#play')location.hash='play';}
 var run=0;function after(ms,fn){var r=run;setTimeout(function(){if(r==run)fn();},ms);}
 function fit(){var w=window.innerWidth||1280,h=window.innerHeight||720,s=Math.min(w/1280,h/720),t='translate('+Math.round((w-1280*s)/2)+'px,'+Math.round((h-720*s)/2)+'px) scale('+s+')',e=$('stage').style;e.webkitTransform=t;e.transform=t;}
@@ -114,17 +114,18 @@ function title(){var t=$('title'),i,s=R(0,0,1280,720,0,'#5b3fa8'),x;
  mk('bg',svg(1280,720,P('M0 610 Q320 530 640 590 T1280 575 V720 H0z','#0f7f6a')),t);
  focusOn(btn('big','Play',t,500,236,'Play',function(){audioOn();home(1);players(function(){home(1);},1);}),true);foc.style.width='280px';foc.num=1;var b=btn('pill','Refresh',t,1100,28,'Refresh the game',function(){location.reload();});b.style.width='150px';
 }
-function home(first){var h=$('home'),i,s;show('home');room=-1;h.innerHTML='';
+function home(first){var h=$('home'),i,s;show('home');room=-1;npi=-1;h.innerHTML='';
  s=R(0,0,1280,720,0,'#ff7a59')+E(200,150,150,40,'#ff9a7f')+E(1130,110,130,34,'#ff9a7f')+P('M0 610 Q640 560 1280 610 V720 H0z','#19a78b');
  s+=P('M640 8 L978 236 H302z','#5b3fa8')+P('M640 8 L1000 250 L978 264 L640 40 L302 264 L280 250z','#3a2478')+R(322,236,636,450,0,'#7b5fd0')+R(850,40,46,110,4,'#3a2478')+S('M322 676 H958');
  mk('bg',svg(1280,720,s),h);mk('','Pick a room',h,'h1');treasure(h);
- var pos=[[470,98,340,134],[336,250,300,204],[644,250,300,204],[336,470,300,204],[985,276,262,194],[1000,64,236,150],[985,484,262,194]],f=null;
+ var pos=[[470,98,340,134],[336,250,300,140],[644,250,300,140],[985,537,262,154],[985,193,262,160],[985,24,262,156],[985,366,262,158]],f=null;
  for(i=0;i<7;i++)(function(i){var lock=i==5&&total()<OPEN,r=ROOMS[i],q=pos[i],b=btn('room','',h,q[0],q[1],r.n,function(){if(lock)say(['locked']);else enter(i);}),j,st='';b.style.width=q[2]+'px';b.style.height=q[3]+'px';
   mk('in',backdrop(r),b);if(lock){mk('lkd','<div>'+LOCK+'</div>'+(OPEN-total())+' more star'+(OPEN-total()==1?'':'s'),b);return;}
   var a=mk('pal',i==5?'':friend(i<5?ORDER[i*2]:'P'),b),c=mk('pal',i==5?'':friend(i<5?ORDER[i*2+1]:'T'),b);a.style.left='14px';c.style.left='88px';if(i==0){a.style.width=a.style.height=c.style.width=c.style.height='70px';a.style.bottom=c.style.bottom='6px';c.style.left='76px';a.style.left='20px';}else a.style.bottom=c.style.bottom=i==4||i==6?'46px':'14px';
   mk('lab',r.n+(i?'<br><small>'+TOPIC[i]+'</small>':''),b);for(j=0;j<3;j++)st+='<i>'+svg(34,34,j<SAVE.stars[i]?STAR:NOSTAR)+'</i>';mk('sts',st,b);if(!f||SAVE.stars[i]<SAVE.stars[f.i]){f=b;f.i=i;}})(i);
- var b=btn('room','',h,644,470,'Sticker book',album);b.style.width='300px';b.style.height='98px';mk('in','',b).style.background='#ffd45e';mk('lab','Stickers',b);
+ var b=btn('room','',h,336,576,'Sticker book',album);b.style.width='300px';b.style.height='98px';mk('in','',b).style.background='#ffd45e';mk('lab','Stickers',b);
  homeStickers(b);
+ b=btn('room npdoor','',h,336,402,'Number playroom',function(){playroom(true);});b.style.width='608px';b.style.height='162px';mk('in','<img alt="" src="'+PIC.playroom+'">',b);['bond','cmp','line','size'].forEach(function(k,i){var e=mk('npd',npImg('n_'+k,112),b);e.style.left=(150+i*112)+'px';});mk('lab','Number playroom<br><small>8 little number games</small>',b);
  b=btn('room','',h,644,576,'Day trips',trips);b.style.width='300px';b.style.height='98px';mk('in','<img alt="" src="'+PIC.garden+'"><img alt="" src="'+PIC.lamps+'">',b).id='trip';mk('lab','Day trips',b);
  b=btn('pill sml','Start page',h,44,634,'Start page',function(){show('title');focusOn($('title').querySelector('.nav'),true);});b.style.width='112px';b=btn('pill sml','Refresh',h,162,634,'Refresh the game',function(){location.reload();});b.style.width='112px';
  b=btn('pill',sndName(),h,44,470,'Sound',function(b){audioOn();SAVE.snd=(SAVE.snd+1)%3;save();setSnd();b.innerHTML=sndName();});b.style.width='230px';
@@ -382,11 +383,11 @@ function win3(){var i,h='',seen={},n=0,b,was=total(),r=room,st='',a=kids(),c;if(
 /* ---------- Grown-ups. Nothing here leaves the device. ---------- */
 function gate(){var o=$('over'),a=3+rnd(5),b=6+rnd(4),r=mix([a+b,a+b+2,a+b-3]),i;$('card').innerHTML='<h2 style="margin-top:80px">Grown-ups only</h2><p style="font-size:44px;margin-top:20px">'+a+' + '+b+' = ?</p>';o.style.display='block';rem(foc,'foc');foc=null;
  for(i=0;i<3;i++)(function(v,i){var x=btn('big alt',v,$('card'),130+i*240,330,String(v),function(){if(v==a+b)grown();else home();});x.style.width='200px';if(!i)focusOn(x,true);})(r[i],i);}
-function grown(){var c,b,y=150;if(cur!='home')home();c=card('ask','<h2>Grown-ups</h2>');
- function add1(t,fn){var b=btn('big alt',t,c,380,y,t,fn);b.style.width='400px';y+=112;return b;}
- b=add1('Practice list',practice);add1('Players',function(){players(function(){home();});});
+function grown(){var c,b,y=112;if(cur!='home')home();c=card('ask','<h2>Grown-ups</h2>');
+ function add1(t,fn){var b=btn('big alt',t,c,380,y,t,fn);b.style.width='400px';y+=101;return b;}
+ b=add1('Practice list',practice);add1('Number playroom',function(){npReport(me());});add1('Players',function(){players(function(){home();});});
  add1('Reset stars',function(b){if(!b.sure){b.sure=1;b.innerHTML='Press again';return;}reset();b.innerHTML='Done';});add1('Back',function(){home();});focusOn(b,true);var n=mk('','Names and photos stay on this device.',c,'p');n.id='note';}
-function reset(){SAVE.stars=[0,0,0,0,0,0,0,0,0];SAVE.got={};SAVE.know={};SAVE.gold={};SAVE.purse=[0,0,0,0];SAVE.gemSeen=[0,0,0,0];SAVE.missed=[];SAVE.taught=[];SAVE.step=[];places();save();}
+function reset(){SAVE.stars=[0,0,0,0,0,0,0,0,0];SAVE.got={};SAVE.know={};SAVE.gold={};SAVE.purse=[0,0,0,0];SAVE.gemSeen=[0,0,0,0];SAVE.missed=[];SAVE.taught=[];SAVE.step=[];SAVE.np=[];places();save();}
 /* Grown-ups choose what to practice. Missed ones come back by themselves. */
 function practice(){var c=card('ask','<h2>What shall we practice?</h2>'),a=keys(PRACTICE),i,f;for(i=0;i<a.length;i++)(function(k,i){function t(){return (SAVE.off[k]?'Off: ':'On: ')+PRACTICE[k];}var b=btn('pr'+(SAVE.off[k]?' no':''),t(),c,40+(i%3)*364,100+Math.floor(i/3)*74,PRACTICE[k],function(){if(SAVE.off[k])delete SAVE.off[k];else SAVE.off[k]=1;save();b.innerHTML=t();if(SAVE.off[k])add(b,'no');else rem(b,'no');});if(!i)f=b;})(a[i],i);
  i=btn('big','Done',c,860,530,'Done',function(){uncard();grown();});i.style.width='240px';

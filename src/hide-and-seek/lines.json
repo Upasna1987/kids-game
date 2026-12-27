@@ -5512,5 +5512,659 @@
 "af_heart",
 0.95,
 1
+],
+"n_room": [
+"Welcome to the number playroom! Pick a game.",
+"af_heart",
+0.92,
+1
+],
+"n_fin": [
+"You played the whole game! You kept thinking, and your brain grew!",
+"af_heart",
+0.92,
+1
+],
+"n_you": [
+"Did you see that?",
+"af_heart",
+0.92,
+1
+],
+"n_e_try": [
+"You kept trying, and you got it!",
+"af_heart",
+0.92,
+1
+],
+"n_e_care": [
+"You looked so carefully!",
+"af_heart",
+0.92,
+1
+],
+"n_e_work": [
+"You worked it out!",
+"af_heart",
+0.92,
+1
+],
+"n_try": [
+"Good try! Let us look together.",
+"af_heart",
+0.92,
+1
+],
+"n_done": [
+"Then press done.",
+"af_heart",
+0.92,
+1
+],
+"n_count": [
+"Let us count them together.",
+"af_heart",
+0.92,
+1
+],
+"n_i_bond": [
+"Let me show you first. A number can break into two parts.",
+"af_heart",
+0.92,
+1
+],
+"n_i_count": [
+"Let me show you first. We touch each one, and say one number.",
+"af_heart",
+0.92,
+1
+],
+"n_i_cmp": [
+"Let me show you first. We match them, one to one.",
+"af_heart",
+0.92,
+1
+],
+"n_i_line": [
+"Let me show you first. After means one step forward.",
+"af_heart",
+0.92,
+1
+],
+"n_i_word": [
+"Let me show you first. Every number has a word.",
+"af_heart",
+0.92,
+1
+],
+"n_i_pat": [
+"Let me show you first. A pattern repeats, again and again.",
+"af_heart",
+0.92,
+1
+],
+"n_i_size": [
+"Let me show you first. We can put things in order by size.",
+"af_heart",
+0.92,
+1
+],
+"n_i_shape": [
+"Let me show you first. Shapes are hiding everywhere.",
+"af_heart",
+0.92,
+1
+],
+"n_b_all": [
+"blocks all together.",
+"af_heart",
+0.92,
+1
+],
+"n_b_split": [
+"Break the blocks anywhere you like!",
+"af_heart",
+0.92,
+1
+],
+"n_b_new": [
+"Can you find a new way to break them?",
+"af_heart",
+0.92,
+1
+],
+"n_b_old": [
+"You found that one already. Try a new place!",
+"af_heart",
+0.92,
+1
+],
+"n_b_here": [
+"are here.",
+"af_heart",
+0.92,
+1
+],
+"n_b_box": [
+"How many are hiding in the box?",
+"af_heart",
+0.92,
+1
+],
+"n_b_empty": [
+"Now count the empty spaces.",
+"af_heart",
+0.92,
+1
+],
+"n_b_make": [
+"Add more blocks, to make",
+"af_heart",
+0.92,
+1
+],
+"n_c_many": [
+"How many can you count?",
+"af_heart",
+0.92,
+1
+],
+"n_c_last": [
+"The last number tells us how many.",
+"af_heart",
+0.92,
+1
+],
+"n_c_touch": [
+"Count one number for each snack.",
+"af_heart",
+0.92,
+1
+],
+"n_c_feed": [
+"I am so hungry! Please give me",
+"af_heart",
+0.92,
+1
+],
+"n_c_less": [
+"That is too many. Take some back.",
+"af_heart",
+0.92,
+1
+],
+"n_c_more": [
+"We need some more.",
+"af_heart",
+0.92,
+1
+],
+"n_c_yum": [
+"Yum, yum! Thank you!",
+"af_heart",
+0.92,
+1
+],
+"n_m_more": [
+"Who has more?",
+"af_heart",
+0.92,
+1
+],
+"n_m_fewer": [
+"Who has fewer?",
+"af_heart",
+0.92,
+1
+],
+"n_m_orsame": [
+"Or is it the same?",
+"af_heart",
+0.92,
+1
+],
+"n_m_eq": [
+"That is the same number!",
+"af_heart",
+0.92,
+1
+],
+"n_m_left": [
+"Look! These ones have no partner.",
+"af_heart",
+0.92,
+1
+],
+"n_m_som": [
+"The one with extra has more.",
+"af_heart",
+0.92,
+1
+],
+"n_m_sof": [
+"The other one has fewer.",
+"af_heart",
+0.92,
+1
+],
+"n_m_ism": [
+"is more than",
+"af_heart",
+0.92,
+1
+],
+"n_m_pair": [
+"Let us match them, one to one.",
+"af_heart",
+0.92,
+1
+],
+"n_m_jm": [
+"Which cup has more juice?",
+"af_heart",
+0.92,
+1
+],
+"n_m_jl": [
+"Which cup has less juice?",
+"af_heart",
+0.92,
+1
+],
+"n_m_look": [
+"Look how high the juice goes in each cup.",
+"af_heart",
+0.92,
+1
+],
+"n_m_same": [
+"Which one has the same number?",
+"af_heart",
+0.92,
+1
+],
+"n_m_find": [
+"Now find another group of",
+"af_heart",
+0.92,
+1
+],
+"n_l_after": [
+"What number comes just after",
+"af_heart",
+0.92,
+1
+],
+"n_l_before": [
+"What number comes just before",
+"af_heart",
+0.92,
+1
+],
+"n_l_btw": [
+"What number is in between",
+"af_heart",
+0.92,
+1
+],
+"n_l_hafter": [
+"After means one step forward.",
+"af_heart",
+0.92,
+1
+],
+"n_l_hbefore": [
+"Before means one step back.",
+"af_heart",
+0.92,
+1
+],
+"n_l_hbetween": [
+"Between means in the middle of both.",
+"af_heart",
+0.92,
+1
+],
+"n_l_isb": [
+"comes before",
+"af_heart",
+0.92,
+1
+],
+"n_l_fwd": [
+"Ride forward! What comes next after",
+"af_heart",
+0.92,
+1
+],
+"n_l_bwd": [
+"Ride backward! What comes next before",
+"af_heart",
+0.92,
+1
+],
+"n_w_read": [
+"Read the word. Which picture matches?",
+"af_heart",
+0.92,
+1
+],
+"n_w_says": [
+"This word says",
+"af_heart",
+0.92,
+1
+],
+"n_w_no": [
+"That picture shows",
+"af_heart",
+0.92,
+1
+],
+"n_w_which": [
+"Count them. Which word says how many?",
+"af_heart",
+0.92,
+1
+],
+"n_w_word": [
+"That word says",
+"af_heart",
+0.92,
+1
+],
+"n_w_need": [
+"But we counted",
+"af_heart",
+0.92,
+1
+],
+"n_p_next": [
+"What comes next?",
+"af_heart",
+0.92,
+1
+],
+"n_p_look": [
+"Look for the part that repeats.",
+"af_heart",
+0.92,
+1
+],
+"n_p_own2": [
+"Make your own pattern! Pick two beads.",
+"af_heart",
+0.92,
+1
+],
+"n_p_own3": [
+"Make your own pattern! Pick three beads.",
+"af_heart",
+0.92,
+1
+],
+"n_p_keep": [
+"Now keep your pattern going!",
+"af_heart",
+0.92,
+1
+],
+"n_p_song": [
+"Listen to your pattern!",
+"af_heart",
+0.92,
+1
+],
+"n_k_r": [
+"Red!",
+"af_heart",
+0.92,
+1
+],
+"n_k_b": [
+"Blue!",
+"af_heart",
+0.92,
+1
+],
+"n_k_y": [
+"Yellow!",
+"af_heart",
+0.92,
+1
+],
+"n_k_g": [
+"Green!",
+"af_heart",
+0.92,
+1
+],
+"n_k_p": [
+"Pink!",
+"af_heart",
+0.92,
+1
+],
+"n_s_biggest": [
+"Which one is the biggest?",
+"af_heart",
+0.92,
+1
+],
+"n_s_smallest": [
+"Which one is the smallest?",
+"af_heart",
+0.92,
+1
+],
+"n_s_tallest": [
+"Which one is the tallest?",
+"af_heart",
+0.92,
+1
+],
+"n_s_shortest": [
+"Which one is the shortest?",
+"af_heart",
+0.92,
+1
+],
+"n_s_longest": [
+"Which one is the longest?",
+"af_heart",
+0.92,
+1
+],
+"n_s_floor": [
+"Look at the tops. Which one goes up the most, and which one goes up the least?",
+"af_heart",
+0.92,
+1
+],
+"n_s_start": [
+"They all start at the same line. Look where each one ends.",
+"af_heart",
+0.92,
+1
+],
+"n_s_o_up_size": [
+"Put them in order! Start with the smallest.",
+"af_heart",
+0.92,
+1
+],
+"n_s_o_dn_size": [
+"Put them in order! Start with the biggest.",
+"af_heart",
+0.92,
+1
+],
+"n_s_o_up_tall": [
+"Put them in order! Start with the shortest.",
+"af_heart",
+0.92,
+1
+],
+"n_s_o_dn_tall": [
+"Put them in order! Start with the tallest.",
+"af_heart",
+0.92,
+1
+],
+"n_s_o_up_long": [
+"Put them in order! Start with the shortest.",
+"af_heart",
+0.92,
+1
+],
+"n_s_o_dn_long": [
+"Put them in order! Start with the longest.",
+"af_heart",
+0.92,
+1
+],
+"n_s_next": [
+"Which one comes next?",
+"af_heart",
+0.92,
+1
+],
+"n_s_no_smaller": [
+"Look again. Another one is smaller.",
+"af_heart",
+0.92,
+1
+],
+"n_s_no_bigger": [
+"Look again. Another one is bigger.",
+"af_heart",
+0.92,
+1
+],
+"n_s_no_shorter": [
+"Look again. Another one is shorter.",
+"af_heart",
+0.92,
+1
+],
+"n_s_no_taller": [
+"Look again. Another one is taller.",
+"af_heart",
+0.92,
+1
+],
+"n_s_no_longer": [
+"Look again. Another one is longer.",
+"af_heart",
+0.92,
+1
+],
+"n_h_f_circle": [
+"Find all the circles!",
+"af_heart",
+0.92,
+1
+],
+"n_h_f_square": [
+"Find all the squares!",
+"af_heart",
+0.92,
+1
+],
+"n_h_f_triangle": [
+"Find all the triangles!",
+"af_heart",
+0.92,
+1
+],
+"n_h_f_rectangle": [
+"Find all the rectangles!",
+"af_heart",
+0.92,
+1
+],
+"n_h_put": [
+"Put our friend",
+"af_heart",
+0.92,
+1
+],
+"n_h_now": [
+"Now our friend is",
+"af_heart",
+0.92,
+1
+],
+"n_h_want": [
+"We want our friend",
+"af_heart",
+0.92,
+1
+],
+"n_h_top": [
+"on the top shelf.",
+"af_heart",
+0.92,
+1
+],
+"n_h_middle": [
+"on the middle shelf.",
+"af_heart",
+0.92,
+1
+],
+"n_h_bottom": [
+"on the bottom shelf.",
+"af_heart",
+0.92,
+1
+],
+"n_h_up": [
+"up in the tree.",
+"af_heart",
+0.92,
+1
+],
+"n_h_down": [
+"down on the grass.",
+"af_heart",
+0.92,
+1
+],
+"n_h_front": [
+"in front of the box.",
+"af_heart",
+0.92,
+1
+],
+"n_h_behind": [
+"behind the box.",
+"af_heart",
+0.92,
+1
+],
+"n_h_far": [
+"far away.",
+"af_heart",
+0.92,
+1
+],
+"n_h_near": [
+"near us.",
+"af_heart",
+0.92,
+1
+],
+"n_h_left": [
+"to the left of the box.",
+"af_heart",
+0.92,
+1
+],
+"n_h_right": [
+"to the right of the box.",
+"af_heart",
+0.92,
+1
 ]
 }
