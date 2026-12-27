@@ -235,3 +235,8 @@ function arcs(x,y,r,c){var i,s='';for(i=0;i<4;i++)s+=L('M'+(x-r+i*r*.22)+' '+y+'
 ROOMS.push({id:'flower',n:'Flower bedroom',c:'#e2603f',q:'mix',root:3,pic:'bg',
  sp:[['rolls',112,236],['petal',276,236],['pillows',838,236],['books',1002,236],['tent',196,508],['chair',462,514],['basket',716,514],['chest',976,508]]});
 TOPIC.push('Sounds and sums');
+/* Day trips: our own garden of glowing trees and our own lamp festival */
+ROOMS.push({id:'garden2',n:'Glowing garden',c:'#5f8069',q:'mix',root:4,pic:'garden',
+ sp:[['tiffin',112,236],['durian',276,236],['kacang',838,236],['orchid',1002,236],['parasol',196,508],['lotus',462,514],['tram',716,514],['leaves',976,508]]});TOPIC.push('Singapore');
+ROOMS.push({id:'lamps',n:'Lamp festival',c:'#b9737c',q:'mix',root:0,pic:'lamps',
+ sp:[['kite',112,236],['matka',276,236],['laddoo',838,236],['elephant',1002,236],['dhol',196,508],['diya',462,514],['garland',716,514],['mango',976,508]]});TOPIC.push('India');

@@ -17,7 +17,7 @@ button{position:absolute;padding:0;margin:0;border:0;background:none;cursor:inhe
 .cast{position:absolute}
 /* home */
 .room{border-radius:14px;overflow:visible;text-align:left}
-.room .in{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:14px;overflow:hidden;border:7px solid #fff3dc;box-sizing:border-box}
+.room .in{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:14px;overflow:hidden;border:7px solid #fff3dc;box-sizing:border-box;-webkit-animation:none!important;animation:none!important}
 .room .pal{position:absolute;bottom:-14px;width:84px;height:84px}
 .room .lab{position:absolute;left:12px;top:12px;font-size:23px;background:#fff;border-radius:18px;padding:3px 14px;white-space:nowrap}
 .room .sts{position:absolute;right:12px;bottom:12px;height:34px;width:108px}
@@ -374,3 +374,5 @@ button{position:absolute;padding:0;margin:0;border:0;background:none;cursor:inhe
 .bx10.full{background:#b9e3f5;border:5px solid #2b2350}
 .teach .gmv{z-index:2}
 .tw svg{width:200px}
+#trip img{position:absolute;top:-10px;height:104px;width:185px;left:-24px}#trip img+img{left:143px}
+.who .room .lab{left:48px}

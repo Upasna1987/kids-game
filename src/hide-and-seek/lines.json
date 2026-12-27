@@ -5494,5 +5494,23 @@
 "af_heart",
 0.95,
 1
+],
+"trips": [
+"Where shall we go today?",
+"af_heart",
+0.92,
+1
+],
+"room7": [
+"The glowing garden, in Singapore!",
+"af_heart",
+0.95,
+1
+],
+"room8": [
+"The lamp festival, in India!",
+"af_heart",
+0.95,
+1
 ]
 }

@@ -120,7 +120,7 @@ function grab(id,from,el){var h=$('album'),p=from<0?null:SAVE.stk[bk.kid].pg[bk.
  hold=o;draw();}
 
 /* The tile in the house shows the newest stickers */
-function homeStickers(b){var a=[],i,k,j=me(),o;for(i=0;i<2&&!a.length;i++){o=SAVE.stk[(j+i)%MAXP].own;for(k in o)if(STK[k])a.unshift(k);}for(i=0;i<3&&i<a.length;i++){var c=sticker(a[i],112,b,'tile');c.style.left=(4+i*90)+'px';c.style.top=(62+(i%2)*18)+'px';}}
+function homeStickers(b){var a=[],i,k,j=me(),o;for(i=0;i<2&&!a.length;i++){o=SAVE.stk[(j+i)%MAXP].own;for(k in o)if(STK[k])a.unshift(k);}for(i=0;i<3&&i<a.length;i++){var c=sticker(a[i],72,b,'tile');c.style.left=(116+i*58)+'px';c.style.top=(8+(i%2)*8)+'px';}}
 
 /* ---------- Now and then a rare sparkly friend rustles where nobody should be ---------- */
 function rareTime(){var w=typeof SAVE.rareW=='number'?SAVE.rareW:1+rnd(2);SAVE.rareW=w>0?w-1:3+rnd(3);save();return w<=0;}
