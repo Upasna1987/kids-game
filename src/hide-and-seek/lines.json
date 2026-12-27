@@ -1,578 +1,1760 @@
 {
 "hello": [
-"Welcome to Tuckaway House! Pick a room.",
+"Welcome to Tuckaway House, detectives! Pick a room.",
 "af_heart",
 0.92,
 1
 ],
-"peek": [
-"Friends are hiding! Look for peeking eyes.",
+"meet": [
+"Meet the friends!",
 "af_heart",
-0.92,
+0.95,
+1
+],
+"trail": [
+"Somebody left a trail! Watch where it goes.",
+"af_heart",
+0.95,
+1
+],
+"stop": [
+"Where did the trail stop?",
+"af_heart",
+0.95,
 1
 ],
 "who": [
-"Who is hiding?",
+"Somebody is hiding here! Who is it?",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"behind": [
-"Look behind the",
+"kit": [
+"It is a kitty.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"number": [
-"Find the number",
+"nokit": [
+"It is not a kitty.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"count": [
-"Count the cookies. Find that number.",
+"len3": [
+"Its name has three letters.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"more": [
-"One more cookie! How many now?",
+"len4": [
+"Its name has four letters.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"letter": [
-"Find the letter",
+"len5": [
+"Its name has five letters.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"small": [
-"Find the small letter",
+"len6": [
+"Its name has six letters.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"starts": [
-"Which letter starts the name",
+"dbl": [
+"Its name has double letters.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"next": [
-"What comes next?",
+"nodbl": [
+"Its name has no double letters.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"color": [
-"Look behind the color",
+"hb": [
+"It dropped this headband.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"mix": [
-"Mix",
+"sh": [
+"Here is its shadow.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"and": [
-"and",
+"cu": [
+"Look very, very close.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"make": [
-"What color do we make?",
+"watch": [
+"Watch where they hide!",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"look": [
-"Look carefully! Remember where they hide.",
+"swap": [
+"Uh oh! They are swapping places!",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"where": [
-"Where is",
+"c_kit": [
+"Quick! Catch only the kitties!",
 "af_heart",
-0.92,
+0.95,
+1
+],
+"c_nokit": [
+"Quick! Catch the friends who are not kitties!",
+"af_heart",
+0.95,
+1
+],
+"c_len3": [
+"Quick! Catch the names with three letters!",
+"af_heart",
+0.95,
+1
+],
+"c_len6": [
+"Quick! Catch the names with six letters!",
+"af_heart",
+0.95,
+1
+],
+"c_dbl": [
+"Quick! Catch the names with double letters!",
+"af_heart",
+0.95,
+1
+],
+"notthat": [
+"Oops! Not that one!",
+"af_heart",
+0.95,
 1
 ],
 "nobody": [
-"Nobody here. Try again!",
+"Nobody here!",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"oops": [
-"Oops! Just a ladybug.",
+"bug": [
+"Ha! It is just a ladybug!",
 "af_heart",
-0.92,
+0.95,
 1
 ],
 "close": [
-"So close! Look again.",
+"So close! Try again.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"other": [
-"Peekaboo! That is",
+"dust": [
+"Ah, choo! Only dust in here.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
 "hint": [
 "Here is a little help.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"found": [
-"You found",
+"good": [
+"You got it!",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"all": [
-"You found them all!",
+"great": [
+"Great thinking!",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"starw": [
+"wow": [
+"Wow, detective!",
+"af_heart",
+0.95,
+1
+],
+"star": [
 "Hooray! You won a star!",
 "af_heart",
-0.92,
+0.95,
 1
 ],
 "ten": [
-"Wow! You found all ten friends!",
+"Make ten! How many more?",
 "af_heart",
 0.92,
 1
 ],
-"isfor": [
-"is for",
+"secret": [
+"Surprise! You opened the secret room!",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"shelf": [
-"These are your friends.",
+"book": [
+"This is your sticker book.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
 "notyet": [
 "Still hiding!",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"n1": [
-"One!",
+"rhP": [
+"Its name rhymes with ship.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"n2": [
-"Two!",
+"rhS": [
+"Its name rhymes with clock.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"n3": [
-"Three!",
+"rhN": [
+"Its name rhymes with bib.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"n4": [
-"Four!",
+"rhM": [
+"Its name rhymes with top.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"n5": [
-"Five!",
+"stB": [
+"Its name starts like bee.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"n6": [
-"Six!",
+"stS": [
+"Its name starts like sun.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"n7": [
-"Seven!",
+"stL": [
+"Its name starts like lemon.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"n8": [
-"Eight!",
+"stT": [
+"Its name starts like tree.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"n9": [
-"Nine!",
+"stM": [
+"Its name starts like moon.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"LA": [
-"A.",
+"stF": [
+"Its name starts like fish.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"LB": [
-"B.",
+"stN": [
+"Its name starts like nose.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"LC": [
-"C.",
+"stZ": [
+"Its name starts like zigzag.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"LD": [
-"D.",
+"stP": [
+"Its name starts like pie.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"LE": [
-"E.",
+"stC": [
+"Its name starts like car.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"LF": [
-"F.",
+"yesB": [
+"Yes! It is Button!",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"LG": [
-"G.",
+"notB": [
+"It is not Button.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"LH": [
-"H.",
+"whB": [
+"Where is Button?",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"LK": [
-"K.",
+"trB": [
+"It left bubbles behind.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"LM": [
-"M.",
+"meB": [
+"I am Button! I blow bubbles!",
+"af_bella",
+0.95,
+1.08
+],
+"fdB": [
+"Pop! You found me!",
+"af_bella",
+0.95,
+1.08
+],
+"yesS": [
+"Yes! It is Sock!",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"LN": [
-"N.",
+"notS": [
+"It is not Sock.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"LP": [
-"P.",
+"whS": [
+"Where is Sock?",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"LR": [
-"R.",
+"trS": [
+"It left stripy thread behind.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"LS": [
-"S.",
+"meS": [
+"I am Sock! I am super stretchy!",
+"am_puck",
+0.95,
+1.08
+],
+"fdS": [
+"Boing! You got me!",
+"am_puck",
+0.95,
+1.08
+],
+"yesL": [
+"Yes! It is Loomie!",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"LT": [
-"T.",
+"notL": [
+"It is not Loomie.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"LL": [
-"L.",
+"whL": [
+"Where is Loomie?",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"LZ": [
-"Z.",
+"trL": [
+"It left warm sunshine behind.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"circle": [
-"circle",
+"meL": [
+"I am Loomie! I shine like the sun!",
+"af_sky",
+0.95,
+1.08
+],
+"fdL": [
+"Peekaboo! You found me!",
+"af_sky",
+0.95,
+1.08
+],
+"yesT": [
+"Yes! It is Tuffet!",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"square": [
-"square",
+"notT": [
+"It is not Tuffet.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"triangle": [
-"triangle",
+"whT": [
+"Where is Tuffet?",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"star": [
-"star",
+"trT": [
+"It left leaves and flowers behind.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"heart": [
-"heart",
+"meT": [
+"I am Tuffet! I grow leaves and flowers!",
+"bf_emma",
+0.95,
+1.08
+],
+"fdT": [
+"Hee hee! You found me!",
+"bf_emma",
+0.95,
+1.08
+],
+"yesM": [
+"Yes! It is Mop!",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"diamond": [
-"diamond",
+"notM": [
+"It is not Mop.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"moon": [
-"moon",
+"whM": [
+"Where is Mop?",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"oval": [
-"oval",
+"trM": [
+"It left music behind.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"red": [
-"red",
+"meM": [
+"I am Mop! I make music!",
+"af_sarah",
+0.95,
+1.08
+],
+"fdM": [
+"La la la! You got me!",
+"af_sarah",
+0.95,
+1.08
+],
+"yesF": [
+"Yes! It is Fluff!",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"orange": [
-"orange",
+"notF": [
+"It is not Fluff.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"yellow": [
-"yellow",
+"whF": [
+"Where is Fluff?",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"green": [
-"green",
+"trF": [
+"It left snowflakes behind.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"blue": [
-"blue",
+"meF": [
+"I am Fluff! I make it snow!",
+"af_nova",
+0.95,
+1.08
+],
+"fdF": [
+"Brrr! You found me!",
+"af_nova",
+0.95,
+1.08
+],
+"yesN": [
+"Yes! It is Nib!",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"purple": [
-"purple",
+"notN": [
+"It is not Nib.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"pink": [
-"pink",
+"whN": [
+"Where is Nib?",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"brown": [
-"brown",
+"trN": [
+"It left raindrops behind.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"FB": [
-"Button",
+"meN": [
+"I am Nib! I make it rain!",
+"bf_isabella",
+0.95,
+1.08
+],
+"fdN": [
+"Splish splash! You got me!",
+"bf_isabella",
+0.95,
+1.08
+],
+"yesZ": [
+"Yes! It is Zippy!",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"FS": [
-"Sock",
+"notZ": [
+"It is not Zippy.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"FL": [
-"Loomie",
+"whZ": [
+"Where is Zippy?",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"FT": [
-"Tuffet",
+"trZ": [
+"It left speedy swooshes behind.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"FM": [
-"Mop",
+"meZ": [
+"I am Zippy! I am super fast!",
+"af_kore",
+0.95,
+1.08
+],
+"fdZ": [
+"Wow! You are fast!",
+"af_kore",
+0.95,
+1.08
+],
+"yesP": [
+"Yes! It is Pip!",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"FF": [
-"Fluff",
+"notP": [
+"It is not Pip.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"FN": [
-"Nib",
+"whP": [
+"Where is Pip?",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"FZ": [
-"Zippy",
+"trP": [
+"It left a swirly wind behind.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"FP": [
-"Pip",
+"meP": [
+"I am Pip! I make the wind blow!",
+"af_aoede",
+0.95,
+1.08
+],
+"fdP": [
+"Whoosh! You found me!",
+"af_aoede",
+0.95,
+1.08
+],
+"yesC": [
+"Yes! It is Cobble!",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"FC": [
-"Cobble",
+"notC": [
+"It is not Cobble.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"WB": [
-"Button blows bubbles.",
+"whC": [
+"Where is Cobble?",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"WS": [
-"Sock stretches up tall.",
+"trC": [
+"It left little stones behind.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"WL": [
-"Loomie glows in the dark.",
-"af_heart",
-0.92,
-1
+"meC": [
+"I am Cobble! I roll little stones!",
+"am_fenrir",
+0.95,
+1.08
 ],
-"WT": [
-"Tuffet grows flowers.",
-"af_heart",
-0.92,
-1
+"fdC": [
+"Rumble, rumble! You got me!",
+"am_fenrir",
+0.95,
+1.08
 ],
-"WM": [
-"Mop makes music.",
-"af_heart",
-0.92,
-1
-],
-"WF": [
-"Fluff makes it snow.",
-"af_heart",
-0.92,
-1
-],
-"WN": [
-"Nib paints rainbows.",
-"af_heart",
-0.92,
-1
-],
-"WZ": [
-"Zippy zooms so fast.",
-"af_heart",
-0.92,
-1
-],
-"WP": [
-"Pip makes the wind blow.",
-"af_heart",
-0.92,
-1
-],
-"WC": [
-"Cobble pops out stars.",
-"af_heart",
-0.92,
-1
-],
-"r0": [
+"room0": [
 "The craft attic.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"r1": [
+"room1": [
 "The cookie kitchen.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"r2": [
+"room2": [
 "The bubble bathroom.",
 "af_heart",
-0.92,
+0.95,
 1
 ],
-"r3": [
+"room3": [
 "The bedtime room.",
 "af_heart",
+0.95,
+1
+],
+"room4": [
+"The moonlight garden.",
+"af_heart",
+0.95,
+1
+],
+"room5": [
+"The secret cloud loft.",
+"af_heart",
+0.95,
+1
+],
+"back": [
+"Count backwards. Which number is missing?",
+"af_heart",
 0.92,
 1
 ],
-"r4": [
-"The moonlight garden.",
+"skip2": [
+"Count in twos. Which number is missing?",
 "af_heart",
 0.92,
+1
+],
+"skip5": [
+"Count in fives. Which number is missing?",
+"af_heart",
+0.92,
+1
+],
+"skip10": [
+"Count in tens. Which number is missing?",
+"af_heart",
+0.92,
+1
+],
+"skip3": [
+"Count in threes. Which number is missing?",
+"af_heart",
+0.92,
+1
+],
+"twenty": [
+"Make twenty! How many more?",
+"af_heart",
+0.92,
+1
+],
+"plus": [
+"How many altogether?",
+"af_heart",
+0.92,
+1
+],
+"minus": [
+"Take some away. How many are left?",
+"af_heart",
+0.92,
+1
+],
+"hid": [
+"Some friends are found. How many are still hiding?",
+"af_heart",
+0.92,
+1
+],
+"dub": [
+"Double it! What do you get?",
+"af_heart",
+0.92,
+1
+],
+"btw": [
+"Which number fits both clues?",
+"af_heart",
+0.92,
+1
+],
+"even": [
+"Which number is even?",
+"af_heart",
+0.92,
+1
+],
+"odd": [
+"Which number is odd?",
+"af_heart",
+0.92,
+1
+],
+"pat": [
+"Look at the pattern. What comes next?",
+"af_heart",
+0.92,
+1
+],
+"spell": [
+"Which spelling is right?",
+"af_heart",
+0.92,
+1
+],
+"lock": [
+"This clue is locked. Open it!",
+"af_heart",
+0.92,
+1
+],
+"gem": [
+"You won a gem!",
+"af_heart",
+0.92,
+1
+],
+"gems": [
+"You won lots of gems!",
+"af_heart",
+0.92,
+1
+],
+"ready": [
+"Ready or not, here we come!",
+"af_heart",
+0.92,
+1
+],
+"new": [
+"A new mystery!",
+"af_heart",
+0.92,
+1
+],
+"locked": [
+"The secret room is locked. Win more stars!",
+"af_heart",
+0.92,
+1
+],
+"turn": [
+"Next detective!",
+"af_heart",
+0.92,
+1
+],
+"pLbblack": [
+"Black. The color of night.",
+"af_heart",
+0.88,
+1
+],
+"pLbblanket": [
+"Blanket. It keeps you warm in bed.",
+"af_heart",
+0.88,
+1
+],
+"pLbclock": [
+"Clock. It tells the time.",
+"af_heart",
+0.88,
+1
+],
+"pLbcloud": [
+"Cloud. Rain falls from it.",
+"af_heart",
+0.88,
+1
+],
+"pLbflag": [
+"Flag. It waves on a pole.",
+"af_heart",
+0.88,
+1
+],
+"pLbflower": [
+"Flower. It grows in a garden.",
+"af_heart",
+0.88,
+1
+],
+"pLbglue": [
+"Glue. It is very sticky.",
+"af_heart",
+0.88,
+1
+],
+"pLbglass": [
+"Glass. You drink water from it.",
+"af_heart",
+0.88,
+1
+],
+"pLbplate": [
+"Plate. You eat dinner on it.",
+"af_heart",
+0.88,
+1
+],
+"pLbplant": [
+"Plant. It needs sun and water.",
+"af_heart",
+0.88,
+1
+],
+"pLbsleep": [
+"Sleep. You do this at night.",
+"af_heart",
+0.88,
+1
+],
+"pLbslide": [
+"Slide. Whee! You go down it at the park.",
+"af_heart",
+0.88,
+1
+],
+"pSbscarf": [
+"Scarf. It keeps your neck warm.",
+"af_heart",
+0.88,
+1
+],
+"pSbscooter": [
+"Scooter. You push it with one foot.",
+"af_heart",
+0.88,
+1
+],
+"pSbsmile": [
+"Smile. Your happy mouth does this.",
+"af_heart",
+0.88,
+1
+],
+"pSbsmell": [
+"Smell. Your nose can do this.",
+"af_heart",
+0.88,
+1
+],
+"pSbsnake": [
+"Snake. It hisses and has no legs.",
+"af_heart",
+0.88,
+1
+],
+"pSbsnail": [
+"Snail. It is slow and has a shell.",
+"af_heart",
+0.88,
+1
+],
+"pSbspoon": [
+"Spoon. You eat soup with it.",
+"af_heart",
+0.88,
+1
+],
+"pSbspider": [
+"Spider. It has eight legs.",
+"af_heart",
+0.88,
+1
+],
+"pSbstar": [
+"Star. It shines in the night sky.",
+"af_heart",
+0.88,
+1
+],
+"pSbstop": [
+"Stop. A red light means this.",
+"af_heart",
+0.88,
+1
+],
+"pSbswim": [
+"Swim. Fish do this.",
+"af_heart",
+0.88,
+1
+],
+"pSbswing": [
+"Swing. Push me higher at the park!",
+"af_heart",
+0.88,
+1
+],
+"pDichair": [
+"Chair. You sit on it.",
+"af_heart",
+0.88,
+1
+],
+"pDicheese": [
+"Cheese. Mice love to eat it.",
+"af_heart",
+0.88,
+1
+],
+"pDiship": [
+"Ship. It sails on the sea.",
+"af_heart",
+0.88,
+1
+],
+"pDifish": [
+"Fish. It swims and has fins.",
+"af_heart",
+0.88,
+1
+],
+"pDiphone": [
+"Phone. Ring ring! Say hello.",
+"af_heart",
+0.88,
+1
+],
+"pDielephant": [
+"Elephant. It has a long trunk.",
+"af_heart",
+0.88,
+1
+],
+"pDithree": [
+"Three. It comes after two.",
+"af_heart",
+0.88,
+1
+],
+"pDimother": [
+"Mother. Another word for mummy.",
+"af_heart",
+0.88,
+1
+],
+"pDithumb": [
+"Thumb. It is next to your fingers.",
+"af_heart",
+0.88,
+1
+],
+"pDiwhale": [
+"Whale. It is the biggest animal in the sea.",
+"af_heart",
+0.88,
+1
+],
+"pDiwheel": [
+"Wheel. A bike has two of these.",
+"af_heart",
+0.88,
+1
+],
+"pDiduck": [
+"Duck. It has a beak and can swim.",
+"af_heart",
+0.88,
+1
+],
+"pDiqueen": [
+"Queen. She wears a crown.",
+"af_heart",
+0.88,
+1
+],
+"pDiquack": [
+"Quack. A duck says this.",
+"af_heart",
+0.88,
+1
+],
+"pVtrain": [
+"Rain. It falls from the clouds.",
+"af_heart",
+0.88,
+1
+],
+"pVttrain": [
+"Train. Choo choo! It runs on tracks.",
+"af_heart",
+0.88,
+1
+],
+"pVtboat": [
+"Boat. It floats on water.",
+"af_heart",
+0.88,
+1
+],
+"pVtgoat": [
+"Goat. It has horns and a beard.",
+"af_heart",
+0.88,
+1
+],
+"pVtleaf": [
+"Leaf. It grows on a tree.",
+"af_heart",
+0.88,
+1
+],
+"pVttree": [
+"Tree. A bird makes a nest in it.",
+"af_heart",
+0.88,
+1
+],
+"pVtsheep": [
+"Sheep. It gives us wool.",
+"af_heart",
+0.88,
+1
+],
+"pVtplay": [
+"Play. You do this with toys.",
+"af_heart",
+0.88,
+1
+],
+"pVtday": [
+"Day. It comes after night.",
+"af_heart",
+0.88,
+1
+],
+"pVtpie": [
+"Pie. You bake it with apples.",
+"af_heart",
+0.88,
+1
+],
+"pVtblue": [
+"Blue. The color of the sky.",
+"af_heart",
+0.88,
+1
+],
+"pVtfruit": [
+"Fruit. Apples and bananas are this.",
+"af_heart",
+0.88,
+1
+],
+"pVtjuice": [
+"Juice. You can make it from oranges.",
+"af_heart",
+0.88,
+1
+],
+"pVtchew": [
+"Chew. You do this with your teeth.",
+"af_heart",
+0.88,
+1
+],
+"pVtmoon": [
+"Moon. It glows in the night sky.",
+"af_heart",
+0.88,
+1
+],
+"pVtbook": [
+"Book. You read it.",
+"af_heart",
+0.88,
+1
+],
+"pVtwindow": [
+"Window. You look out of it.",
+"af_heart",
+0.88,
+1
+],
+"pDpsauce": [
+"Sauce. You dip your food in it.",
+"af_heart",
+0.88,
+1
+],
+"pDpastronaut": [
+"Astronaut. This person flies into space.",
+"af_heart",
+0.88,
+1
+],
+"pDppaw": [
+"Paw. It is a cat's foot.",
+"af_heart",
+0.88,
+1
+],
+"pDpstraw": [
+"Straw. You sip your drink with it.",
+"af_heart",
+0.88,
+1
+],
+"pDpcoin": [
+"Coin. It is round, and it is money.",
+"af_heart",
+0.88,
+1
+],
+"pDpsoil": [
+"Soil. Plants grow in it.",
+"af_heart",
+0.88,
+1
+],
+"pDptoy": [
+"Toy. You play with it.",
+"af_heart",
+0.88,
+1
+],
+"pDpboy": [
+"Boy. He is not a girl.",
+"af_heart",
+0.88,
+1
+],
+"pDphouse": [
+"House. You live in it.",
+"af_heart",
+0.88,
+1
+],
+"pDpmouse": [
+"Mouse. It is tiny and says squeak.",
+"af_heart",
+0.88,
+1
+],
+"pDpcow": [
+"Cow. It gives us milk.",
+"af_heart",
+0.88,
+1
+],
+"pDpowl": [
+"Owl. This bird is awake at night.",
+"af_heart",
+0.88,
+1
+],
+"pSpbell": [
+"Bell. Ding dong! You ring it.",
+"af_heart",
+0.88,
+1
+],
+"pSpkiss": [
+"Kiss. Mwah! You give one on the cheek.",
+"af_heart",
+0.88,
+1
+],
+"pSphill": [
+"Hill. Jack and Jill went up it.",
+"af_heart",
+0.88,
+1
+],
+"pSpdress": [
+"Dress. You can wear it to a party.",
+"af_heart",
+0.88,
+1
+],
+"pSpbuzz": [
+"Buzz. A bee says this.",
+"af_heart",
+0.88,
+1
+],
+"pSppuff": [
+"Puff. A little bit of smoke or air.",
+"af_heart",
+0.88,
+1
+],
+"pSpcat": [
+"Cat. It says meow.",
+"af_heart",
+0.88,
+1
+],
+"pSpkitten": [
+"Kitten. It is a baby cat.",
+"af_heart",
+0.88,
+1
+],
+"pSpking": [
+"King. He wears a crown.",
+"af_heart",
+0.88,
+1
+],
+"pSpcup": [
+"Cup. You drink from it.",
+"af_heart",
+0.88,
+1
+],
+"pSpduck": [
+"Duck. It says quack.",
+"af_heart",
+0.88,
+1
+],
+"pSpmilk": [
+"Milk. It is white, and you drink it.",
+"af_heart",
+0.88,
+1
+],
+"pSpbook": [
+"Book. You read it.",
+"af_heart",
+0.88,
+1
+],
+"pSptruck": [
+"Truck. It is bigger than a car.",
+"af_heart",
+0.88,
+1
+],
+"pSppark": [
+"Park. You play on the swings there.",
+"af_heart",
+0.88,
+1
+],
+"#0": [
+"Zero!",
+"af_heart",
+1.0,
+1
+],
+"#1": [
+"One!",
+"af_heart",
+1.0,
+1
+],
+"#2": [
+"Two!",
+"af_heart",
+1.0,
+1
+],
+"#3": [
+"Three!",
+"af_heart",
+1.0,
+1
+],
+"#4": [
+"Four!",
+"af_heart",
+1.0,
+1
+],
+"#5": [
+"Five!",
+"af_heart",
+1.0,
+1
+],
+"#6": [
+"Six!",
+"af_heart",
+1.0,
+1
+],
+"#7": [
+"Seven!",
+"af_heart",
+1.0,
+1
+],
+"#8": [
+"Eight!",
+"af_heart",
+1.0,
+1
+],
+"#9": [
+"Nine!",
+"af_heart",
+1.0,
+1
+],
+"#10": [
+"Ten!",
+"af_heart",
+1.0,
+1
+],
+"#11": [
+"Eleven!",
+"af_heart",
+1.0,
+1
+],
+"#12": [
+"Twelve!",
+"af_heart",
+1.0,
+1
+],
+"#13": [
+"Thirteen!",
+"af_heart",
+1.0,
+1
+],
+"#14": [
+"Fourteen!",
+"af_heart",
+1.0,
+1
+],
+"#15": [
+"Fifteen!",
+"af_heart",
+1.0,
+1
+],
+"#16": [
+"Sixteen!",
+"af_heart",
+1.0,
+1
+],
+"#17": [
+"Seventeen!",
+"af_heart",
+1.0,
+1
+],
+"#18": [
+"Eighteen!",
+"af_heart",
+1.0,
+1
+],
+"#19": [
+"Nineteen!",
+"af_heart",
+1.0,
+1
+],
+"#20": [
+"Twenty!",
+"af_heart",
+1.0,
+1
+],
+"#21": [
+"Twenty-one!",
+"af_heart",
+1.0,
+1
+],
+"#22": [
+"Twenty-two!",
+"af_heart",
+1.0,
+1
+],
+"#23": [
+"Twenty-three!",
+"af_heart",
+1.0,
+1
+],
+"#24": [
+"Twenty-four!",
+"af_heart",
+1.0,
+1
+],
+"#25": [
+"Twenty-five!",
+"af_heart",
+1.0,
+1
+],
+"#26": [
+"Twenty-six!",
+"af_heart",
+1.0,
+1
+],
+"#27": [
+"Twenty-seven!",
+"af_heart",
+1.0,
+1
+],
+"#28": [
+"Twenty-eight!",
+"af_heart",
+1.0,
+1
+],
+"#29": [
+"Twenty-nine!",
+"af_heart",
+1.0,
+1
+],
+"#30": [
+"Thirty!",
+"af_heart",
+1.0,
+1
+],
+"#31": [
+"Thirty-one!",
+"af_heart",
+1.0,
+1
+],
+"#32": [
+"Thirty-two!",
+"af_heart",
+1.0,
+1
+],
+"#33": [
+"Thirty-three!",
+"af_heart",
+1.0,
+1
+],
+"#34": [
+"Thirty-four!",
+"af_heart",
+1.0,
+1
+],
+"#35": [
+"Thirty-five!",
+"af_heart",
+1.0,
+1
+],
+"#36": [
+"Thirty-six!",
+"af_heart",
+1.0,
+1
+],
+"#37": [
+"Thirty-seven!",
+"af_heart",
+1.0,
+1
+],
+"#38": [
+"Thirty-eight!",
+"af_heart",
+1.0,
+1
+],
+"#39": [
+"Thirty-nine!",
+"af_heart",
+1.0,
+1
+],
+"#40": [
+"Forty!",
+"af_heart",
+1.0,
+1
+],
+"#41": [
+"Forty-one!",
+"af_heart",
+1.0,
+1
+],
+"#42": [
+"Forty-two!",
+"af_heart",
+1.0,
+1
+],
+"#43": [
+"Forty-three!",
+"af_heart",
+1.0,
+1
+],
+"#44": [
+"Forty-four!",
+"af_heart",
+1.0,
+1
+],
+"#45": [
+"Forty-five!",
+"af_heart",
+1.0,
+1
+],
+"#46": [
+"Forty-six!",
+"af_heart",
+1.0,
+1
+],
+"#47": [
+"Forty-seven!",
+"af_heart",
+1.0,
+1
+],
+"#48": [
+"Forty-eight!",
+"af_heart",
+1.0,
+1
+],
+"#49": [
+"Forty-nine!",
+"af_heart",
+1.0,
+1
+],
+"#50": [
+"Fifty!",
+"af_heart",
+1.0,
+1
+],
+"#55": [
+"Fifty-five!",
+"af_heart",
+1.0,
+1
+],
+"#60": [
+"Sixty!",
+"af_heart",
+1.0,
+1
+],
+"#65": [
+"Sixty-five!",
+"af_heart",
+1.0,
+1
+],
+"#70": [
+"Seventy!",
+"af_heart",
+1.0,
+1
+],
+"#75": [
+"Seventy-five!",
+"af_heart",
+1.0,
+1
+],
+"#80": [
+"Eighty!",
+"af_heart",
+1.0,
+1
+],
+"#85": [
+"Eighty-five!",
+"af_heart",
+1.0,
+1
+],
+"#90": [
+"Ninety!",
+"af_heart",
+1.0,
+1
+],
+"#95": [
+"Ninety-five!",
+"af_heart",
+1.0,
+1
+],
+"#100": [
+"One hundred!",
+"af_heart",
+1.0,
+1
+],
+"rocket": [
+"Help the rocket count down! Which numbers are missing?",
+"af_heart",
+0.95,
+1
+],
+"blast": [
+"Blast off!",
+"af_heart",
+0.95,
+1
+],
+"splash": [
+"Splash! Try another one.",
+"af_heart",
+0.95,
+1
+],
+"across": [
+"Hooray! You are across!",
+"af_heart",
+0.95,
+1
+],
+"hop2": [
+"Hop across in twos!",
+"af_heart",
+0.95,
+1
+],
+"hop3": [
+"Hop across in threes!",
+"af_heart",
+0.95,
+1
+],
+"hop5": [
+"Hop across in fives!",
+"af_heart",
+0.95,
+1
+],
+"hop10": [
+"Hop across in tens!",
+"af_heart",
+0.95,
+1
+],
+"hop-2": [
+"Now backwards! Hop back in twos!",
+"af_heart",
+0.95,
+1
+],
+"hop-5": [
+"Now backwards! Hop back in fives!",
+"af_heart",
+0.95,
+1
+],
+"hop-10": [
+"Now backwards! Hop back in tens!",
+"af_heart",
+0.95,
 1
 ]
 }

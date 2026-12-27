@@ -5,7 +5,7 @@ f=base64.b64encode(open('fredoka.woff','rb').read()).decode()
 rd=lambda n:open(n).read()
 h='''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Tuckaway House</title>
-<meta name="claude:search" content="A hide and seek game for preschoolers. Children find ten original craft kitties and little creatures in five colorful rooms, using shapes, numbers, letters, colors and memory. Works with a TV remote, touch or mouse, with gentle music and spoken clues.">
+<meta name="claude:search" content="A hide and seek game for young children. They find ten original craft kitties and little creatures in colorful rooms, using clues, phonics, mental math and memory. Works with a TV remote, touch or mouse, with gentle music and spoken clues.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:">
 <link rel="icon" href="data:,">
@@ -13,5 +13,5 @@ h='''<!DOCTYPE html>
 '''+rd('style.css')+'''</style></head><body>
 <div id="stage"><div id="title" class="scr on"></div><div id="home" class="scr"></div><div id="shelf" class="scr"></div><div id="play" class="scr"></div><div id="setup" class="scr"></div><div id="over"><div id="card"></div></div></div>
 <script>
-'''+rd('art.js')+'\nvar VOICE='+rd('voice.json')+';\nvar LOCKED='+rd('locked-pack.json')+';\n'+rd('game.js')+'''</script></body></html>'''
+'''+rd('art.js')+'\n'+rd('words.js')+'var VOICE='+rd('voice.json')+';\nvar LOCKED='+rd('locked-pack.json')+';\n'+rd('game.js')+'''</script></body></html>'''
 open('../../public/index.html','w').write(h);print(len(h))
