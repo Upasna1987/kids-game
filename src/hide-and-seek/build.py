@@ -13,5 +13,5 @@ h='''<!DOCTYPE html>
 '''+rd('style.css')+'''</style></head><body>
 <div id="stage"><div id="title" class="scr on"></div><div id="home" class="scr"></div><div id="shelf" class="scr"></div><div id="album" class="scr"></div><div id="play" class="scr"></div><div id="setup" class="scr"></div><div id="over"><div id="card"></div></div></div>
 <script>
-'''+rd('art.js')+'\n'+rd('words.js')+'var VOICE='+rd('voice.json')+';\nvar LOCKED='+rd('locked-pack.json')+';\n'+rd('game.js')+rd('stickers.js')+'''</script></body></html>'''
+'''+rd('art.js')+'\n'+rd('words.js')+'var VOICE='+rd('voice.json')+';\nvar LOCKED='+rd('locked-pack.json')+';\n'+rd('game.js')+rd('teach.js')+rd('stickers.js')+'''</script></body></html>'''
 open('../../public/index.html','w').write(h);print(len(h))

@@ -1996,5 +1996,185 @@
 "af_heart",
 0.95,
 1
+],
+"whoplay": [
+"Who is playing today?",
+"af_heart",
+0.92,
+1
+],
+"whofirst": [
+"Who goes first?",
+"af_heart",
+0.92,
+1
+],
+"tsh": [
+"Let me show you first. Just watch!",
+"af_heart",
+0.92,
+1
+],
+"tskip": [
+"Skip counting means jumping over some numbers.",
+"af_heart",
+0.92,
+1
+],
+"tsame": [
+"Every jump is the same size.",
+"af_heart",
+0.92,
+1
+],
+"tbacks": [
+"Now we hop back. The numbers get smaller.",
+"af_heart",
+0.92,
+1
+],
+"tback": [
+"Counting back means one less each time.",
+"af_heart",
+0.92,
+1
+],
+"tj2": [
+"Jump two! One, two.",
+"af_heart",
+0.85,
+1
+],
+"tj3": [
+"Jump three! One, two, three.",
+"af_heart",
+0.85,
+1
+],
+"tj5": [
+"Jump five! One, two, three, four, five.",
+"af_heart",
+0.85,
+1
+],
+"tj10": [
+"Jump ten! One, two, three, four, five, six, seven, eight, nine, ten.",
+"af_heart",
+0.95,
+1
+],
+"tover": [
+"We jump over",
+"af_heart",
+0.92,
+1
+],
+"tland": [
+"and we land on",
+"af_heart",
+0.92,
+1
+],
+"ttog": [
+"Now do it with me. Press the glowing one.",
+"af_heart",
+0.92,
+1
+],
+"talone": [
+"Now you try on your own!",
+"af_heart",
+0.92,
+1
+],
+"hopby2": [
+"Hop by twos.",
+"af_heart",
+0.92,
+1
+],
+"hopby-2": [
+"Hop back by twos.",
+"af_heart",
+0.92,
+1
+],
+"hopby3": [
+"Hop by threes.",
+"af_heart",
+0.92,
+1
+],
+"hopby5": [
+"Hop by fives.",
+"af_heart",
+0.92,
+1
+],
+"hopby-5": [
+"Hop back by fives.",
+"af_heart",
+0.92,
+1
+],
+"hopby10": [
+"Hop by tens.",
+"af_heart",
+0.92,
+1
+],
+"hopby-10": [
+"Hop back by tens.",
+"af_heart",
+0.92,
+1
+],
+"youon": [
+"You are on",
+"af_heart",
+0.92,
+1
+],
+"wnext": [
+"Where do you land next?",
+"af_heart",
+0.92,
+1
+],
+"tcount": [
+"Not that one. Let us count the jump.",
+"af_heart",
+0.92,
+1
+],
+"oneless": [
+"What is one less?",
+"af_heart",
+0.92,
+1
+],
+"tback2": [
+"Not that one. Let us count back together.",
+"af_heart",
+0.92,
+1
+],
+"tno": [
+"Not that one. Look, this one is right.",
+"af_heart",
+0.92,
+1
+],
+"tsee": [
+"See? This one is right.",
+"af_heart",
+0.92,
+1
+],
+"surp": [
+"Here is a sticker for both of you!",
+"af_heart",
+0.92,
+1
 ]
 }

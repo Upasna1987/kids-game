@@ -252,3 +252,26 @@ button{position:absolute;padding:0;margin:0;border:0;background:none;cursor:inhe
 .whose b{display:inline-block;position:relative;margin-top:-4px;background:#ffd21f;border-radius:16px;font-size:26px;line-height:34px;padding:0 13px;white-space:nowrap}
 .bigph{width:290px;height:290px;margin:16px auto 0;border-radius:50%;overflow:hidden;border:14px solid #ffd21f;box-sizing:border-box;background:#fff}
 #card.round h2{font-size:66px}
+
+/* who is playing */
+.whop{width:320px;height:410px;border-radius:40px;background:#fff;border:6px solid #d8cdf2;box-sizing:border-box;text-align:center}
+.whop .ph{width:230px;height:230px;margin:30px auto 14px;border-radius:50%;overflow:hidden;border:8px solid #ffd21f;box-sizing:border-box;background:#fff}
+.whop .ph.two{position:absolute;top:0;width:170px;height:170px;left:12px}.whop .ph.two.t1{left:126px;top:78px}
+.whop img{width:100%;height:100%;display:block}
+.whop b{position:absolute;left:0;right:0;bottom:22px;font-size:46px}
+.chg{width:240px;height:176px;border-radius:30px;font-size:22px;color:#fff;background:rgba(43,35,80,.28)}
+.chg{line-height:28px;padding-top:140px;box-sizing:border-box;text-align:center}
+/* number line and lessons */
+.nl{position:absolute;height:64px;line-height:64px;text-align:center;background:#fff;border-radius:12px;box-shadow:0 5px 0 #d8cdf2;box-sizing:border-box}
+.nl.skip{background:#cfc8dc;color:#8d86a0;box-shadow:none}
+.nl.land{background:#ffd21f;color:#2b2350;box-shadow:0 5px 0 #cf8d00;z-index:2}
+.nlh{width:96px;height:104px;-webkit-transition-duration:.18s;transition-duration:.18s;z-index:4}
+.nlh.sm{width:76px;height:82px}
+.arc{position:absolute}.arcn{position:absolute;width:100px;text-align:center;font-size:38px;color:#d0321f;font-weight:600}
+.mini{position:absolute;left:0;top:452px;width:1160px;height:220px;background:#fff6e0;border-radius:0 0 44px 44px;z-index:5}
+.mini.dk{background:#cfc6f5}
+.gap{position:absolute;top:262px;width:110px;height:48px;line-height:48px;border-radius:24px;background:#e8412f;color:#fff;font-size:34px;text-align:center;z-index:3}
+.opt.lit{border-color:#ffb300;background:#fff3b8;box-shadow:0 0 0 8px #ffd21f}
+/* family photos */
+#card.fams .row{height:270px;margin-top:30px}.fm{display:inline-block;width:170px;margin:0 6px;font-size:23px;vertical-align:top}.fm img{width:160px;height:160px;border-radius:26px;display:block;margin:0 auto 8px;object-fit:cover}
+#card .fr i.f{width:38px;margin:3px}
