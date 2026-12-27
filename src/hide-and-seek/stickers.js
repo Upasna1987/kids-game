@@ -74,8 +74,10 @@ function squish(e,id){var k=STK[id].photo?'soft':'sq';rem(e,k);void e.offsetWidt
 function cleanBook(b){var r={own:{},pg:[[],[],[]],n:0},k,i,j,p;b=b||{};for(k in b.own||{})if(STK[k]&&b.own[k]>0)r.own[k]=Math.min(99,b.own[k]|0);r.n=(b.n|0)%5;for(i=0;i<3;i++){p=(b.pg||[])[i]||[];for(j=0;j<p.length&&j<PAGE;j++)if(p[j]&&r.own[p[j][0]])r.pg[i].push([p[j][0],p[j][1]|0,p[j][2]|0]);}return r;}
 var PAGE=24,won=[],popAt=0;
 SAVE.fam=cleanFam(SAVE.fam);SAVE.seen=SAVE.seen||{};babySwap();famReady();save();
-(function(){var i,k,b,o=SAVE.stk||[],r=[];for(i=0;i<2;i++){b=cleanBook(o[i]);if(!o[i]){b.own={fB:1,fF:1,gK:1};for(k in SAVE.got)if(STK['f'+k])b.own['f'+k]=1;}r.push(b);}SAVE.stk=r;})();
-function me(){return kids().length>1?turn%2:0;}
+SAVE.stk=SAVE.stk||[];
+function bookFor(i){var k,had=SAVE.stk[i],b=cleanBook(had);if(!had){b.own={fB:1,fF:1,gK:1};for(k in SAVE.got)if(STK['f'+k])b.own['f'+k]=1;}SAVE.stk[i]=b;}
+(function(){for(var i=0;i<MAXP;i++)bookFor(i);})();
+function me(){return turn;}
 function draw1(i,k){var own=SAVE.stk[i].own,a=[],b=[],r=[],x;for(x in STK){if(STK[x].photo)continue;if(STK[x].rare){r.push(x);continue;}if(x.charAt(0)=='f'&&!SAVE.got[x.charAt(1)])continue;(own[x]?b:a).push(x);}
  if(Math.random()<.1){x=r.filter(function(y){return !own[y];});return (x.length?x:r)[rnd((x.length?x:r).length)];}
  x=a.filter(function(y){return owner(y)==k;});if(x.length)return x[rnd(x.length)];if(a.length&&Math.random()<.8)return a[rnd(a.length)];return b.length?b[rnd(b.length)]:a[rnd(a.length)];}
@@ -98,9 +100,9 @@ var hold=null,bk={kid:0,sc:0,at:0};
 function album(){var n=kids().length;if(bk.kid>=Math.max(1,n))bk.kid=0;show('album');bk.at=0;drawBook();say(['page']);}
 function left(b){var u={},i,j,a=[],k;for(i=0;i<3;i++)for(j=0;j<b.pg[i].length;j++)u[b.pg[i][j][0]]=(u[b.pg[i][j][0]]||0)+1;for(k in b.own)if(STK[k]&&b.own[k]>(u[k]||0))a.unshift([k,b.own[k]-(u[k]||0)]);return a;}
 function drawBook(want){var h=$('album'),b=SAVE.stk[bk.kid],a=kids(),i,e,t=left(b),n=0,k,f=null,pg=b.pg[bk.sc],pages=Math.max(1,Math.ceil(t.length/6));hold=null;foc=null;if(bk.at>=pages)bk.at=pages-1;h.innerHTML='';
- mk('bg',svg(1280,720,R(0,0,1280,720,0,bk.kid?'#0f9a94':'#e84f8a')+R(946,116,294,570,34,'#fff6e0')),h);e=mk('scene',svg(880,570,SCENE[bk.sc]()),h);
+ mk('bg',svg(1280,720,R(0,0,1280,720,0,['#e84f8a','#0f9a94','#7a5bd0','#d98a1f'][bk.kid])+R(946,116,294,570,34,'#fff6e0')),h);e=mk('scene',svg(880,570,SCENE[bk.sc]()),h);
  btn('ico',HOUSE,h,34,20,'Back to the house',back);
- for(i=0;i<Math.max(1,a.length);i++)(function(i){var q=btn('pill tab'+(i==bk.kid?' cur':''),'',h,136+i*226,26,'Sticker page',function(){bk.kid=i;bk.at=0;drawBook('tab'+i);});q.id='tab'+i;q.style.width='212px';q.appendChild(document.createTextNode(a[i]&&a[i].name?a[i].name:'My stickers'));})(i);
+ for(i=0;i<Math.max(1,a.length);i++)(function(i){var q=btn('pill tab'+(i==bk.kid?' cur':''),'',h,136+i*(a.length>2?452/a.length:226),26,'Sticker page',function(){bk.kid=i;bk.at=0;drawBook('tab'+i);});q.id='tab'+i;q.style.width=(a.length>2?452/a.length-12:212)+'px';if(a.length>2)q.style.fontSize='18px';q.appendChild(document.createTextNode(a[i]&&a[i].name?a[i].name:'My stickers'));})(i);
  e=btn('pill','Next page',h,604,26,'Next page',function(){bk.sc=(bk.sc+1)%3;drawBook('next');});e.id='next';e.style.width='190px';
  e=btn('pill','Friends',h,810,26,'Friends',shelf);e.style.width='170px';for(k in b.own)n+=b.own[k];mk('cnt',n+' sticker'+(n==1?'':'s'),h);
  for(i=0;i<pg.length;i++)(function(p,i){var q=btn('put','',h,40+p[1]-65,116+p[2]-65,STK[p[0]].n,function(){grab(p[0],i,q);});sticker(p[0],130,q);if(want===i)f=q;})(pg[i],i);
@@ -121,7 +123,7 @@ function grab(id,from,el){var h=$('album'),p=from<0?null:SAVE.stk[bk.kid].pg[bk.
  hold=o;draw();}
 
 /* The tile in the house shows the newest stickers */
-function homeStickers(b){var a=[],i,k,j=me(),o;for(i=0;i<2&&!a.length;i++){o=SAVE.stk[(j+i)%2].own;for(k in o)if(STK[k])a.unshift(k);}for(i=0;i<3&&i<a.length;i++){var c=sticker(a[i],112,b,'tile');c.style.left=(4+i*90)+'px';c.style.top=(62+(i%2)*18)+'px';}}
+function homeStickers(b){var a=[],i,k,j=me(),o;for(i=0;i<2&&!a.length;i++){o=SAVE.stk[(j+i)%MAXP].own;for(k in o)if(STK[k])a.unshift(k);}for(i=0;i<3&&i<a.length;i++){var c=sticker(a[i],112,b,'tile');c.style.left=(4+i*90)+'px';c.style.top=(62+(i%2)*18)+'px';}}
 
 /* ---------- Family surprises. The photos and labels come only from the locked pack on this device. ---------- */
 function cleanFam(a){var r=[],i,f;for(i=0;a&&i<a.length&&i<8;i++){f=a[i]||{};if(/^[mdbgfn]$/.test(f.k)&&goodPhoto(f.p))r.push({k:f.k,n:String(f.n||'').slice(0,20),p:f.p});}return r;}
@@ -138,7 +140,7 @@ function famFrame(p){var f=famOf('f');if(f<0||!parents())return;var d=mk('fram',
 function famHide(){var a=[],i,w,s,rank='mdgbn';for(i=0;i<SAVE.fam.length;i++)if(SAVE.fam[i].k!='f')a.push(i);if(a.length>1)a=a.filter(function(i){return i!==SAVE.famL;});a=mix(a).sort(function(x,y){function v(i){return SAVE.seen[i]?9:rank.indexOf(SAVE.fam[i].k);}return v(x)-v(y);});if(SAVE.seen[a[0]])a=mix(a);w=a[0];SAVE.famL=w;i=rnd(8);s=spots[i];busy=true;clue(T('Shh! What was that?'));
  again=function(){say(['shh']);add(s.el,'wig');setTimeout(function(){rem(s.el,'wig');},520);};
  again();after(900,function(){add(s.el,'wig');});after(1500,function(){rem(s.el,'wig');target=i;mode='peek';busy=false;clue(T('Who is hiding there?'));first();});
- MISSION.hit=function(j){busy=true;mode='';var f=SAVE.fam[w],had=parents();s.cr.innerHTML='';img(f.p,'peek',s.cr);add(s.el,'pop');sfx('pop');after(900,function(){famCard(f,w,function(){SAVE.seen[w]=1;save();var both=!had&&parents()&&famOf('f')>=0;function end(){var o=SAVE.stk[1-me()].own,d=duo();if(d)o['y'+w]=(o['y'+w]||0)+1;d=d?say(['surp']):0;after(Math.max(d,give(me(),'',true,'y'+w))+200,function(){mission();});}if(both)famCard(SAVE.fam[famOf('f')],-1,end);else end();});});};}
+ MISSION.hit=function(j){busy=true;mode='';var f=SAVE.fam[w],had=parents();s.cr.innerHTML='';img(f.p,'peek',s.cr);add(s.el,'pop');sfx('pop');after(900,function(){famCard(f,w,function(){SAVE.seen[w]=1;save();var both=!had&&parents()&&famOf('f')>=0;function end(){var d=duo();group().forEach(function(i){var o=SAVE.stk[i].own;if(i!=me())o['y'+w]=(o['y'+w]||0)+1;});d=d?say(['surp']):0;after(Math.max(d,give(me(),'',true,'y'+w))+200,function(){mission();});}if(both)famCard(SAVE.fam[famOf('f')],-1,end);else end();});});};}
 function famCard(f,w,cb){var c=card('ask fam','<h2></h2>'),o=mk(f.k=='f'?'gold gsq':'gold','',c),t=c.firstChild,baby=f.k=='b',j;img(f.p,'',o);t.innerHTML=baby?'Who is this baby?':'Surprise!';focusOn(btn('hear',EAR,c,1048,14,'Hear it again',function(){again();}),true);
  function show2(){t.innerHTML='';t.appendChild(document.createTextNode(f.n+'!'));sfx('win');for(j=0;j<4;j++)dash($('over'),200+j*290,200+(j%2)*130,['C','L','T','B'][j],5);}
  again=function(){say([baby?'fam_b':'fam_'+f.k]);};var d=say([baby?'fam_b':'fam_'+f.k]);after(baby?d+1500:900,function(){show2();after(3200,function(){uncard();cb();});});}

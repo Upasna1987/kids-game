@@ -1680,7 +1680,7 @@
 1
 ],
 "surp": [
-"Here is a sticker for both of you!",
+"Here is a sticker for all of you!",
 "af_heart",
 0.92,
 1
@@ -3993,6 +3993,12 @@
 "Surprise! Look who it is!",
 "af_heart",
 0.95,
+1
+],
+"pickpal": [
+"Pick a friend to be. Then type your name.",
+"af_heart",
+0.92,
 1
 ]
 }

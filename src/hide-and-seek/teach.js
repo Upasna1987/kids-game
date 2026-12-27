@@ -1,23 +1,41 @@
 
-/* ---------- Who is playing: one child, or both with whole rounds in turn ---------- */
-function duo(){return kids().length>1&&SAVE.play!==0&&SAVE.play!==1;}
-function syncTurn(){turn=kids().length<2?0:duo()?(SAVE.turn==1?1:0):SAVE.play;}
-syncTurn();
-/* Two players get each kind of round twice, once each. One player gets as many rounds. */
-function deal(){SAVE.pair=SAVE.pair=='swap'?'snap':'swap';mi=0;mis=duo()?['mystery','mystery',SAVE.pair,SAVE.pair]:lvl==1?['mystery','swap','mystery','snap']:['mystery'].concat(mix(['mystery','swap','snap']));}
-function redeal(){if(duo()&&mis.length>mi){var m=mis.length-mi;mis=mis.slice(0,mi).concat(m>2?['mystery','mystery',SAVE.pair,SAVE.pair]:['mystery','mystery']);}}
-function players(cb){var a=kids(),c,i,f;if(a.length<2){cb();return;}
- function done(p,t){if(cb.used)return;cb.used=1;SAVE.play=p;if(t!==undefined)SAVE.turn=t;syncTurn();save();hush();sfx('good');uncard();showTurn();cb();}
- function tile(x,y,ks,name,n,fn){var b=btn('whop','',c,x,y,name,fn),j;for(j=0;j<ks.length;j++)mk('ph'+(ks.length>1?' two t'+j:''),'',b).appendChild(face(a[ks[j]]));mk('','',b,'b').appendChild(document.createTextNode(name));key(b,n);return b;}
+/* ---------- Who is playing: up to four players. Whole rounds go in turn. ---------- */
+function group(){var n=kids().length,g=(SAVE.on||[]).filter(function(i,k,a){return i<n&&a.indexOf(i)==k;}),i;if(!g.length)for(i=0;i<n;i++)g.push(i);return g.sort();}
+function duo(){return group().length>1;}
+function nextOf(t){var g=group();return g.length?g[(g.indexOf(t)+1)%g.length]:0;}
+function syncTurn(){var g=group();turn=g.indexOf(SAVE.turn)>=0?SAVE.turn:g[0]||0;}
+if(!SAVE.on&&(SAVE.play===0||SAVE.play===1))SAVE.on=[SAVE.play];delete SAVE.play;
+/* What each place in the list was taught, and which sounds it misses */
+function places(){var i;SAVE.taught=SAVE.taught||[];SAVE.missed=SAVE.missed||[];for(i=0;i<MAXP;i++){SAVE.taught[i]=SAVE.taught[i]||{};SAVE.missed[i]=SAVE.missed[i]||{};}}
+places();syncTurn();
+/* Everybody gets the same kinds and number of rounds. One player gets four rounds. */
+function each(t){return group().map(function(){return t;});}
+function deal(){var n=group().length;SAVE.pair=SAVE.pair=='swap'?'snap':'swap';mi=0;mis=n>2?each('mystery'):n>1?each('mystery').concat(each(SAVE.pair)):lvl==1?['mystery','swap','mystery','snap']:['mystery'].concat(mix(['mystery','swap','snap']));}
+function redeal(){var m=mis.length-mi;if(duo()&&m>0)mis=mis.slice(0,mi).concat(each('mystery')).concat(m>2&&group().length==2?each(SAVE.pair):[]);}
+function players(cb,first){var a=kids(),n=a.length,c,i,f=[],w=n>2?230:260,x,sel=group(),b,used=false;
+ function done(g,t){if(used)return;used=true;SAVE.on=g;if(t!==undefined)SAVE.turn=t;syncTurn();save();hush();sfx('good');uncard();if(cur=='play')showTurn();cb();}
+ function tile(x,y,ks,name,k,fn){var b=btn('whop'+(ks.length>1?' both':''),'',c,x,y,name,fn),j;b.style.width=w+'px';for(j=0;j<ks.length;j++)mk('ph','',b).appendChild(ks[j]<0?mk('',svg(100,100,L('M50 22 V78 M22 50 H78','#5b3fa8',12))):face(a[ks[j]]));mk('','',b,'b').appendChild(document.createTextNode(name));key(b,k);return b;}
  function nm(i){return a[i].name||'Player '+(i+1);}
- c=card('ask who','<h2>Who is playing?</h2>');
- f=[tile(50,150,[0],nm(0),1,function(){done(0);}),tile(420,150,[1],nm(1),2,function(){done(1);}),tile(790,150,[0,1],'Both',3,function(){
-  c=card('ask who','<h2>Who goes first?</h2>');var g=[tile(210,150,[0],nm(0),1,function(){done(2,0);}),tile(630,150,[1],nm(1),2,function(){done(2,1);})];focusOn(g[SAVE.turn==1?1:0],true);again=function(){say(['whofirst']);};again();})];
- focusOn(f[duo()?2:SAVE.play],true);again=function(){say(['whoplay']);};again();}
+ function order(g){if(g.length<2){done(g);return;}c=card('ask who','<h2>Who goes first?</h2>');var h=[],x0=(1160-g.length*(w+20)+20)/2;for(var j=0;j<g.length;j++)(function(i,j){h.push(tile(x0+j*(w+20),150,[i],nm(i),j+1,function(){done(g,i);}));})(g[j],j);focusOn(h[Math.max(0,g.indexOf(SAVE.turn))],true);again=function(){say(['whofirst']);};again();}
+ c=card('ask who'+(n>2?' who3':''),'<h2>Who is playing?</h2>');var cnt=n+(n<MAXP?1:0)+(n==2||!n?1:0),x0=(1160-cnt*(w+20)+20)/2;
+ for(i=0;i<n;i++)(function(i){var q=tile(x0+i*(w+20),n>2?116:150,[i],nm(i),i+1,function(){if(n<3){done([i]);return;}var p=sel.indexOf(i);if(p<0)sel.push(i);else if(sel.length>1)sel.splice(p,1);mark();});f.push(q);if(n>2)mk('tick',svg(50,50,C(25,25,23,'#35a24a')+L('M13 26 L22 35 L38 16','#fff',6)),q);})(i);
+ function mark(){for(var i=0;i<n;i++)if(sel.indexOf(i)>=0)add(f[i],'in');else rem(f[i],'in');}
+ i=n;if(n==2)f.push(tile(x0+2*(w+20),150,[0,1],'Both',++i,function(){order([0,1]);}));
+ if(!n){b=tile(x0,150,[],'Just play',++i,function(){done([]);});mk('ph','',b).appendChild(mk('',friend('B')));f.push(b);}
+ if(n<MAXP)tile(x0+(cnt-1)*(w+20),n>2?116:150,[-1],'Add a player',i+1,function(){addPlayer(function(){players(cb);},function(){players(cb);});});
+ if(n>2){mark();b=btn('big','Play!',c,440,560,'Play',function(){order(sel.sort());});b.style.width='280px';mk('story whoh','Press a face to put it in or out.',c);focusOn(b,true);}
+ else focusOn(f[n==2&&sel.length>1?2:n?sel[0]:0],true);
+ again=function(){say(['whoplay']);};again();}
+/* A new player: pick one of our friends, then type a name. Saved on this device only, never a photo. */
+function addPlayer(ok,no){var c=card('ask pals','<h2>Pick a friend to be</h2>'),i,used={},f;for(i=0;i<kids().length;i++)used[kids()[i].pal]=1;again=function(){say(['pickpal']);};
+ for(i=0;i<10;i++)(function(k,i){var b=btn('pickc',friend(k)+'<b>'+CAST[k].n+'</b>',c,75+(i%5)*205,120+Math.floor(i/5)*212,CAST[k].n,function(){var p={name:'',av:0,pal:k,photo:''};letters(p,0,function(){if(!p.name)p.name=CAST[k].n;SAVE.kids=cleanKids(SAVE.kids.concat([p]));if(SAVE.on)SAVE.on.push(SAVE.kids.length-1);bookFor(SAVE.kids.length-1);save();ok();});});b.style.width='190px';b.style.height='196px';if(used[k])add(b,'off');else if(!f)f=b;})(ORDER[i],i);
+ i=btn('pill','Back',c,480,566,'Back',no);i.style.width='200px';focusOn(f,true);again();}
+function dropPlayer(){var c=card('ask','<h2>Remove which player?</h2>'),a=kids(),i,b,x0=(1160-a.length*250+20)/2;
+ mk('story','Their stickers go too. Press the same face twice.',c);
+ for(i=0;i<a.length;i++)(function(i){var q=btn('whop','',c,x0+i*250,166,'Remove '+(a[i].name||'player'),function(){if(!q.sure){q.sure=1;q.lastChild.innerHTML='Press again';return;}SAVE.kids.splice(i,1);SAVE.stk.splice(i,1);SAVE.taught.splice(i,1);SAVE.missed.splice(i,1);score.splice(i,1);bandOn.splice(i,1);SAVE.on=null;SAVE.turn=0;places();for(var j=0;j<MAXP;j++)bookFor(j);syncTurn();save();home();grown();});q.style.width='230px';mk('ph','',q).appendChild(face(a[i]));mk('','',q,'b').appendChild(document.createTextNode(a[i].name||'Player '+(i+1)));if(!i)focusOn(q,true);})(i);
+ b=btn('pill','Back',c,480,600,'Back',function(){grown();});b.style.width='200px';}
 
 /* ---------- Show, then together, then alone. What each child was taught is remembered. ---------- */
-if(!SAVE.taught)SAVE.taught=[{},{}];
-if(!SAVE.missed)SAVE.missed=[JSON.parse(JSON.stringify(MISS)),JSON.parse(JSON.stringify(MISS))];
 function taught(k,set){var t=SAVE.taught[me()];if(set){t[k]=1;save();}return !!t[k];}
 function missed(){return SAVE.missed[me()];}
 

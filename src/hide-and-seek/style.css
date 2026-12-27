@@ -254,11 +254,13 @@ button{position:absolute;padding:0;margin:0;border:0;background:none;cursor:inhe
 #card.round h2{font-size:66px}
 
 /* who is playing */
-.whop{width:320px;height:410px;border-radius:40px;background:#fff;border:6px solid #d8cdf2;box-sizing:border-box;text-align:center}
-.whop .ph{width:230px;height:230px;margin:30px auto 14px;border-radius:50%;overflow:hidden;border:8px solid #ffd21f;box-sizing:border-box;background:#fff}
-.whop .ph.two{position:absolute;top:0;width:170px;height:170px;left:12px}.whop .ph.two.t1{left:126px;top:78px}
-.whop img{width:100%;height:100%;display:block}
-.whop b{position:absolute;left:0;right:0;bottom:22px;font-size:46px}
+.whop{width:260px;height:410px;border-radius:40px;background:#fff;border:6px solid #d8cdf2;box-sizing:border-box;text-align:center}
+.whop .ph{position:absolute;left:50%;top:74px;width:204px;height:204px;margin-left:-102px;border-radius:50%;overflow:hidden;border:8px solid #ffd21f;box-sizing:border-box;background:#fff}
+.whop.both .ph{width:138px;height:138px;top:107px;margin-left:-126px}.whop.both .ph+.ph{margin-left:-12px}
+.whop img,.whop .ph svg{width:100%;height:100%;display:block;object-fit:cover}
+.whop b{position:absolute;left:0;right:0;bottom:44px;font-size:36px;line-height:1.05;overflow:hidden}
+.whop .tick{position:absolute;right:16px;bottom:118px;width:50px;height:50px;display:none}.whop.in .tick{display:block}.whop.in{border-color:#35a24a}
+.whoh{position:absolute;left:0;right:0;top:512px}
 .chg{width:240px;height:176px;border-radius:30px;font-size:22px;color:#fff;background:rgba(43,35,80,.28)}
 .chg{line-height:28px;padding-top:140px;box-sizing:border-box;text-align:center}
 /* number line and lessons */
@@ -279,3 +281,6 @@ button{position:absolute;padding:0;margin:0;border:0;background:none;cursor:inhe
 #card .why{display:inline-block;max-width:1000px;padding:10px 30px;border-radius:26px;background:#dcefff;font-size:33px;line-height:1.25}
 .trk{position:absolute;left:40px;top:540px;width:540px;font-size:23px;line-height:1.3;text-align:left;white-space:pre-line}
 .pill.sml{height:52px;font-size:20px}
+.who3 .whop{height:370px}.who3 .whop b{bottom:26px}.who3 .whop .ph{top:56px}.who3 .whop .tick{bottom:92px}
+#card .whoh{position:absolute;left:0;width:1160px;top:488px;margin:0!important}
+.pals .pickc svg{height:140px}
