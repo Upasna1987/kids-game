@@ -13,7 +13,7 @@ function smile(x,y,w){return L('M'+(x-w)+' '+y+' q'+w/2+' '+w*.8+' '+w+' 0 q'+w/
 function grin(x,y,w){return P('M'+(x-w)+' '+y+' q'+w+' '+w*2+' '+w*2+' 0z',INK)+E(x,y+w*.72,w*.42,w*.25,'#ff8d9b');}
 function blush(a,b,y,c){return E(a,y,6.5,4.5,c,'opacity=".7"')+E(b,y,6.5,4.5,c,'opacity=".7"');}
 
-/* ---------- The ten Tuckaways: four craft kitties, six little elements ---------- */
+/* ---------- The eleven Tuckaways: four craft kitties, six little elements and a crayon friend ---------- */
 var CAST={
 B:{n:'Button',c:'#e8412f',pw:'bubble',line:'Button blows bubbles.',d:function(){return ''+
  P('M22 50 L25 13 Q27 6 34 10 L56 27z','#e8412f')+P('M98 50 L95 13 Q93 6 86 10 L64 27z','#e8412f')+P('M31 32 L33 19 L43 27z','#ffd9c7')+P('M89 32 L87 19 L77 27z','#ffd9c7')+
@@ -49,9 +49,15 @@ P:{n:'Pip',c:'#f0569a',pw:'plane',line:'Pip makes the wind blow.',d:function(){r
  C(46,46,11,'#fff')+C(74,46,11,'#fff')+eyes(47,73,47,6)+P('M50 58 H70 L60 72z','#ffb703')+P('M50 58 H70 L60 63z','#ffd35c')+L('M48 108 V116 M72 108 V116','#e08a00',5);}},
 C:{n:'Cobble',c:'#8d8478',pw:'star',line:'Cobble pops out stars.',d:function(){return ''+
  E(60,94,47,23,'#6e655a')+E(60,92,43,19,'#8d8478')+E(60,46,36,31,'#b1a798')+E(48,30,14,7,'#cfc6b8')+E(42,18,11,9,'#8d8478')+E(82,20,8,7,'#8d8478')+
- eyes(47,73,45)+blush(37,83,57,'#ef9d86')+smile(60,56,7)+P('M26 68 Q60 84 94 68 L95 79 Q60 95 25 79z','#19a7ce')+P('M80 78 L98 104 L84 108 L72 84z','#1486a6')+P('M60 95 l5 7 -5 7 -5 -7z','#ffe066')+C(28,92,3,'#6e655a')+C(93,90,3,'#6e655a');}}
+ eyes(47,73,45)+blush(37,83,57,'#ef9d86')+smile(60,56,7)+P('M26 68 Q60 84 94 68 L95 79 Q60 95 25 79z','#19a7ce')+P('M80 78 L98 104 L84 108 L72 84z','#1486a6')+P('M60 95 l5 7 -5 7 -5 -7z','#ffe066')+C(28,92,3,'#6e655a')+C(93,90,3,'#6e655a');}},
+D:{n:'Dumdum',c:'#b45fd0',pw:'scribble',line:'Dumdum scribbles with crayons.',d:function(){var i,s='';
+ /* three crayon bands bent like a rainbow, rough at the edges */
+ s+=C(25,27,13,'#f7a8cf')+C(97,23,12,'#f7a8cf')+E(26,28,5,8,'#b0245f')+E(97,24,5,7,'#b0245f')+P('M5 112 L3 84 L9 60 L20 38 L38 24 L60 19 L84 24 L102 39 L112 62 L118 86 L116 111 L104 105 L88 100 L60 97 L30 101 L16 107z','#f28fc0')+P('M17 107 L18 82 L26 60 L40 45 L60 39 L82 45 L96 62 L103 84 L104 105 L88 100 L60 97 L30 101z','#6fce4a')+P('M29 101 L31 82 L39 65 L60 55 L82 65 L90 82 L92 101 L76 98 L60 97 L44 98z','#a558cc');
+ for(i=0;i<7;i++)s+=L('M'+(9+i*2)+' '+(98-i*10)+' l7 -9','#fbc6e0',2)+L('M'+(100+i*2)+' '+(44+i*9)+' l5 9','#fbc6e0',2);for(i=0;i<5;i++)s+=L('M'+(22+i*2.5)+' '+(96-i*9)+' l6 -8','#a6ea84',2)+L('M'+(88+i*3)+' '+(58+i*8)+' l4 8','#a6ea84',2);for(i=0;i<8;i++)s+=L('M'+(35+i*6.5)+' 95 l5 -'+(9+i%3*4),'#c58be2',2);
+ s+=P('M18 42 L40 36 L54 46 L51 66 L36 73 L20 64z','#fffdf6','stroke="'+INK+'" stroke-width="4" stroke-linejoin="round"')+P('M66 41 L78 33 L101 38 L103 66 L82 68 L67 58z','#fffdf6','stroke="'+INK+'" stroke-width="4" stroke-linejoin="round"')+L('M54 47 L66 46',INK,4)+E(38,55,6,7.5,INK)+C(40,52,2.4,'#fff')+E(83,51,6,7.5,INK)+C(85,48,2.4,'#fff');
+ return s+P('M42 74 L79 72 Q77 93 61 93 Q46 93 42 74z','#a51d4d','stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"')+E(61,86,9,6,'#f0569a');}}
 };
-var ORDER='BSLTMFNZPC'.split('');
+var ORDER='BSLTMFNZPCD'.split('');
 function friend(k,e){return svg(120,120,CAST[k].d(),e);}
 
 /* ---------- Hiding places: 150 x 150, front is solid ---------- */
@@ -176,12 +182,13 @@ F:function(){return C(44,26,13,'#fff')+C(76,26,13,'#fff')+C(60,18,17,'#fff')+L('
 N:function(){return P('M60 -2 Q80 22 74 32 Q60 46 46 32 Q40 22 60 -2z','#4f7cff')+E(54,26,3.5,7,'#cfd8ff')+P('M34 18 q9 12 5 16 q-6 5 -10 0 q-3 -5 5 -16z','#8fa7ff')+P('M86 18 q9 12 5 16 q-6 5 -10 0 q-3 -5 5 -16z','#8fa7ff');},
 Z:function(){return L('M34 30 H86','#ffd23f',7)+L('M40 22 V38 M50 22 V38 M60 22 V38 M70 22 V38 M80 22 V38','#fff',4)+R(78,10,15,24,6,'#ffd23f')+C(85,26,3.5,'#8b3fc9');},
 P:function(){return P('M28 26 L92 2 L70 40 L58 30z','#ffd3e6')+P('M58 30 L92 2 L62 42z','#c42f74');},
-C:function(){return E(38,30,15,11,'#8d8478')+E(82,30,15,11,'#6e655a')+E(60,20,18,15,'#b1a798')+P('M60 10 l7 10 -7 10 -7 -10z','#19a7ce');}
+C:function(){return E(38,30,15,11,'#8d8478')+E(82,30,15,11,'#6e655a')+E(60,20,18,15,'#b1a798')+P('M60 10 l7 10 -7 10 -7 -10z','#19a7ce');},
+D:function(){var i,c=['#f28fc0','#6fce4a','#a558cc'],s='';for(i=0;i<3;i++)s+=G('translate('+(42+i*18)+' '+(i%2?8:14)+') rotate('+(i*18-18)+')',P('M-6 6 L0 -10 L6 6z','#ffe3b3')+P('M-2.4 -3 L0 -10 L2.4 -3z',c[i])+R(-6,6,12,24,2,c[i])+R(-6,12,12,3,0,INK));return s;}
 };
 function band(k){return L('M8 66 Q60 -6 112 66',CAST[k].c,12)+S('M12 62 Q60 0 108 62','#fff',2.5)+HB[k]();}
 function bandPic(k){return svg(120,76,G('translate(0 6)',band(k)));}
 /* where the band sits on each head: x y scale */
-var WEAR={B:[26,4,.57],S:[26,8,.57],L:[28,2,.53],T:[20,10,.66],M:[27,6,.55],F:[20,4,.66],N:[32,17,.47],Z:[21,8,.65],P:[33,5,.45],C:[25,4,.58]};
+var WEAR={B:[26,4,.57],S:[26,8,.57],L:[28,2,.53],T:[20,10,.66],M:[27,6,.55],F:[20,4,.66],N:[32,17,.47],Z:[21,8,.65],P:[33,5,.45],C:[25,4,.58],D:[27,14,.55]};
 function dressed(k){var w=WEAR[k];return svg(120,140,G('translate(0 20)',CAST[k].d()+G('translate('+(w[0]-13*w[2])+' '+(w[1]-6-10*w[2])+') scale('+w[2]*1.22+')',band(k))));}
 
 /* ---------- Power trails: what each friend leaves behind (44 x 44) ---------- */
@@ -194,11 +201,12 @@ F:function(){return C(22,22,21,'#4c93c4')+L('M22 6 V38 M8 14 L36 30 M36 14 L8 30
 N:function(){return P('M22 2 Q40 24 34 34 Q22 46 10 34 Q4 24 22 2z','#4f7cff','stroke="#fff" stroke-width="2"')+E(16,28,3,6,'#cfd8ff');},
 Z:function(){return L('M4 12 H34 M10 22 H40 M4 32 H28','#fff',9)+L('M4 12 H34 M10 22 H40 M4 32 H28','#8b3fc9',5);},
 P:function(){return C(22,22,21,'#fff')+L('M6 18 H26 Q36 18 33 11 Q28 6 24 12 M6 27 H32 Q40 29 35 36 Q30 38 28 33','#f0569a',4);},
-C:function(){return E(14,30,11,8,'#8d8478')+E(31,31,10,7,'#6e655a')+E(23,17,10,8,'#b1a798');}};
+C:function(){return E(14,30,11,8,'#8d8478')+E(31,31,10,7,'#6e655a')+E(23,17,10,8,'#b1a798');},
+D:function(i){var c=['#e0569f','#4fae2c','#a558cc'][i%3];return L('M5 32 L13 12 L17 33 L25 10 L28 32 L37 9 L40 28','#fff',8)+L('M5 32 L13 12 L17 33 L25 10 L28 32 L37 9 L40 28',c,4.5);}};
 function trailPic(k,i){return svg(44,44,TR[k](i||0));}
 function print(c){return E(22,28,10,9,c)+C(10,16,4.5,c)+C(18,10,4.5,c)+C(27,10,4.5,c)+C(35,16,4.5,c);}
 /* Close-up of one telling part */
-var PART={B:'36 62 48 48',S:'28 60 60 60',L:'38 64 44 44',T:'42 -6 40 40',M:'10 72 50 50',F:'2 50 46 46',N:'40 -2 40 40',Z:'38 62 44 44',P:'-2 44 44 48',C:'24 58 54 54'};
+var PART={B:'36 62 48 48',S:'28 60 60 60',L:'38 64 44 44',T:'42 -6 40 40',M:'10 72 50 50',F:'2 50 46 46',N:'40 -2 40 40',Z:'38 62 44 44',P:'-2 44 44 48',C:'24 58 54 54',D:'14 30 46 46'};
 function closeup(k){return svg(120,120,CAST[k].d()).replace('viewBox="0 0 120 120"','viewBox="'+PART[k]+'"');}
 function shadow(k){var s=CAST[k].d(),w=s.replace(/stroke-width="([\d.]+)"/g,function(m,n){return 'stroke-width="'+(+n+7)+'"';}).replace(/stroke="#\w+"/g,'stroke="#fff"').replace(/fill="#\w+"/g,'fill="#fff" stroke="#fff" stroke-width="7"'),d=s.replace(/stroke="#\w+"/g,'stroke="#1b1440"').replace(/fill="#\w+"/g,'fill="#1b1440"');return svg(120,120,w+d);}
 var GEM=P('M14 4 H34 L45 17 L24 44 L3 17z','#19c3c9')+P('M14 4 L24 17 L34 4z M3 17 H45 L24 44z','#0e98ad')+P('M14 17 H34 L24 44z','#6fe6e4');

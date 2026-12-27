@@ -8,7 +8,7 @@ def page(family):
     v='var FAMILY=true,VOICE={i:{},b:[],w:{}},LOCKED='+rd('locked-pack.json') if family else 'var FAMILY=false,LOCKED=null,VOICE='+rd('voice.json')
     return '''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Tuckaway House</title>
-<meta name="claude:search" content="A hide and seek game for young children. They find ten original craft kitties and little creatures in colorful rooms, using clues, phonics, mental math and memory. Works with a TV remote, touch or mouse, with gentle music and spoken clues.">
+<meta name="claude:search" content="A hide and seek game for young children. They find eleven original craft kitties and little creatures in colorful rooms, using clues, phonics, mental math and memory. Works with a TV remote, touch or mouse, with gentle music and spoken clues.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:">
 <link rel="icon" href="data:,">

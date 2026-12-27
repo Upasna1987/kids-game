@@ -13,10 +13,10 @@ function btn(cls,html,par,x,y,name,fn){var b=mk('nav '+cls,html,par,'button');b.
 var KEY='tuckaway1',SAVE={stars:[0,0,0,0,0],got:{},snd:0,kids:[]};
 try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.stars)SAVE=o;}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(SAVE));return true;}catch(e){return false;}}
-function goodPhoto(p){return typeof p=='string'&&p.length<200000&&/^data:image\/(jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(p);}
+function goodPhoto(p){return typeof p=='string'&&p.length<200000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(p);}
 var MAXP=4;
 /* A player has a name and a photo, a drawn face (av) or one of our friends (pal). Empty places are dropped. */
-function cleanKids(a){var r=[],i,k;for(i=0;a&&i<a.length&&r.length<MAXP;i++){k=a[i]||{};k={name:String(k.name||'').slice(0,12),av:(k.av|0)%6,pal:/^[BSLTMFNZPC]$/.test(k.pal)?k.pal:'',photo:goodPhoto(k.photo)?k.photo:''};if(k.name||k.photo||k.pal)r.push(k);}return r;}
+function cleanKids(a){var r=[],i,k;for(i=0;a&&i<a.length&&r.length<MAXP;i++){k=a[i]||{};k={name:String(k.name||'').slice(0,12),av:(k.av|0)%6,pal:/^[BSLTMFNZPCD]$/.test(k.pal)?k.pal:'',photo:goodPhoto(k.photo)?k.photo:''};if(k.name||k.photo||k.pal)r.push(k);}return r;}
 SAVE.kids=cleanKids(SAVE.kids);SAVE.got=SAVE.got||{};SAVE.know=SAVE.know||{};while(SAVE.stars.length<7)SAVE.stars.push(0);
 
 /* ---------- Sound: voice clips and music made in code ---------- */
@@ -109,8 +109,8 @@ var STAR=star(17,18,16,'#ffc629'),NOSTAR=star(17,18,16,'#d8d0ee');
 function title(){var t=$('title'),i,s=R(0,0,1280,720,0,'#5b3fa8'),x;
  for(i=0;i<30;i++)s+=star(30+(i*211)%1240,30+(i*89)%430,8,'#7b5fd0');
  s+=P('M0 560 Q320 470 640 540 T1280 520 V720 H0z','#19a78b')+S('M0 580 Q320 490 640 560 T1280 540','#fff',5);
- mk('bg',svg(1280,720,s),t);mk('','Tuckaway House',t,'h1');mk('','Ten friends love to hide. Can you crack the clues?',t,'p');
- for(i=0;i<10;i++){x=mk('cast',friend(ORDER[i]),t);x.style.width=x.style.height='132px';x.style.left=(i<5?40+i*122:62+i*122-20)+'px';x.style.top=(i%2?372:345)+'px';}
+ mk('bg',svg(1280,720,s),t);mk('','Tuckaway House',t,'h1');mk('','Eleven friends love to hide. Can you crack the clues?',t,'p');
+ for(i=0;i<11;i++){x=mk('cast',friend(ORDER[i]),t);x.style.width=x.style.height='132px';x.style.left=(14+i*112)+'px';x.style.top=(i%2?372:345)+'px';}
  mk('bg',svg(1280,720,P('M0 610 Q320 530 640 590 T1280 575 V720 H0z','#0f7f6a')),t);
  focusOn(btn('big','Play',t,500,236,'Play',function(){audioOn();home(1);players(function(){home(1);},1);}),true);foc.style.width='280px';foc.num=1;var b=btn('pill','Refresh',t,1100,28,'Refresh the game',function(){location.reload();});b.style.width='150px';
 }
@@ -147,7 +147,7 @@ function sndName(){return['Music on','Voice only','Quiet'][SAVE.snd];}
 
 /* ---------- Friends shelf ---------- */
 function shelf(){var h=$('shelf'),i;show('shelf');h.innerHTML='';mk('bg',svg(1280,720,R(0,0,1280,720,0,'#19a78b')+R(0,352,1280,18,0,'#0f7f6a')+R(0,612,1280,18,0,'#0f7f6a')),h);mk('head','Sticker book',h,'h1');h.lastChild.innerHTML='Friends';
- for(i=0;i<10;i++)(function(k,i){var g=SAVE.got[k],b=btn('pet','<div class="a'+(g?'':' no')+'">'+(g?dressed(k):shadow(k))+'</div>'+(SAVE.gold[k]?'<div class="gs">'+svg(60,60,star(30,32,28,'#ffc629'))+'</div>':'')+'<b>'+(g?'<i>'+k+'</i>'+CAST[k].n.slice(1):'?')+'</b>',h,70+(i%5)*236,124+Math.floor(i/5)*260,g?CAST[k].n:'Still hiding',function(){if(!g){say(['notyet']);return;}say(['me'+k]);power(k,h,b.offsetLeft+100,b.offsetTop+90,b.firstChild);});if(!i)focusOn(b,true);})(ORDER[i],i);
+ for(i=0;i<11;i++)(function(k,i){var g=SAVE.got[k],b=btn('pet','<div class="a'+(g?'':' no')+'">'+(g?dressed(k):shadow(k))+'</div>'+(SAVE.gold[k]?'<div class="gs">'+svg(60,60,star(30,32,28,'#ffc629'))+'</div>':'')+'<b>'+(g?'<i>'+k+'</i>'+CAST[k].n.slice(1):'?')+'</b>',h,20+(i%6)*208,124+Math.floor(i/6)*260,g?CAST[k].n:'Still hiding',function(){if(!g){say(['notyet']);return;}say(['me'+k]);power(k,h,b.offsetLeft+100,b.offsetTop+90,b.firstChild);});if(!i)focusOn(b,true);})(ORDER[i],i);
  btn('ico',HOUSE,h,40,20,'Back to the house',back);i=btn('pill','Stickers',h,1050,28,'Sticker pages',album);i.style.width='180px';}
 var HOUSE=svg(60,60,P('M30 6 L58 32 H50 V54 H36 V38 H24 V54 H10 V32 H2z','#5b3fa8')),HELP=svg(60,60,P('M30 4 A18 18 0 0 1 40 37 V44 H20 V37 A18 18 0 0 1 30 4z','#ffc629')+R(21,47,18,4,2,'#2b2350')+R(24,53,12,4,2,'#2b2350'));
 
@@ -155,7 +155,7 @@ var HOUSE=svg(60,60,P('M30 6 L58 32 H50 V54 H36 V38 H24 V54 H10 V32 H2z','#5b3fa
 function power(k,par,x,y,body){var i,d,n;for(i=0;i<(SAVE.calm===0?9:5);i++){d=mk('fx',trailPic(k,i),par);d.style.left=(x-22+(i-4)*28)+'px';d.style.top=(y-40-(i%3)*28)+'px';d.style.webkitAnimationDelay=d.style.animationDelay=(i%4)*.15+'s';(function(d){setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d);},2300);})(d);}
  tone(k);if(body){n=['hop','tall','spin'][rnd(3)];add(body,n);setTimeout(function(){rem(body,n);},1900);}}
 /* [start Hz, end Hz, delay, length, wave] */
-var SND={B:[[300,900,0,.12],[400,1200,.14,.12],[500,1500,.28,.12]],S:[[200,700,0,.25],[700,250,.25,.3]],L:[[880,880,0,.7],[1109,1109,.1,.7],[1319,1319,.2,.9]],T:[[523,587,0,.2],[659,698,.18,.2],[784,880,.36,.3]],M:[[523,523,0,.2],[659,659,.2,.2],[784,784,.4,.2],[1047,1047,.6,.5]],F:[[1568,1568,0,.5],[1319,1319,.16,.5],[1760,1760,.32,.7]],N:[[1200,500,0,.09],[1500,600,.16,.09],[1000,420,.32,.12]],Z:[[180,1400,0,.35,'sawtooth']],P:[[500,900,0,.4,'sine'],[900,420,.38,.5,'sine']],C:[[130,90,0,.16,'square'],[150,100,.18,.16,'square'],[110,70,.36,.25,'square']]};
+var SND={B:[[300,900,0,.12],[400,1200,.14,.12],[500,1500,.28,.12]],S:[[200,700,0,.25],[700,250,.25,.3]],L:[[880,880,0,.7],[1109,1109,.1,.7],[1319,1319,.2,.9]],T:[[523,587,0,.2],[659,698,.18,.2],[784,880,.36,.3]],M:[[523,523,0,.2],[659,659,.2,.2],[784,784,.4,.2],[1047,1047,.6,.5]],F:[[1568,1568,0,.5],[1319,1319,.16,.5],[1760,1760,.32,.7]],N:[[1200,500,0,.09],[1500,600,.16,.09],[1000,420,.32,.12]],Z:[[180,1400,0,.35,'sawtooth']],P:[[500,900,0,.4,'sine'],[900,420,.38,.5,'sine']],C:[[130,90,0,.16,'square'],[150,100,.18,.16,'square'],[110,70,.36,.25,'square']],D:[[500,700,0,.1],[560,790,.14,.1],[620,860,.28,.1],[700,980,.42,.18]]};
 function tone(k){if(!AC||SAVE.snd==2)return;var a=SND[k],i,o,g,t,s;for(i=0;i<a.length;i++){s=a[i];t=AC.currentTime+.02+s[2];o=AC.createOscillator();g=AC.createGain();o.type=s[4]||'triangle';o.frequency.setValueAtTime(s[0],t);o.frequency.exponentialRampToValueAtTime(s[1],t+s[3]);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(s[4]=='sawtooth'||s[4]=='square'?.05:.14,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+s[3]+.1);o.connect(g);g.connect(vBus);o.start(t);o.stop(t+s[3]+.15);}}
 
 /* ---------- Card helpers ---------- */
@@ -279,7 +279,7 @@ function FR(k){return '<span class="p" style="width:66px;height:72px">'+friend(k
 function clear(){var i,s,q;mode='';target=-1;wrongs=0;pos=[];for(i=0;i<8;i++){s=spots[i];q=ROOMS[room].sp[i];s.el.className='nav spot'+(s.el==foc?' foc':'');s.el.style.left=q[1]+'px';s.el.style.top=q[2]+'px';s.who=null;s.done=0;s.cr.innerHTML='';pos.push([q[1],q[2]]);}}
 function put(i,k){spots[i].who=k;spots[i].cr.innerHTML=friend(k).replace(/^(<svg[^>]*>)([\s\S]*)<\/svg>$/,function(m,a,b){return a+edge(b,5)+'</svg>';});}
 function first(){var a=[],i;for(i=0;i<8;i++)if(i!=target&&!spots[i].who)a.push(i);focusOn(spots[a.length?a[rnd(a.length)]:0].el,true);}
-function pick(n){var a=[],b=[],i;for(i=0;i<10;i++)(SAVE.got[ORDER[i]]?b:a).push(ORDER[i]);return mix(mix(a).concat(mix(b)).slice(0,n));}
+function pick(n){var a=[],b=[],i;for(i=0;i<ORDER.length;i++)(SAVE.got[ORDER[i]]?b:a).push(ORDER[i]);return mix(mix(a).concat(mix(b)).slice(0,n));}
 function gems(n){var a=kids();SAVE.gems=(SAVE.gems||0)+n;got+=n;score[turn]=(score[turn]||0)+n;showTurn();if(cur=='play')point(me());}
 /* One child owns a whole round: every clue, the guess, the reveal and the sticker. The turn moves on only when a round is finished, and is remembered. */
 var inRound=false;
@@ -289,7 +289,7 @@ function handover(go){var a=kids(),k,c,b,p;if(a.length<2){go();return;}k=a[turn]
 function lineUp(n){var a=[0,1,2,3,4,5,6,7];return mix(a).slice(0,n);}
 
 /* --- Mystery: count, follow the trail, read the clues, name the friend --- */
-var KITTY={B:1,S:1,M:1,Z:1},RH={P:'ship',S:'clock',N:'bib',M:'top'},ST={B:'bee',S:'sun',L:'lemon',T:'tree',M:'moon',F:'fish',N:'nose',Z:'zigzag',P:'pie',C:'car'},DBL={B:1,T:1,F:1,Z:1,C:1};
+var KITTY={B:1,S:1,M:1,Z:1},RH={P:'ship',S:'clock',N:'bib',M:'top',D:'drum'},ST={B:'bee',S:'sun',L:'lemon',T:'tree',M:'moon',F:'fish',N:'nose',Z:'zigzag',P:'pie',C:'car',D:'duck'},DBL={B:1,T:1,F:1,Z:1,C:1};
 function clueOf(t,k){var n=CAST[k].n.length;
  if(t=='kit')return{v:KITTY[k]?'kit':'nokit',h:'<div class="ct">'+(KITTY[k]?'It <b>is</b> a kitty.':'It is <b>not</b> a kitty.')+'</div>',ok:function(x){return !!KITTY[x]==!!KITTY[k];}};
  if(t=='len')return{v:'len'+n,h:'<div class="ct">Its name has <b>'+n+'</b> letters.</div>',ok:function(x){return CAST[x].n.length==n;}};
@@ -302,7 +302,7 @@ function clueOf(t,k){var n=CAST[k].n.length;
  if(t=='rh')return{v:'rh'+k,h:'<div class="ct">Its name rhymes with <b>'+RH[k]+'</b>.</div>',ok:one};
  return{v:'st'+k,h:'<div class="ct">Its name starts like <b>'+ST[k]+'</b>.</div>',ok:one};}
 function plan(k,n){var tries,t1,a,b,c,s,i,x,left,last;
- for(tries=0;tries<60;tries++){x=mix(ORDER);s=[k];for(i=0;i<10&&s.length<n;i++)if(x[i]!=k)s.push(x[i]);
+ for(tries=0;tries<60;tries++){x=mix(ORDER);s=[k];for(i=0;i<ORDER.length&&s.length<n;i++)if(x[i]!=k)s.push(x[i]);
   t1=mix(lvl==1?['kit','dbl']:['kit','len','dbl']);a=clueOf(t1[0],k);left=s.filter(a.ok);if(left.length<2||left.length==n)continue;
   if(lvl==1){b=clueOf('tr',k);c=clueOf('hb',k);}
   else{b=null;for(i=1;i<t1.length;i++){x=clueOf(t1[i],k);if(left.filter(x.ok).length<left.length){b=x;break;}}if(!b)continue;last=lvl==2?['hb','tr','sh']:['cu','st'];if(RH[k])last.push('rh');c=clueOf(last[rnd(last.length)],k);}
@@ -348,7 +348,7 @@ var bandOn=[],score=[0,0];SAVE.gold=SAVE.gold||{};
 /* A friend pops out: its own voice, sound and power */
 function reveal(i,g,then,pre){var s=spots[i],k=s.who||mystery.k,had=keys(SAVE.got).length,d;busy=true;mode='';if(!s.who)put(i,k);s.done=1;SAVE.got[k]=1;after(60,function(){add(s.el,'pop');});gems(g);save();
  clue(FR(k)+T(CAST[k].n+'!')+(function(){var h='',j;for(j=0;j<g;j++)h+='<span class="p" style="width:48px;height:48px">'+gemPic()+'</span>';return h;})());d=pre?say(pre):0;
- after(d,function(){power(k,$('play'),pos[i][0]+85,pos[i][1]-10,s.cr.firstChild);after(Math.max(1500,say(['fd'+k])+200),function(){after(pre?give(me(),k,true):0,function(){if(had==9&&keys(SAVE.got).length==10)after(say(['allten'])+200,then);else then();});});});}
+ after(d,function(){power(k,$('play'),pos[i][0]+85,pos[i][1]-10,s.cr.firstChild);after(Math.max(1500,say(['fd'+k])+200),function(){after(pre?give(me(),k,true):0,function(){if(had==10&&keys(SAVE.got).length==11)after(say(['allten'])+200,then);else then();});});});}
 function tap(i){var s=spots[i],w,d;if(busy)return;if(mode=='snap'){MISSION.tapS(i);return;}if(!mode)return;
  if(s.done){add(s.el,'wig');setTimeout(function(){rem(s.el,'wig');},500);return;}
  if(i==target){if(mode=='spot'){mode='';sfx('good');add(s.el,'wig');busy=true;after(500,function(){rem(s.el,'wig');board(mystery);});}else MISSION.hit(i);return;}
@@ -425,7 +425,7 @@ function unlock(code,cb){var c=window.crypto&&(crypto.subtle||crypto.webkitSubtl
  catch(e){cb(null,'This browser cannot unlock photos. Pick a drawn face.');}}
 function codepad(){var keep;var o=$('over'),c=$('card'),s='',t,j,f,wait=false;
  function draw(){var h='',i;for(i=0;i<20;i++)h+=(i&&i%4==0?' &nbsp;':'')+(s.charAt(i)||'_');t.innerHTML=h;}
- function put(ch){if(wait||!/\d/.test(ch)||s.length>19)return;s+=ch;draw();if(s.length==20){wait=true;t.innerHTML='Unlocking...';var r=run;setTimeout(function(){unlock(s,function(p,m){if(r!=run)return;typing=null;o.style.display='none';c.className='';foc=null;if(p){SAVE.fam=cleanFam(p.fam);if(SAVE.pack!=LOCKED.s.slice(0,10))SAVE.seen={};SAVE.pack=LOCKED.s.slice(0,10);delete SAVE.famW;keep=SAVE.kids.filter(function(k){return k.pal;});SAVE.kids=cleanKids(p.kids.concat(keep));places();babySwap();famReady();draft=cleanKids(SAVE.kids);setup(save()?'Unlocked and saved on this device.':'Unlocked, but this browser will not remember it.');}else setup(m);});},60);}}
+ function put(ch){if(wait||!/\d/.test(ch)||s.length>19)return;s+=ch;draw();if(s.length==20){wait=true;t.innerHTML='Unlocking...';var r=run;setTimeout(function(){unlock(s,function(p,m){if(r!=run)return;typing=null;o.style.display='none';c.className='';foc=null;if(p){SAVE.fam=cleanFam(p.fam);SAVE.pics=cleanPics(p.stk);if(SAVE.pack!=LOCKED.s.slice(0,10))SAVE.seen={};SAVE.pack=LOCKED.s.slice(0,10);delete SAVE.famW;keep=SAVE.kids.filter(function(k){return k.pal;});SAVE.kids=cleanKids(p.kids.concat(keep));places();babySwap();famReady();firstPics();draft=cleanKids(SAVE.kids);setup(save()?'Unlocked and saved on this device.':'Unlocked, but this browser will not remember it.');}else setup(m);});},60);}}
  function del(){if(!wait){s=s.slice(0,-1);draw();}}
  function end(){if(wait)return;typing=null;o.style.display='none';c.className='';foc=null;setup();}
  c.className='keys';c.innerHTML='<h2>Type the photo code</h2>';t=mk('typed code','',c);draw();o.style.display='block';if(foc)rem(foc,'foc');foc=null;

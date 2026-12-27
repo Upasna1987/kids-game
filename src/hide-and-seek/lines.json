@@ -1290,7 +1290,7 @@
 1
 ],
 "allten": [
-"You found all ten friends!",
+"You found all the friends!",
 "af_heart",
 0.95,
 1
@@ -4000,5 +4000,65 @@
 "af_heart",
 0.92,
 1
+],
+"yesD": [
+"Yes! It is Dumdum!",
+"af_heart",
+0.95,
+1
+],
+"notD": [
+"It is not Dumdum.",
+"af_heart",
+0.95,
+1
+],
+"whD": [
+"Where is Dumdum?",
+"af_heart",
+0.95,
+1
+],
+"stD": [
+"Its name starts like duck.",
+"af_heart",
+0.95,
+1
+],
+"trD": [
+"It left crayon scribbles behind.",
+"af_heart",
+0.95,
+1
+],
+"rhD": [
+"Its name rhymes with drum.",
+"af_heart",
+0.95,
+1
+],
+"s_rD": [
+"Princess Dumdum!",
+"af_heart",
+0.95,
+1
+],
+"s_pD": [
+"Crayon Dumdum!",
+"af_heart",
+0.95,
+1
+],
+"meD": [
+"I am Dumdum! I scribble with crayons!",
+"af_jessica",
+0.95,
+1.1
+],
+"fdD": [
+"Ha ha ha! You found me!",
+"af_jessica",
+0.95,
+1.1
 ]
 }

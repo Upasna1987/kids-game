@@ -28,7 +28,7 @@ function players(cb,first){var a=kids(),n=a.length,c,i,f=[],w=n>2?230:260,x,sel=
  again=function(){say(['whoplay']);};again();}
 /* A new player: pick one of our friends, then type a name. Saved on this device only, never a photo. */
 function addPlayer(ok,no){var c=card('ask pals','<h2>Pick a friend to be</h2>'),i,used={},f;for(i=0;i<kids().length;i++)used[kids()[i].pal]=1;again=function(){say(['pickpal']);};
- for(i=0;i<10;i++)(function(k,i){var b=btn('pickc',friend(k)+'<b>'+CAST[k].n+'</b>',c,75+(i%5)*205,120+Math.floor(i/5)*212,CAST[k].n,function(){var p={name:'',av:0,pal:k,photo:''};letters(p,0,function(){if(!p.name)p.name=CAST[k].n;SAVE.kids=cleanKids(SAVE.kids.concat([p]));if(SAVE.on)SAVE.on.push(SAVE.kids.length-1);bookFor(SAVE.kids.length-1);save();ok();});});b.style.width='190px';b.style.height='196px';if(used[k])add(b,'off');else if(!f)f=b;})(ORDER[i],i);
+ for(i=0;i<11;i++)(function(k,i){var b=btn('pickc',friend(k)+'<b>'+CAST[k].n+'</b>',c,42+(i%6)*181,120+Math.floor(i/6)*212,CAST[k].n,function(){var p={name:'',av:0,pal:k,photo:''};letters(p,0,function(){if(!p.name)p.name=CAST[k].n;SAVE.kids=cleanKids(SAVE.kids.concat([p]));if(SAVE.on)SAVE.on.push(SAVE.kids.length-1);bookFor(SAVE.kids.length-1);save();ok();});});b.style.width='172px';b.style.height='196px';if(used[k])add(b,'off');else if(!f)f=b;})(ORDER[i],i);
  i=btn('pill','Back',c,480,566,'Back',no);i.style.width='200px';focusOn(f,true);again();}
 function dropPlayer(){var c=card('ask','<h2>Remove which player?</h2>'),a=kids(),i,b,x0=(1160-a.length*250+20)/2;
  mk('story','Their stickers go too. Press the same face twice.',c);
@@ -69,7 +69,7 @@ function kindOf(k){return k=='Sp'?'spell':WORDS[k]?'sound':k;}
 /* ---------- Family photos in Grown-ups: what is loaded, and a way to try one ---------- */
 function photos(){var c=card('ask fams','<h2>Family photos</h2>'),n=0,i,f,b,old=SAVE.fam.length&&SAVE.pack&&SAVE.pack!=LOCKED.s.slice(0,10),r=mk('row','',c);
  for(i=0;i<SAVE.fam.length;i++){f=mk('fm','',r);img(SAVE.fam[i].p,'',f);mk('','',f,'b').appendChild(document.createTextNode(SAVE.fam[i].n));if(SAVE.fam[i].k!='f')n++;}
- mk('story',!n?'No family photos on this TV yet. Press Type the code.':old?'Newer photos are ready. Press Type the code again.':n+' surprises are ready. One hides in the game every few rounds.',c);
+ mk('story',!n?'No family photos on this TV yet. Press Type the code.':old?'Newer photos are ready. Press Type the code again.':n+' surprises are ready. One hides in the game every few rounds.'+(SAVE.pics.length?'<br>'+SAVE.pics.length+' photo stickers are ready to win.':''),c);
  b=btn('big','Type the code',c,60,520,'Type the code',codepad);b.style.width='360px';if(!n||old)focusOn(b,true);
  if(n){i=btn('big alt','Show me one next',c,450,520,'Show me one next',function(){SAVE.famW=0;save();leave();});i.style.width='400px';if(!old)focusOn(i,true);}
  b=btn('big alt','Back',c,880,520,'Back',function(){uncard();setup();});b.style.width='220px';}
