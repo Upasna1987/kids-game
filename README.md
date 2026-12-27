@@ -20,3 +20,12 @@ Render: static site, no build step, publish folder `public`.
 The 3D flower bedroom (`rooms3d.json`) is our own model, rendered with Blender.
 
 Font: Fredoka, SIL Open Font License. Voice: made with Kokoro-82M (Apache 2.0).
+
+## Lumi's Chinese
+
+A first Mandarin game for complete beginners, on its own site: `public-chinese/index.html`, sources in `src/chinese/`. Six lanterns (47 words): meet the words, listen, say, read, and trace 20 easy characters. A grown-ups page has a home game and hints for each lantern.
+
+- One page, no network requests. Names and progress stay in that browser.
+- Chinese words are recordings of a person. Sources and licences: `src/chinese/CREDITS.md`.
+- To change it, edit `src/chinese/` and run `python3 src/chinese/build.py`. For new words, run `audio.py` first (see its notes) and add the characters to `strokes.json`.
+- Render: static site, no build step, publish folder `public-chinese`.
