@@ -1,11 +1,11 @@
-/* ---------- The number playroom: eight small games about numbers up to 20. ----------
+/* ---------- The number playroom: nine small games about numbers up to 20 and the clock. ----------
    One child plays at a time. Every game is shown first, then done together, then alone. Nothing is lost for a miss:
    the game shows why, gives a picture to help, and asks the same thing again. */
 var NP={},npi=-1,npT=null;
 function npImg(k,w,cls){return '<img alt="" class="'+(cls||'')+'" style="width:'+w+'px" src="'+PIC[k]+'">';}
 var NPG=[
- ['bond','Snap blocks','Number bonds',178,214],['count','Snack time','Count to 20',392,214],['cmp','Fair share','More, fewer, same',700,214],['line','Number train','Before, after, between',918,214],
- ['word','Word cards','Read number words',92,440],['pat','Bead shop','Make patterns',386,440],['size','Line them up','Small to big',690,440],['shape','Shape box','Shapes and places',986,440]];
+ ['bond','Snap blocks','Number bonds',150,214],['count','Snack time','Count to 20',358,214],['cmp','Fair share','More, fewer, same',726,214],['line','Number train','Before, after, between',934,214],
+ ['word','Word cards','Read number words',24,440],['pat','Bead shop','Make patterns',280,440],['size','Line them up','Small to big',536,440],['shape','Shape box','Shapes and places',790,440],['clock','Clock shop','Tell the time',1042,440]];
 var NPN={};(function(){for(var i=0;i<NPG.length;i++)NPN[NPG[i][0]]=NPG[i][1];})();
 /* What each child has done, on this device only: level, rounds played, and the last 20 tries of each kind */
 function npOf(k,p){var a=SAVE.np=SAVE.np||[],s;p=p===undefined?me():p;s=a[p]=a[p]||{};return s[k]=s[k]||{l:0,g:0,n:0,h:[]};}
@@ -18,19 +18,19 @@ function playroom(ask1){npi=-1;npT=null;var c,f=null,i;
  btn('ico',HOUSE+'<span>House</span>',p,34,20,'Back to the house',function(){home();});
  mk('nptitle','Number playroom',p);
  if(kids().length){var w=btn('npwho','',p,1120,14,'Change player',npWho);mk('ph','',w).appendChild(face(kids()[me()]));label(w,nameOf(me()));}
- for(i=0;i<8;i++)(function(i){var g=NPG[i],s=npOf(g[0]),b=btn('nptoy'+(i>3?' nr':''),npImg('n_'+g[0],i>3?206:176),p,g[3],g[4],g[1]+'. '+g[2],function(){npPlay(i);});mk('npl','<b>'+g[1]+'</b><span>'+g[2]+'</span>',b);if(s.g)mk('npst',svg(34,34,STAR)+s.g,b);key(b,i+1);if(!f||npOf(g[0]).g<npOf(NPG[f.i][0]).g){f=b;f.i=i;}})(i);
+ for(i=0;i<NPG.length;i++)(function(i){var g=NPG[i],s=npOf(g[0]),b=btn('nptoy'+(i>3?' nr':''),npImg('n_'+g[0],i>3?206:176),p,g[3],g[4],g[1]+'. '+g[2],function(){npPlay(i);});mk('npl','<b>'+g[1]+'</b><span>'+g[2]+'</span>',b);if(s.g)mk('npst',svg(34,34,STAR)+s.g,b);key(b,i+1);if(!f||npOf(g[0]).g<npOf(NPG[f.i][0]).g){f=b;f.i=i;}})(i);
  $('over').style.display='none';focusOn(f,true);again=function(){say(['n_room']);};again();}
 function npWho(){var a=kids(),c=card('who','<h2>Who is playing?</h2>'),f=cards(c,a.length,150,function(b,i){key(b,i+1);mk('ph','',b).appendChild(face(a[i]));label(b,nameOf(i));b.go=function(){turn=i;SAVE.on=[i];SAVE.turn=i;save();uncard();playroom();};}),b=btn('pill','Back',c,540,604,'Back',function(){home();});
  b.style.width='200px';focusOn(f[me()]||f[0],true);again=function(){say(['whoplay']);};again();}
 
 /* One game: five short turns. The first time ever, one is shown and one is done together before them. */
 function npPlay(i){var g=NPG[i],k=g[0],s=npOf(k),T;show('play');room=-1;npi=i;$('play').innerHTML='';mk('npback',npImg('playroom',1280),$('play'));
- T=npT={k:k,l:s.l,n:0,good:0,all:0,plan:NP[k].plan(s.l),slips:0};if(!s.n)T.plan=NP[k].intro.concat(T.plan.slice(-3));s.n++;save();
+ T=npT={k:k,l:s.l,n:0,good:0,all:0,plan:NP[k].plan(s.l),slips:0};if(!s.n)T.plan=NP[k].intro.concat(T.plan.slice(-3));else if(NP[k].later&&s.l>=NP[k].later[0]&&!s.x){s.x=1;T.plan=NP[k].later[1].concat(T.plan.slice(-3));}s.n++;save();
  npTurn();}
 function npCard(){var T=npT,c=card('npg g_'+T.k,'<div class="npq"></div><div class="npf"></div>'),i,h='',b;
  b=btn('ico',svg(60,60,P('M34 12 L16 30 L34 48','none','stroke="#5b3fa8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"')+L('M18 30 H48','#5b3fa8',9))+'<span>Playroom</span>',c,20,12,'Back to the playroom',function(){playroom();});b.style.width='96px';
  btn('hear',EAR,c,1160,14,'Hear it again',function(){again();});
- if(npOf(T.k).n>1&&T.mode!='show'){b=btn('pill sml','Show me',c,1000,34,'Show me how',function(){hush();run++;T.plan.splice(T.n,0,'show:'+({feed:'many',order:'pick',own:'next',fill:'hide'}[T.kind]||T.kind));npTurn();});b.style.width='140px';}
+ if(npOf(T.k).n>1&&T.mode!='show'){b=btn('pill sml','Show me',c,1000,34,'Show me how',function(){hush();run++;T.plan.splice(T.n,0,'show:'+({feed:'many',order:'pick',own:'next',fill:'hide',set:'read'}[T.kind]||T.kind));npTurn();});b.style.width='140px';}
  for(i=0;i<T.plan.length;i++)h+='<i class="'+(i<T.n?'dn':i==T.n?'nw':'')+'"></i>';mk('npdots',h,c);
  if(!T.host)T.host=pick(1)[0];mk('nphost',friend(T.host),c);focusOn(c.querySelector('.hear'),true);return c;}
 function npTitle(c,t){var q=c.querySelector('.npq');q.innerHTML='';q.appendChild(document.createTextNode(t));}
@@ -261,12 +261,47 @@ NP.shape={top:3,intro:['show:find','lit:place'],plan:function(l){return['find','
   function ready(){if(T.mode=='lit'||T.miss>1){add(bs[+si[1]],'lit');focusOn(bs[+si[1]],true);}else focusOn(bs[0],true);}
   if(T.mode=='show'){after(say(sayq)+400,function(){drop(+si[1]);});return;}again=function(){say(sayq.concat(T.mode=='lit'?['ttog']:[]));};on=true;ready();again();}};
 
+/* ---------- 9. Clock shop: o'clock first, half past when o'clock is easy ---------- */
+/* A time is an hour from 1 to 12, with .5 added for half past. The short red hand is the hour, the long blue hand the minutes. */
+function clockPic(t,z,glow){var i,a,s=C(150,150,144,'#3fb0a8')+C(150,150,128,'#fffdf6'),h=Math.floor(t),m=t%1?180:0;
+ if(glow){a=(h%12)*Math.PI/6;s+=C(150+Math.sin(a)*103,150-Math.cos(a)*103,24,'#ffd21f');}
+ for(i=0;i<60;i++)if(i%5)s+=R(149,24,2,6,0,'#b7aed0','transform="rotate('+i*6+' 150 150)"');
+ for(i=1;i<=12;i++){a=i*Math.PI/6;s+=txt(150+Math.sin(a)*103,161-Math.cos(a)*103,i,32,'#3a2478');}
+ s+=G('rotate('+m+' 150 150)',R(144,64,12,92,6,'#3f7fe0'))+G('rotate('+t*30+' 150 150)',R(141,108,18,52,9,'#e2453f')+P('M150 88 L171 118 H129z','#e2453f'))+C(150,150,13,'#3a2478');
+ return '<span class="wid" style="width:'+z+'px">'+svg(300,300,s)+'</span>';}
+function timeOf(t){var h=Math.floor(t);return t%1?'half past '+h:h+" o'clock";}
+function timeLine(t){return 'n_t_'+Math.floor(t)+(t%1?'h':'');}
+function hourOn(t,d){t+=d;return t>=13?t-12:t<1?t+12:t;}
+NP.clock={top:3,intro:['show:read','lit:set','lit:find'],later:[2,['show:half','lit:half']],plan:function(l){return['read','find','set','read','find'];},
+ time:function(T,kind){var l=T.l,half=kind=='half'||!T.mode&&l>1&&rnd(5)>1,all=[],i;for(i=1;i<=12;i++)if(half?i!=6:l||i!=12)all.push(i);return deckOf('nc'+(half?'h':l?'b':'a'),all)+(half?.5:0);},
+ sub:function(t){return t%1?'half past':"o'clock";},
+ go:function(c,kind,T){NP.clock[kind=='half'?'read':kind](c,NP.clock.time(T,kind),T);},
+ read:function(c,t,T){var f=c.querySelector('.npf'),h=Math.floor(t),x,o,m;npTitle(c,'What time is it?');m=mk('ckbig',clockPic(t,350),f);
+  /* The other answers are the likely mix-ups: the next hour, or reading the long hand */
+  x=t%1?[hourOn(t,1),h,hourOn(h,1),6]:[12,hourOn(t,1),hourOn(t,-1)];x=(t%1?[mix(x.slice(0,2))[0]].concat(mix(x)):rnd(2)?x:x.slice(1)).filter(function(v,i,a){return v!=t&&a.indexOf(v)==i;}).slice(0,2);o=mix([t].concat(x));
+  function ask1(){npPick(c,{o:o,r:o.indexOf(t),d:function(v){return '<b class="wd tm">'+timeOf(v)+'</b>';},name:timeOf,w:300,hh:120,y:532,gap:28,s:['n_t_q'],
+   hint:function(v,back1){m.innerHTML=clockPic(t,350,1);var hr=Math.floor(v),l1=t%1?hr==hourOn(h,1)?['n_t_past','#'+h,'n_t_notyet','#'+hr]:hr==6&&h!=6?['n_t_long']:['n_t_half']:v==12?['n_t_long']:['n_t_short'];after(say(l1)+250,back1);},
+   yes:function(){after(say([timeLine(t)])+350,function(){npDone(NP.clock.sub(t));});}});}
+  if(T.mode=='show')after(say([t%1?'n_t_half':'n_t_oclock'])+250,function(){m.innerHTML=clockPic(t,350,1);after(say(t%1?['n_t_past','#'+h]:['n_t_short'])+350,ask1);});else ask1();},
+ find:function(c,t,T){var h=Math.floor(t),f=t%1?[h,hourOn(t,mix([1,-1])[0])]:mix([hourOn(t,1),hourOn(t,-1),hourOn(t,3)]).slice(0,2),o=mix([t].concat(f));npTitle(c,'Find '+timeOf(t));
+  npPick(c,{o:o,r:o.indexOf(t),d:function(v){return clockPic(v,270);},name:function(){return 'clock';},w:300,hh:300,y:210,gap:60,cls:'ckopt',s:['n_t_find',timeLine(t)],
+   hint:function(v,back1){after(say(['n_t_that',timeLine(v),'n_t_want',timeLine(t)])+250,back1);},yes:function(){after(500,function(){npDone(NP.clock.sub(t));});}});},
+ /* Turn the hands with two buttons. Going round is half the fun, so any number of turns is fine. */
+ set:function(c,t,T){var f=c.querySelector('.npf'),st=T.mode||T.l<2?1:.5,k=st==1?2+rnd(3):1+rnd(3)/2,v,on=true,m,b,b2,ok1,lit=T.mode=='lit';if(lit)k=2;v=hourOn(t,(rnd(2)||lit?-1:1)*k);
+  npTitle(c,'Make '+timeOf(t));m=mk('ckbig',clockPic(v,390),f);
+  function glow(){if(!lit&&T.miss<2)return;var e=v==t?ok1:(t-v+12)%12<=6?b:b2;[b,b2,ok1].forEach(function(q){rem(q,'lit');});add(e,'lit');focusOn(e,true);}
+  function turn1(d){if(!on)return;v=hourOn(v,d);m.innerHTML=clockPic(v,390);pluck(d>0?4:2);if(T.l<1||T.miss)say([timeLine(v)]);glow();}
+  b=btn('big npb','Later',c,300,566,'Move the hands forward',function(){turn1(st);});key(b,1);b2=btn('big npb alt','Earlier',c,540,566,'Move the hands back',function(){turn1(-st);});key(b2,2);
+  ok1=btn('big npb okb','Done',c,780,566,'Done',function(){if(!on)return;on=false;hush();if(v==t){sfx('good');after(say([timeLine(t)])+350,function(){npDone(NP.clock.sub(t));});return;}
+   T.miss++;T.slips++;sfx('move');m.innerHTML=clockPic(v,390,1);after(say(['n_t_now',timeLine(v),'n_t_want',timeLine(t)])+200,function(){on=true;focusOn(b,true);glow();});});key(ok1,3);focusOn(b,true);
+  again=function(){say(['n_t_make',timeLine(t),'n_done']);};again();glow();}};
+
 /* ---------- For grown-ups: how each game is going for each child. It stays on this device. ---------- */
 function npSum(k,p){var s=SAVE.np&&SAVE.np[p]&&SAVE.np[p][k],h,i,ok=0,m={},w='',b=1,x;if(!s||!s.h.length)return null;h=s.h.slice(-10);for(i=0;i<h.length;i++)ok+=h[i][1];
  for(i=0;i<s.h.length;i++){x=m[s.h[i][0]]=m[s.h[i][0]]||[0,0];x[1]++;x[0]+=s.h[i][1];}for(i in m)if(m[i][1]>1&&m[i][0]/m[i][1]<b&&m[i][0]/m[i][1]<.7){b=m[i][0]/m[i][1];w=i;}
  return{ok:ok,n:h.length,g:s.g,l:s.l,w:w,s:h.length<5?0:ok/h.length>=.8?3:ok/h.length>=.5?2:1};}
 function npReport(p){p=p||0;var a=kids(),c=card('ask','<h2></h2>'),i,h='',b,x,B=['Just started','Needs more play','Getting there','Going well'],C1=['#8f97a8','#d0321f','#c97a00','#23803a'];c.firstChild.appendChild(document.createTextNode('Playroom: '+(a.length?nameOf(p):'Player 1')));
- for(i=0;i<8;i++){x=npSum(NPG[i][0],p);h+='<tr><td><b>'+NPG[i][2]+'</b></td><td style="color:'+(x?C1[x.s]:'#8f97a8')+'">'+(x?B[x.s]:'Not played yet')+'</td><td>'+(x?x.ok+' of last '+x.n+' right first time':'')+'</td><td>'+(x&&x.w?'Practice: '+x.w:'')+'</td></tr>';}
+ for(i=0;i<NPG.length;i++){x=npSum(NPG[i][0],p);h+='<tr><td><b>'+NPG[i][2]+'</b></td><td style="color:'+(x?C1[x.s]:'#8f97a8')+'">'+(x?B[x.s]:'Not played yet')+'</td><td>'+(x?x.ok+' of last '+x.n+' right first time':'')+'</td><td>'+(x&&x.w?'Practice: '+x.w:'')+'</td></tr>';}
  mk('nprep','<table>'+h+'</table>',c);mk('','This stays on this device.',c,'p').id='note';
  if(a.length>1){b=btn('big alt','Next child',c,330,512,'Next child',function(){npReport((p+1)%a.length);});b.style.width='270px';}
  i=btn('big','Back',c,a.length>1?640:470,512,'Back',function(){uncard();grown();});i.style.width='220px';focusOn(b||i,true);again=function(){};}

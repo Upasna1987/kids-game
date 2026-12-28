@@ -6166,5 +6166,227 @@
 "af_heart",
 0.92,
 1
+],
+"n_i_clock": [
+"Let me show you first. A clock has a short hand and a long hand.",
+"af_heart",
+0.92,
+1
+],
+"n_t_q": [
+"What time is it?",
+"af_heart",
+0.92,
+1
+],
+"n_t_find": [
+"Which clock shows",
+"af_heart",
+0.92,
+1
+],
+"n_t_make": [
+"Move the hands. Make the clock say",
+"af_heart",
+0.92,
+1
+],
+"n_t_now": [
+"Now the clock says",
+"af_heart",
+0.92,
+1
+],
+"n_t_that": [
+"That clock says",
+"af_heart",
+0.92,
+1
+],
+"n_t_want": [
+"We want",
+"af_heart",
+0.92,
+1
+],
+"n_t_short": [
+"The short hand tells the hour. Look where it points.",
+"af_heart",
+0.92,
+1
+],
+"n_t_long": [
+"That is the long hand. The short, red hand tells the hour.",
+"af_heart",
+0.92,
+1
+],
+"n_t_oclock": [
+"The long hand is on twelve. So it is o'clock.",
+"af_heart",
+0.92,
+1
+],
+"n_t_half": [
+"The long hand is on six, half way around. So it is half past.",
+"af_heart",
+0.92,
+1
+],
+"n_t_past": [
+"The short hand has gone past",
+"af_heart",
+0.92,
+1
+],
+"n_t_notyet": [
+"It is not there yet. The next number is",
+"af_heart",
+0.92,
+1
+],
+"n_t_1": [
+"One o'clock.",
+"af_heart",
+0.92,
+1
+],
+"n_t_1h": [
+"Half past one.",
+"af_heart",
+0.92,
+1
+],
+"n_t_2": [
+"Two o'clock.",
+"af_heart",
+0.92,
+1
+],
+"n_t_2h": [
+"Half past two.",
+"af_heart",
+0.92,
+1
+],
+"n_t_3": [
+"Three o'clock.",
+"af_heart",
+0.92,
+1
+],
+"n_t_3h": [
+"Half past three.",
+"af_heart",
+0.92,
+1
+],
+"n_t_4": [
+"Four o'clock.",
+"af_heart",
+0.92,
+1
+],
+"n_t_4h": [
+"Half past four.",
+"af_heart",
+0.92,
+1
+],
+"n_t_5": [
+"Five o'clock.",
+"af_heart",
+0.92,
+1
+],
+"n_t_5h": [
+"Half past five.",
+"af_heart",
+0.92,
+1
+],
+"n_t_6": [
+"Six o'clock.",
+"af_heart",
+0.92,
+1
+],
+"n_t_6h": [
+"Half past six.",
+"af_heart",
+0.92,
+1
+],
+"n_t_7": [
+"Seven o'clock.",
+"af_heart",
+0.92,
+1
+],
+"n_t_7h": [
+"Half past seven.",
+"af_heart",
+0.92,
+1
+],
+"n_t_8": [
+"Eight o'clock.",
+"af_heart",
+0.92,
+1
+],
+"n_t_8h": [
+"Half past eight.",
+"af_heart",
+0.92,
+1
+],
+"n_t_9": [
+"Nine o'clock.",
+"af_heart",
+0.92,
+1
+],
+"n_t_9h": [
+"Half past nine.",
+"af_heart",
+0.92,
+1
+],
+"n_t_10": [
+"Ten o'clock.",
+"af_heart",
+0.92,
+1
+],
+"n_t_10h": [
+"Half past ten.",
+"af_heart",
+0.92,
+1
+],
+"n_t_11": [
+"Eleven o'clock.",
+"af_heart",
+0.92,
+1
+],
+"n_t_11h": [
+"Half past eleven.",
+"af_heart",
+0.92,
+1
+],
+"n_t_12": [
+"Twelve o'clock.",
+"af_heart",
+0.92,
+1
+],
+"n_t_12h": [
+"Half past twelve.",
+"af_heart",
+0.92,
+1
 ]
 }

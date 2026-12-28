@@ -75,7 +75,16 @@ def p_box(): # a painted toy box with its lid leaning at the back
     box((0,.1,.6),(1.9,1.1,1.1),gl('#e2574c'),.08)
     for z in(.12,1.1):box((0,.1,z),(2.0,1.2,.16),gl(YEL),.05)
     poly([(cos(a)*r,sin(a)*r) for a,r in[(pi/2+i*pi/5,.34 if i%2==0 else .16) for i in range(10)]],(0,-.47,.62),.06,gl('#fff3dc'),.02)
-TOYS=dict(toybox=p_box,bond=p_bond,count=p_count,cmp=p_cmp,line=p_line,word=p_word,pat=p_pat,size=p_size,shape=p_shape)
+def p_clock(): # a round alarm clock with two bells, showing three o'clock
+    for q in(-1,1):cyl((q*.52,-.02,.16),.09,.42,gl(PUR),.04,(0,-q*.35,0));ball((q*.5,0,1.78),(.32,.26,.24),gl(YEL),(0,q*.6,0));cyl((q*.36,0,1.62),.05,.2,gl(PUR),.02,(0,q*.6,0))
+    tube([(-.3,0,1.8),(-.2,0,2.02),(.2,0,2.02),(.3,0,1.8)],.05,gl(PUR));z=.95
+    cyl((0,.02,z),.86,.42,gl(TEA),.1,(pi/2,0,0));cyl((0,-.2,z),.72,.06,gl('#fffaf0'),.02,(pi/2,0,0))
+    for i in range(12):
+        a=pi/2-i*pi/6
+        if i%3==0:text(str(i or 12),(cos(a)*.54,-.25,z+sin(a)*.54),.26,gl('#3a2478'),.01)
+        else:ball((cos(a)*.56,-.24,z+sin(a)*.56),(.035,.02,.035),gl('#3a2478'))
+    box((0,-.28,z+.2),(.07,.03,.46),gl(BLU),.02);box((.14,-.3,z),(.34,.04,.1),gl(RED),.02);cyl((0,-.31,z),.08,.06,gl('#3a2478'),.02,(pi/2,0,0))
+TOYS=dict(clock=p_clock,toybox=p_box,bond=p_bond,count=p_count,cmp=p_cmp,line=p_line,word=p_word,pat=p_pat,size=p_size,shape=p_shape)
 # small things, seen from the front
 def t_cube(c):
     def f():box((0,0,1),(1.5,1.5,1.5),gl(c),.2);cyl((.86,0,1),.36,.3,gl(c),.07,(0,pi/2,0))
