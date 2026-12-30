@@ -68,11 +68,12 @@ function cropper(file,ok,no){var u=(window.URL||window.webkitURL).createObjectUR
 function profile(i,back1){var k=kids()[i],c=card('who','<h2></h2>'),b,p=mk('ph lone','',c);c.firstChild.appendChild(document.createTextNode(nameOf(i)));p.appendChild(face(k));
  function redo(){profile(i,back1);}
  function add1(t,y,fn){var o=btn('big alt',t,c,660,y,t,fn);o.style.width='420px';return o;}
- b=add1('New name',150,function(){letters(k,0,function(){keep(k,i);redo();});});
- add1('New picture',270,function(){picture(k,function(){keep(k,i);redo();},redo);});
- add1('Remove',390,function(o){if(!o.sure){o.sure=1;o.innerHTML='Press again';sfx('bad');return;}SAVE.kids.splice(i,1);SAVE.stk.splice(i,1);SAVE.taught.splice(i,1);if(SAVE.step)SAVE.step.splice(i,1);if(SAVE.np)SAVE.np.splice(i,1);SAVE.missed.splice(i,1);SAVE.purse.splice(i,1);SAVE.gemSeen.splice(i,1);score.splice(i,1);bandOn.splice(i,1);SAVE.on=[0];SAVE.turn=0;places();for(var j=0;j<MAXP;j++)bookFor(j);syncTurn();save();back1();});
- mk('hush','Remove also takes away this player\'s stickers and gems.',c);
- o=btn('big','Done',c,740,510,'Done',back1);o.style.width='260px';var o;focusOn(o,true);again=function(){};}
+ b=add1('New name',116,function(){letters(k,0,function(){keep(k,i);redo();});});
+ add1('New picture',226,function(){picture(k,function(){keep(k,i);redo();},redo);});
+ add1('My drawings',336,function(){pickArt(i,redo);});
+ add1('Remove',446,function(o){if(!o.sure){o.sure=1;o.innerHTML='Press again';sfx('bad');return;}SAVE.kids.splice(i,1);SAVE.stk.splice(i,1);SAVE.taught.splice(i,1);if(SAVE.step)SAVE.step.splice(i,1);if(SAVE.np)SAVE.np.splice(i,1);SAVE.missed.splice(i,1);SAVE.purse.splice(i,1);SAVE.gemSeen.splice(i,1);score.splice(i,1);bandOn.splice(i,1);SAVE.on=[0];SAVE.turn=0;places();for(var j=0;j<MAXP;j++)bookFor(j);syncTurn();save();back1();});
+ mk('hush lh','Remove also takes away this player\'s stickers and gems.',c);
+ o=btn('big','Done',c,740,560,'Done',back1);o.style.width='260px';var o;focusOn(o,true);again=function(){};}
 
 /* ---------- Show, then together, then alone. What each child was taught is remembered. ---------- */
 function taught(k,set){var t=SAVE.taught[me()];if(set){t[k]=1;save();}return !!t[k];}

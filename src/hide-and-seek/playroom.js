@@ -39,7 +39,7 @@ function npTurn(){var T=npT,st;if(!T)return;if(T.n>=T.plan.length){npEnd();retur
  c=npCard();if(T.mode=='show'){npTitle(c,'Watch me first!');after(say(['n_i_'+T.k])+250,function(){NP[T.k].go(c,kind,T);});}else NP[T.k].go(c,kind,T);}
 /* A turn ends. sub names the kind of question, for the grown-ups page. No sub means there was no wrong answer to make. */
 function npDone(sub,wait1){var T=npT,ho=$('card').querySelector('.nphost');if(ho)add(ho,'joy');if(sub&&!T.mode){T.all++;if(!T.miss)T.good++;npNote(T.k,sub,!T.miss);save();}
- after(wait1||0,function(){var d=say(T.mode=='show'?['n_you']:T.mode=='lit'?['talone']:[T.miss?'n_e_try':['good','great','n_e_care','n_e_work'][rnd(4)]]);after(d+350,function(){T.n++;npTurn();});});}
+ after(wait1||0,function(){var d=say(T.mode=='show'?['n_you']:T.mode=='lit'?['talone']:[T.miss?'n_e_try':['good','great','n_e_care','n_e_work'][rnd(4)]]);after(d+350,function(){function nx(){T.n++;npTurn();}if(T.mode||T.n+1>=T.plan.length)nx();else visit(nx);});});}
 function npEnd(){var T=npT,s=npOf(T.k),c,b,i,h='';s.g++;
  if(T.all){var q=T.good/T.all;s.r=q>=.8?(s.r>0?s.r:0)+1:q<=.4?(s.r<0?s.r:0)-1:0;if(s.r>=2){s.l=Math.min(NP[T.k].top,s.l+1);s.r=0;}else if(s.r<=-2){s.l=Math.max(0,s.l-1);s.r=0;}}
  SAVE.purse[me()]=(SAVE.purse[me()]||0)+3;save();sfx('win');c=card('npg npend','<h2>You worked hard!</h2><div class="npfr">'+pick(3).map(function(k){return '<i>'+friend(k)+'</i>';}).join('')+'</div>');

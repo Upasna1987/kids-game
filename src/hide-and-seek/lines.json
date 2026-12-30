@@ -6388,5 +6388,167 @@
 "af_heart",
 0.92,
 1
+],
+"s_aP": [
+"Big Smile!",
+"af_heart",
+0.95,
+1
+],
+"s_aY": [
+"Purple Face!",
+"af_heart",
+0.95,
+1
+],
+"s_aS": [
+"Star Hand!",
+"af_heart",
+0.95,
+1
+],
+"s_aE": [
+"Green Giggle!",
+"af_heart",
+0.95,
+1
+],
+"s_aB": [
+"Blue Wink!",
+"af_heart",
+0.95,
+1
+],
+"s_lM": [
+"Princess Mermaid!",
+"af_heart",
+0.95,
+1
+],
+"s_lC": [
+"Stripy Cat!",
+"af_heart",
+0.95,
+1
+],
+"s_lF": [
+"Flower Row!",
+"af_heart",
+0.95,
+1
+],
+"s_lH": [
+"Two Hearts!",
+"af_heart",
+0.95,
+1
+],
+"s_lR": [
+"Smiling Rainbow!",
+"af_heart",
+0.95,
+1
+],
+"s_lT": [
+"Tall Tower!",
+"af_heart",
+0.95,
+1
+],
+"s_jU": [
+"Honey the unicorn!",
+"af_heart",
+0.95,
+1
+],
+"s_jS": [
+"Sleepy Sun!",
+"af_heart",
+0.95,
+1
+],
+"s_jM": [
+"Snowy Mountain!",
+"af_heart",
+0.95,
+1
+],
+"s_jL": [
+"Diwali Lamp!",
+"af_heart",
+0.95,
+1
+],
+"s_jH": [
+"Big Red Heart!",
+"af_heart",
+0.95,
+1
+],
+"s_jF": [
+"Flower Friends!",
+"af_heart",
+0.95,
+1
+],
+"dr_look": [
+"Look! A real drawing was hiding here!",
+"af_heart",
+0.95,
+1
+],
+"dr_yours": [
+"And you drew it! It is your very own art.",
+"af_heart",
+0.95,
+1
+],
+"dr_both": [
+"You two made this one together!",
+"af_heart",
+0.95,
+1
+],
+"dr_any": [
+"A real drawing, made by hand!",
+"af_heart",
+0.95,
+1
+],
+"dr_which": [
+"Which drawings are yours?",
+"af_heart",
+0.95,
+1
+],
+"dr_in": [
+"Hooray! Your drawings are in the game now. Look for them in every room!",
+"af_heart",
+0.92,
+1
+],
+"s_aG": [
+"Princess Bluebell!",
+"af_heart",
+0.95,
+1
+],
+"dr_dum": [
+"Surprise! Dumdum found a drawing!",
+"af_heart",
+0.95,
+1
+],
+"dr_dum2": [
+"Knock knock! Dumdum has a picture!",
+"af_heart",
+0.95,
+1
+],
+"dr_dum3": [
+"Ta da! Look who came to see you!",
+"af_heart",
+0.95,
+1
 ]
 }

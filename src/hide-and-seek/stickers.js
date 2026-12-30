@@ -41,7 +41,25 @@ uT:{n:'Teacup Zippy',t:'foil'},
 xC:{n:'Rainbow Castle',t:'foil',rare:1},
 xB:{n:'Golden Button',t:'glitter',rare:1},
 xZ:{n:'Crystal Zippy',t:'jelly',rare:1},
-xM:{n:'Moon Queen Mop',t:'foil',rare:1}
+xM:{n:'Moon Queen Mop',t:'foil',rare:1},
+aP:{n:'Big Smile',t:'puffy'},
+aY:{n:'Purple Face',t:'jelly'},
+aS:{n:'Star Hand',t:'puffy'},
+aE:{n:'Green Giggle',t:'jelly'},
+aB:{n:'Blue Wink',t:'puffy'},
+aG:{n:'Princess Bluebell',t:'jelly'},
+lM:{n:'Princess Mermaid',t:'puffy'},
+lC:{n:'Stripy Cat',t:'jelly'},
+lF:{n:'Flower Row',t:'puffy'},
+lH:{n:'Two Hearts',t:'jelly'},
+lR:{n:'Smiling Rainbow',t:'puffy'},
+lT:{n:'Tall Tower',t:'jelly'},
+jU:{n:'Honey',t:'puffy'},
+jS:{n:'Sleepy Sun',t:'jelly'},
+jM:{n:'Snowy Mountain',t:'puffy'},
+jL:{n:'Diwali Lamp',t:'jelly'},
+jH:{n:'Big Red Heart',t:'puffy'},
+jF:{n:'Flower Friends',t:'jelly'}
 };
 /* Which friend a sticker belongs to, if any */
 function owner(id){return /^[frp]/.test(id)?id.charAt(1):{xB:'B',xZ:'Z',xM:'M',uC:'B',uT:'Z'}[id]||'';}
@@ -66,14 +84,14 @@ SAVE.stk=SAVE.stk||[];
 function bookFor(i){var k,had=SAVE.stk[i],b=cleanBook(had);if(!had){b.own={fB:1,fF:1,gK:1};for(k in SAVE.got)if(STK['f'+k])b.own['f'+k]=1;}SAVE.stk[i]=b;}
 (function(){for(var i=0;i<MAXP;i++)bookFor(i);})();
 function me(){return turn;}
-function draw1(i,k){var own=SAVE.stk[i].own,a=[],b=[],r=[],x;for(x in STK){if(STK[x].rare){r.push(x);continue;}if(x.charAt(0)=='f'&&!SAVE.got[x.charAt(1)])continue;(own[x]?b:a).push(x);}
+function draw1(i,k){var own=SAVE.stk[i].own,a=[],b=[],r=[],x;if(!k&&artOf(i)&&Math.random()<.5)return nextDraw(i);for(x in STK){if(STK[x].rare){r.push(x);continue;}if(isDraw(x)&&!fits(i,x))continue;if(x.charAt(0)=='f'&&!SAVE.got[x.charAt(1)])continue;(own[x]?b:a).push(x);}
  if(Math.random()<.1){x=r.filter(function(y){return !own[y];});return (x.length?x:r)[rnd((x.length?x:r).length)];}
  x=a.filter(function(y){return owner(y)==k;});if(x.length)return x[rnd(x.length)];if(a.length&&Math.random()<.8)return a[rnd(a.length)];return b.length?b[rnd(b.length)]:a[rnd(a.length)];}
 /* The sticker pops up, then flies to the winner's corner. Big ones speak, small ones only make a sound. */
 function give(i,k,large,fix){var id=fix||draw1(i,k),q=STK[id],b=SAVE.stk[i],t=new Date().getTime(),w=Math.max(0,popAt-t);b.own[id]=(b.own[id]||0)+1;won.push(id);save();popAt=t+w+(large?2700:1900);
  setTimeout(function(){if(cur!='play')return;var e=mk('won'+(large?' lg':'')+(q.rare?' rr':''),'',$('stage')),z=large?300:170,s;sticker(id,z,e);mk('','',e,'b').appendChild(document.createTextNode(q.n));s=e.firstChild;squish(s,id);if(q.rare){sfx('win');dash($('stage'),large?640:110,large?330:260,'C',7);}
   setTimeout(function(){e.style.webkitTransform=e.style.transform='translate('+(88-(large?640:105))+'px,'+(480+i*136-(large?330:215))+'px) scale(.12)';e.style.opacity=0;},large?2000:1300);setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e);},large?2600:1900);},w);
- return w+(large?Math.max(2500,say(fix?['rare']:[q.rare?'rare':'sticker',nameLine(id)])+300):0);}
+ return w+(large?Math.max(2500,say(fix&&q.rare?['rare']:fix?['sticker']:[q.rare?'rare':'sticker',nameLine(id)])+300):0);}
 function point(i){var b=SAVE.stk[i];if(++b.n>=5){b.n=0;give(i,'',false);}}
 
 /* ---------- Sticker pages: three scenes for each child ---------- */
@@ -124,12 +142,12 @@ function homeStickers(b){var a=[],i,k,j=me(),o;for(i=0;i<2&&!a.length;i++){o=SAV
 
 /* ---------- Now and then a rare sparkly friend rustles where nobody should be ---------- */
 function rareTime(){var w=typeof SAVE.rareW=='number'?SAVE.rareW:1+rnd(2);SAVE.rareW=w>0?w-1:3+rnd(3);save();return w<=0;}
-function rareHide(){var a=[],x,i=rnd(8),s=spots[i],id;for(x in STK)if(STK[x].rare&&x!=SAVE.rareL)a.push(x);a=mix(a).sort(function(p,q){var o=SAVE.stk[me()].own;return (o[p]||0)-(o[q]||0);});id=SAVE.rareL=a[0];busy=true;clue(T('Shh! What was that?'));
+function rareHide(){var a=[],x,i=rnd(8),s=spots[i],id;for(x in STK)if(STK[x].rare&&x!=SAVE.rareL)a.push(x);a=mix(a).sort(function(p,q){var o=SAVE.stk[me()].own;return (o[p]||0)-(o[q]||0);});id=a[0];SAVE.rareD=SAVE.rareD?0:1;if(!SAVE.rareD)id=nextDraw(me());else SAVE.rareL=id;save();busy=true;clue(T('Shh! What was that?'));
  again=function(){say(['shh']);add(s.el,'wig');setTimeout(function(){rem(s.el,'wig');},520);};
  again();after(900,function(){add(s.el,'wig');});after(1500,function(){rem(s.el,'wig');target=i;mode='peek';busy=false;clue(T('Who is hiding there?'));first();});
- MISSION.hit=function(){busy=true;mode='';s.cr.innerHTML='';sticker(id,114,s.cr);add(s.el,'pop');sfx('pop');power('C',$('play'),pos[i][0]+85,pos[i][1]-10);after(1100,function(){rareCard(id,function(){var d=duo();group().forEach(function(j){var o=SAVE.stk[j].own;if(j!=me())o[id]=(o[id]||0)+1;});d=d?say(['surp']):0;after(Math.max(d,give(me(),'',true,id))+200,function(){mission();});});});};}
-function rareCard(id,cb){var c=card('ask','<h2></h2>'),j;c.firstChild.appendChild(document.createTextNode(STK[id].n+'!'));sticker(id,400,c);focusOn(btn('hear',EAR,c,1048,14,'Hear it again',function(){again();}),true);sfx('win');for(j=0;j<4;j++)dash($('over'),200+j*290,200+(j%2)*130,['C','L','T','B'][j],5);
- again=function(){say(['glint',nameLine(id)]);};after(Math.max(3200,say(['glint',nameLine(id)])+500),function(){uncard();cb();});}
+ MISSION.hit=function(){busy=true;mode='';s.cr.innerHTML='';sticker(id,114,s.cr);add(s.el,'pop');sfx('pop');power('C',$('play'),pos[i][0]+85,pos[i][1]-10);after(1100,function(){rareCard(id,function(){var d=duo();group().forEach(function(j){var o=SAVE.stk[j].own;var n=isDraw(id)?nextDraw(j):id;if(j!=me())o[n]=(o[n]||0)+1;});d=d?say(['surp']):0;after(Math.max(d,give(me(),'',true,id))+200,function(){mission();});});});};}
+function rareCard(id,cb){var c=card('ask solo','<h2></h2>'),j;c.firstChild.appendChild(document.createTextNode(STK[id].n+'!'));sticker(id,400,c);focusOn(btn('hear',EAR,c,1048,14,'Hear it again',function(){again();}),true);sfx('win');for(j=0;j<4;j++)dash($('over'),200+j*290,200+(j%2)*130,['C','L','T','B'][j],5);
+ var l=isDraw(id)?['dr_look',nameLine(id),drawLine(me(),id)]:['glint',nameLine(id)];again=function(){say(l);};after(Math.max(3200,say(l)+500),function(){uncard();cb();});}
 
 /* ---------- The puppy sniffs its way to the right place ---------- */
 function sniff(i,cb){var q=pos[i]||[600,500],x=Math.max(20,q[0]-150),y=q[1]<400?q[1]+42:q[1]+44,e=mk('pup',svg(220,150,puppy()),$('play'));busy=true;
