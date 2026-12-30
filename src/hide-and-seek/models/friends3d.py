@@ -1,4 +1,5 @@
-# The eleven hiding friends without headbands (h_<k>.png) and the headbands alone (b_<k>.png)
+# R, U and H are cut from hand-made drawings (drawings.py), so only their headbands are made here.
+# The eleven modeled hiding friends without headbands (h_<k>.png) and the headbands alone (b_<k>.png)
 import sys;AV2=sys.argv[1:];sys.argv=[sys.argv[0]]
 import book
 from book import *
@@ -16,7 +17,7 @@ def body(k):
     if k=='B':whisk(.8,.86)
     if k=='Z':whisk(.76,1.08)
     if k=='M':whisk(.5,1.02,-.62)
-COL=dict(B='#e8412f',S='#ff8a1f',L='#f7b500',T='#3fa34d',M='#0fa3a3',F='#8fd0f5',N='#3b46c4',Z='#8b3fc9',P='#f0569a',C='#8d8478',D='#b45fd0')
+COL=dict(B='#e8412f',S='#ff8a1f',L='#f7b500',T='#3fa34d',M='#0fa3a3',F='#8fd0f5',N='#3b46c4',Z='#8b3fc9',P='#f0569a',C='#8d8478',D='#b45fd0',R='#19a9b8',U='#5a3fb0',H='#f2b807')
 def band(k):
     tube([(-1.28+2.56*i/20,0,-.62+1.0*(1-(i/10-1)**2)) for i in range(21)],.14,gl(COL[k]))
     for i in range(1,20):
@@ -47,10 +48,21 @@ def band(k):
         ball((-.44,y,.46),(.32,.26,.24),gl('#9d9488',.6));ball((.44,y,.46),(.32,.26,.24),gl('#80776c',.6));ball((0,y-.06,.66),(.38,.3,.32),gl('#c2b8ab',.6));poly([(0,.24),(.16,0),(0,-.24),(-.16,0)],(0,y-.38,.66),.08,gl('#35b8e0',.1),.03)
     if k=='D':
         for x,c,r in((-.4,'#ff9ac6',-.35),(0,'#86d65c',0),(.4,'#a26ae0',.35)):crayon((x,y-.1,.6),.14,.48,c,r)
+    if k=='R': # a shell with pearls
+        for i in range(7):t=(i-3)*.3;tube([(0,y-.12,.3),(sin(t)*.36,y-.16,.36+cos(t)*.36),(sin(t)*.5,y-.1,.38+cos(t)*.52)],.085,gl('#ff9ec2'))
+        ball((0,y-.24,.34),(.15,.12,.12),gl('#ffd3e2'))
+        for x,z in((-.72,.36),(.72,.36),(-.98,.08),(.98,.08)):ball((x,y-.08,z),.13,gl('#fff6ea',.1))
+    if k=='U': # a big blue flower with two small ones
+        flower((0,y-.1,.66),.44,'#3f6fe8')
+        for q in(-1,1):flower((q*.74,y-.06,.42),.24,'#5fc4e8')
+    if k=='H': # hearts
+        for x,z,c,z1 in((0,.66,'#ea3f5c',1),(-.68,.42,'#ff9ab0',.55),(.68,.42,'#ff9ab0',.55)):
+            p=[(16*sin(t)**3/16*.42*z1,(13*cos(t)-5*cos(2*t)-2*cos(3*t)-cos(4*t))/16*.42*z1) for t in [i*pi/18 for i in range(36)]];poly(p,(x,y-.12,z),.16*z1,gl(c),.05*z1)
 import lib
 hi='hi' in AV2
 for w in 'hb':
-    for k in ([a for a in AV2 if a in FR] or FR):
+    for k in ([a for a in AV2 if a in COL] or COL):
+        if w=='h' and k in 'RUH':continue
         R=(520 if hi else 240) if w=='h' else (400 if hi else 240);s=reset(R,R if w=='h' else int(R*76/120),56 if hi else 20,True);lib.M.clear();(body if w=='h' else band)(k)
         s.world.node_tree.nodes['Background'].inputs[1].default_value=.75
         if w=='h':e=math.radians(9);t=Vector((0,0,1.0));cam(t+Vector((0,-cos(e),sin(e)))*12,t,50,2.9)

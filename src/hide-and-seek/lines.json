@@ -6550,5 +6550,173 @@
 "af_heart",
 0.95,
 1
+],
+"yesR": [
+"Yes! It is Princess Mermaid!",
+"af_heart",
+0.95,
+1
+],
+"notR": [
+"It is not Princess Mermaid.",
+"af_heart",
+0.95,
+1
+],
+"whR": [
+"Where is Princess Mermaid?",
+"af_heart",
+0.95,
+1
+],
+"trR": [
+"It left rainbow shells behind.",
+"af_heart",
+0.95,
+1
+],
+"stR": [
+"Its name starts like milk.",
+"af_heart",
+0.95,
+1
+],
+"rhR": [
+"Its name rhymes with braid.",
+"af_heart",
+0.95,
+1
+],
+"yesU": [
+"Yes! It is Princess Bluebell!",
+"af_heart",
+0.95,
+1
+],
+"notU": [
+"It is not Princess Bluebell.",
+"af_heart",
+0.95,
+1
+],
+"whU": [
+"Where is Princess Bluebell?",
+"af_heart",
+0.95,
+1
+],
+"trU": [
+"It left blue flowers behind.",
+"af_heart",
+0.95,
+1
+],
+"stU": [
+"Its name starts like blue.",
+"af_heart",
+0.95,
+1
+],
+"rhU": [
+"Its name rhymes with shell.",
+"af_heart",
+0.95,
+1
+],
+"yesH": [
+"Yes! It is Honey!",
+"af_heart",
+0.95,
+1
+],
+"notH": [
+"It is not Honey.",
+"af_heart",
+0.95,
+1
+],
+"whH": [
+"Where is Honey?",
+"af_heart",
+0.95,
+1
+],
+"trH": [
+"It left little hearts behind.",
+"af_heart",
+0.95,
+1
+],
+"stH": [
+"Its name starts like hat.",
+"af_heart",
+0.95,
+1
+],
+"rhH": [
+"Its name rhymes with money.",
+"af_heart",
+0.95,
+1
+],
+"meR": [
+"I am Princess Mermaid! I make rainbow waves!",
+"bf_isabella",
+0.93,
+1.12
+],
+"fdR": [
+"Splash! You found me!",
+"bf_isabella",
+0.93,
+1.12
+],
+"meU": [
+"I am Princess Bluebell! I grow blue flowers!",
+"af_bella",
+0.93,
+1.12
+],
+"fdU": [
+"Tee hee! You found me!",
+"af_bella",
+0.93,
+1.12
+],
+"meH": [
+"I am Honey the unicorn! I leave hearts!",
+"af_nova",
+0.93,
+1.1
+],
+"fdH": [
+"Clip clop! You found me!",
+"af_nova",
+0.93,
+1.1
+],
+"len7": [
+"Its name has seven letters.",
+"af_heart",
+0.95,
+1
+],
+"len8": [
+"Its name has eight letters.",
+"af_heart",
+0.95,
+1
+],
+"x_len7": [
+"This name has seven letters.",
+"af_heart",
+0.95,
+1
+],
+"x_len8": [
+"This name has eight letters.",
+"af_heart",
+0.95,
+1
 ]
 }

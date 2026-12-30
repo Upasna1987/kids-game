@@ -11,7 +11,7 @@ var INK='#2b2350';
 function eyes(a,b,y,r){r=r||6.5;var s='',i,x=[a,b];for(i=0;i<2;i++)s+=E(x[i],y,r,r*1.2,INK)+C(x[i]+r*.32,y-r*.45,r*.38,'#fff');return s;}
 function grin(x,y,w){return P('M'+(x-w)+' '+y+' q'+w+' '+w*2+' '+w*2+' 0z',INK)+E(x,y+w*.72,w*.42,w*.25,'#ff8d9b');}
 
-/* ---------- The eleven Tuckaways: four craft kitties, six little elements and a crayon friend ---------- */
+/* ---------- The fourteen Tuckaways: four craft kitties, six little elements, a crayon friend and three from children's own drawings ---------- */
 var CAST={
 B:{n:'Button',c:'#e8412f',pw:'bubble',line:'Button blows bubbles.'},
 S:{n:'Sock',c:'#ff8a1f',pw:'stretch',line:'Sock stretches up tall.'},
@@ -23,9 +23,12 @@ N:{n:'Nib',c:'#3b46c4',pw:'rainbow',line:'Nib paints rainbows.'},
 Z:{n:'Zippy',c:'#8b3fc9',pw:'zoom',line:'Zippy zooms so fast.'},
 P:{n:'Pip',c:'#f0569a',pw:'plane',line:'Pip makes the wind blow.'},
 C:{n:'Cobble',c:'#8d8478',pw:'star',line:'Cobble pops out stars.'},
-D:{n:'Dumdum',c:'#b45fd0',pw:'scribble',line:'Dumdum scribbles with crayons.'}
+D:{n:'Dumdum',c:'#b45fd0',pw:'scribble',line:'Dumdum scribbles with crayons.'},
+R:{n:'Mermaid',c:'#19a9b8',pw:'shell',line:'Princess Mermaid makes rainbow waves.'},
+U:{n:'Bluebell',c:'#5a3fb0',pw:'bluebell',line:'Princess Bluebell grows blue flowers.'},
+H:{n:'Honey',c:'#f2b807',pw:'heart',line:'Honey gallops and leaves hearts.'}
 };
-var ORDER='BSLTMFNZPCD'.split('');
+var ORDER='BSLTMFNZPCDRUH'.split('');
 /* The friends are our own 3D models (models/friends3d.py), kept in friends3d.json: the body, its dark shape with a white edge (s) and its headband (b).
    Each picture gets one short address, so drawing a friend many times costs almost nothing. */
 var FP=(function(){var o={},k,b,n,u;for(k in F3D){try{b=atob(F3D[k]);n=b.length;u=new Uint8Array(n);while(n--)u[n]=b.charCodeAt(n);o[k]=(window.URL||window.webkitURL).createObjectURL(new Blob([u],{type:'image/webp'}));}catch(e){o[k]='data:image/webp;base64,'+F3D[k];}}return o;})();
@@ -33,7 +36,7 @@ function fimg(k,w,h){return '<image xlink:href="'+FP[k]+'" width="'+w+'" height=
 ORDER.forEach(function(k){CAST[k].d=function(){return fimg(k,120,120);};});
 function friend(k,e){return svg(120,120,CAST[k].d(),e);}
 /* Standing in a room: a white edge keeps the friend easy to see, and short friends stand a little higher so their faces clear the hiding place */
-var LIFT={T:22,P:20,F:13,M:12,Z:7,S:6,D:5,B:4,C:2};
+var LIFT={U:26,H:20,R:3,T:22,P:20,F:13,M:12,Z:7,S:6,D:5,B:4,C:2};
 function edged(k){return svg(120,120,G('translate(0 '+-(LIFT[k]||0)+')',fimg(k+'s',120,120)+CAST[k].d()),'style="overflow:visible"');}
 
 /* ---------- Hiding places: 150 x 150, front is solid ---------- */
@@ -151,7 +154,7 @@ function kidPic(i){var sk=['#b9774a','#a9683e','#f0c39c','#8a5230','#e0a878','#c
 function band(k){return fimg(k+'b',120,76);}
 function bandPic(k){return svg(120,76,band(k));}
 /* where the band sits on each head: left, top, width out of 120 */
-var WEAR={B:[25,-1,70],S:[27,-3,60],L:[24,-12,72],T:[23,12,74],M:[25,1,70],F:[23,2,74],N:[34,14,52],Z:[25,0,70],P:[25,10,70],C:[24,-7,70],D:[27,3,66]};
+var WEAR={B:[25,-1,70],S:[27,-3,60],L:[24,-12,72],T:[23,12,74],M:[25,1,70],F:[23,2,74],N:[34,14,52],Z:[25,0,70],P:[25,10,70],C:[24,-7,70],D:[27,3,66],R:[35,-8,62],U:[43,5,58],H:[70,20,36]};
 function dressed(k){var w=WEAR[k];return svg(120,140,G('translate(0 20)',CAST[k].d()+G('translate('+w[0]+' '+w[1]+') scale('+w[2]/120+')',band(k))));}
 
 /* ---------- Power trails: what each friend leaves behind (44 x 44) ---------- */
@@ -165,11 +168,14 @@ N:function(){return P('M22 2 Q40 24 34 34 Q22 46 10 34 Q4 24 22 2z','#4f7cff','s
 Z:function(){return L('M4 12 H34 M10 22 H40 M4 32 H28','#fff',9)+L('M4 12 H34 M10 22 H40 M4 32 H28','#8b3fc9',5);},
 P:function(){return C(22,22,21,'#fff')+L('M6 18 H26 Q36 18 33 11 Q28 6 24 12 M6 27 H32 Q40 29 35 36 Q30 38 28 33','#f0569a',4);},
 C:function(){return E(14,30,11,8,'#8d8478')+E(31,31,10,7,'#6e655a')+E(23,17,10,8,'#b1a798');},
-D:function(i){var c=['#e0569f','#4fae2c','#a558cc'][i%3];return L('M5 32 L13 12 L17 33 L25 10 L28 32 L37 9 L40 28','#fff',8)+L('M5 32 L13 12 L17 33 L25 10 L28 32 L37 9 L40 28',c,4.5);}};
+D:function(i){var c=['#e0569f','#4fae2c','#a558cc'][i%3];return L('M5 32 L13 12 L17 33 L25 10 L28 32 L37 9 L40 28','#fff',8)+L('M5 32 L13 12 L17 33 L25 10 L28 32 L37 9 L40 28',c,4.5);},
+R:function(i){var c=['#ff9ec2','#7ce0d3','#ffd45e'][i%3];return P('M22 40 L4 20 Q6 6 16 9 Q22 2 28 9 Q38 6 40 20z',c,'stroke="#fff" stroke-width="2.5"')+L('M22 37 V12 M20 36 L11 14 M24 36 L33 14','#fff',2.5);},
+U:function(){return C(22,22,21,'#fff')+flower(22,22,'#3f6fe8',11);},
+H:function(i){return P('M22 40 Q2 26 5 14 Q10 3 22 14 Q34 3 39 14 Q42 26 22 40z',i%2?'#ff9ab0':'#ea3f5c','stroke="#fff" stroke-width="2.5"');}};
 function trailPic(k,i){return svg(44,44,TR[k](i||0));}
 function print(c){return E(22,28,10,9,c)+C(10,16,4.5,c)+C(18,10,4.5,c)+C(27,10,4.5,c)+C(35,16,4.5,c);}
 /* Close-up of one telling part */
-var PART={B:'36 62 48 48',S:'28 60 60 60',L:'38 64 44 44',T:'8 74 46 46',M:'10 72 50 50',F:'52 2 58 58',N:'40 -2 40 40',Z:'38 62 44 44',P:'0 50 46 46',C:'24 58 54 54',D:'14 30 46 46'};
+var PART={B:'36 62 48 48',S:'28 60 60 60',L:'38 64 44 44',T:'8 74 46 46',M:'10 72 50 50',F:'52 2 58 58',N:'40 -2 40 40',Z:'38 62 44 44',P:'0 50 46 46',C:'24 58 54 54',D:'14 30 46 46',R:'56 70 36 36',U:'69 23 32 32',H:'33 55 32 32'};
 function closeup(k){return svg(120,120,CAST[k].d()).replace('viewBox="0 0 120 120"','viewBox="'+PART[k]+'"');}
 function shadow(k){return svg(120,120,fimg(k+'s',120,120));}
 var GEM=P('M14 4 H34 L45 17 L24 44 L3 17z','#19c3c9')+P('M14 4 L24 17 L34 4z M3 17 H45 L24 44z','#0e98ad')+P('M14 17 H34 L24 44z','#6fe6e4');

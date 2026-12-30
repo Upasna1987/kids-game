@@ -41,6 +41,7 @@ def cut(k,Z=330):
     o=np.zeros_like(a)
     for ch in range(3):
         w=np.linalg.lstsq(B.reshape(-1,3)[idx],a[...,ch].reshape(-1)[idx],rcond=None)[0];o[...,ch]=a[...,ch]/np.maximum(B@w,70)*250
+    if c=='girl':o=(a/255)**.8*255*1.4
     o=o.clip(0,255)
     if c in('blob',):o=(a*1.22).clip(0,255)
     g=o.mean(-1,keepdims=True);o=(g+(o-g)*1.12).clip(0,255);o=255*(o/255)**(1.9 if k in('lF','lH','lT','lC') else 1.08)

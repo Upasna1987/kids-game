@@ -39,9 +39,9 @@ function newPlayer(ok){var p={name:'',av:0,pal:'',photo:''};picture(p,function()
 /* Most TV browsers cannot open a photo, so there we show only the friends */
 function canPhoto(){var f=document.createElement('input');f.type='file';return f.type=='file'&&!f.disabled&&!!window.HTMLCanvasElement&&!!(window.URL||window.webkitURL)&&!/web0s|webos|netcast|smart-?tv|tizen|hbbtv|crkey|aft[a-z]|bravia/i.test(navigator.userAgent);}
 function picture(p,ok,no,msg){var c=card('who','<h2>'+(msg||'Pick your picture')+'</h2>'),i,f,used={},ph=canPhoto();for(i=0;i<kids().length;i++)used[kids()[i].pal]=1;
- for(i=0;i<11;i++)(function(k,i){var b=btn('pickc',friend(k)+'<b>'+CAST[k].n+'</b>',c,55+(i%6)*197,124+Math.floor(i/6)*232,CAST[k].n,function(){p.pal=k;p.photo='';ok();});if(used[k]&&p.pal!=k)add(b,'off');else if(!f||p.pal==k)f=b;})(ORDER[i],i);
+ for(i=0;i<ORDER.length;i++)(function(k,i){var b=btn('pickc',friend(k)+'<b>'+CAST[k].n+'</b>',c,38+(i%8)*151,124+Math.floor(i/8)*232,CAST[k].n,function(){p.pal=k;p.photo='';ok();});if(used[k]&&p.pal!=k)add(b,'off');else if(!f||p.pal==k)f=b;})(ORDER[i],i);
  if(ph){var u=document.createElement('input');u.type='file';u.accept='image/*';u.className='file';u.tabIndex=-1;c.appendChild(u);u.onchange=function(){if(u.files[0])cropper(u.files[0],function(d){p.photo=d;p.pal='';ok();},function(m){picture(p,ok,no,m);});};
-  i=btn('pickc cam',svg(120,120,R(12,36,96,66,14,'#5b3fa8')+R(42,24,36,20,6,'#5b3fa8')+C(60,69,24,'#fff')+C(60,69,16,'#19a7ce')+C(54,63,5,'#fff')+C(94,50,5,'#ffd21f'))+'<b>My photo</b>',c,55+5*197,356,'My photo',function(){u.click();});}
+  i=btn('pickc cam',svg(120,120,R(12,36,96,66,14,'#5b3fa8')+R(42,24,36,20,6,'#5b3fa8')+C(60,69,24,'#fff')+C(60,69,16,'#19a7ce')+C(54,63,5,'#fff')+C(94,50,5,'#ffd21f'))+'<b>My photo</b>',c,38+6*151,356,'My photo',function(){u.click();});}
  i=btn('pill','Back',c,540,626,'Back',no);i.style.width='200px';focusOn(f,true);again=function(){say(['pickpal']);};if(!msg)again();
  if(ph)mk('hush','A photo stays on this device. It is never sent anywhere.',c);}
 /* Move and zoom the photo until the face fills the circle */

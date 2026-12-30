@@ -62,7 +62,7 @@ jH:{n:'Big Red Heart',t:'puffy'},
 jF:{n:'Flower Friends',t:'jelly'}
 };
 /* Which friend a sticker belongs to, if any */
-function owner(id){return /^[frp]/.test(id)?id.charAt(1):{xB:'B',xZ:'Z',xM:'M',uC:'B',uT:'Z'}[id]||'';}
+function owner(id){return /^[frp]/.test(id)?id.charAt(1):{xB:'B',xZ:'Z',xM:'M',uC:'B',uT:'Z',lM:'R',aG:'U',jU:'H'}[id]||'';}
 /* Drawn one at a time with a short rest between, so a slow TV keeps answering the remote */
 var SHOP={},ART=[];function nextArt(){var f=ART.shift();if(f)f();else nextArt.on=0;}
 /* A canvas with the sticker on it. The first one drawn is kept and copied. */

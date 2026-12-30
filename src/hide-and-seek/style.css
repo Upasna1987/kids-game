@@ -166,10 +166,10 @@ button{position:absolute;padding:0;margin:0;border:0;background:none;cursor:inhe
 .lab br{display:none}
 .pet .gs{position:absolute;right:8px;top:8px;width:46px;height:46px}
 /* shelf */
-.pet{width:200px;height:226px;border-radius:26px;background:#fff6e0;text-align:center}
-.pet .a{position:absolute;left:30px;top:10px;width:140px;height:140px}
+.pet{width:172px;height:226px;border-radius:26px;background:#fff6e0;text-align:center}
+.pet .a{position:absolute;left:16px;top:10px;width:140px;height:140px}
 .pet .no{opacity:.35}
-.pet b{position:absolute;left:0;width:200px;bottom:12px;font-size:32px}
+.pet b{position:absolute;left:0;width:172px;bottom:12px;font-size:29px}
 .pet b i{font-style:normal;font-size:44px;color:#e8412f}
 .head{position:absolute;left:0;width:1280px;text-align:center;top:34px;margin:0;font-size:58px;line-height:1.1;color:#fff}
 /* setup */
@@ -263,7 +263,7 @@ button{position:absolute;padding:0;margin:0;border:0;background:none;cursor:inhe
 .whop.in{background:#dcf7dd}
 .ord{position:absolute;right:14px;top:14px;width:76px;height:76px;border-radius:38px;background:#35a24a;color:#fff;font-size:52px;line-height:76px;display:none}.in .ord{display:block}
 .whop.in{-webkit-animation:none;animation:none}
-.who .pickc{width:185px;height:216px}.who .pickc svg{height:150px}.who .cam{background:#ffd21f;border-color:#fff}
+.who .pickc{width:145px;height:206px}.who .pickc svg{height:138px;width:134px}.who .pickc b{font-size:26px}.who .cam{background:#ffd21f;border-color:#fff}
 .who .off{opacity:.3}
 .hush{position:absolute;left:800px;top:636px;width:440px;font-size:21px;line-height:1.25;color:#e6dcff;text-align:left}
 .lone{position:absolute;left:200px;top:160px;width:380px;height:380px;border-radius:50%;overflow:hidden;border:14px solid #ffd21f;box-sizing:border-box;background:#fff}
