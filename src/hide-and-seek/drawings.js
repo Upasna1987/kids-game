@@ -1,6 +1,6 @@
 
 /* ---------- Children's own drawings, cut out with their real lines and coloring (drawings.json). ----------
-   Three groups of six: a and l belong to one artist each, j was made together. A player picks a group in their profile (k.art). It stays on this device. */
+   Three groups: a and l belong to one artist each and stay the same size, j was made together. A player picks a group in their profile (k.art). It stays on this device. */
 var ARTS=['a','l'],LEAD={a:'aG',l:'lM'};
 (function(){for(var k in DRAWN)STICK3D[k]=DRAWN[k];})();
 function isDraw(id){return /^[alj]/.test(id);}
@@ -21,7 +21,7 @@ function hang(){var p=$('play'),o=p.querySelector('.wall'),l,e;if(o)p.removeChil
 function pickArt(i,back1){var c=card('who','<h2>Which drawings are yours?</h2>'),f=null,b,p=kids()[i];
  function set(g){var was=p.art||'',o;p.art=g;if(g){o=SAVE.stk[i].own;if(was!=g){SAVE.rareW=0;SAVE.rareD=1;}if(!o[LEAD[g]])o[LEAD[g]]=1;}save();hush();if(!g){back1();return;}
   c=card('who','<h2>Your drawings are in the game!</h2>');sticker(LEAD[g],380,c,'yay');sfx('win');for(var j=0;j<4;j++)dash($('over'),200+j*290,240+(j%2)*130,['C','L','T','B'][j],5);b=btn('big','Yay!',c,500,580,'Done',back1);b.style.width='280px';focusOn(b,true);again=function(){say(['dr_in']);};again();}
- ARTS.forEach(function(g,n){var l=[],k,x;for(k in STK)if(k.charAt(0)==g&&isDraw(k))l.push(k);b=btn('artc','',c,60+n*600,120,'Drawings '+(n+1),function(){set(g);});for(x=0;x<l.length;x++)sticker(l[x],170,b);key(b,n+1);if(p.art==g){add(b,'in');f=b;}else if(!f)f=b;});
+ ARTS.forEach(function(g,n){var l=[],k,x;for(k in STK)if(k.charAt(0)==g&&isDraw(k))l.push(k);b=btn('artc','',c,60+n*600,120,'Drawings '+(n+1),function(){set(g);});for(x=0;x<l.length;x++)sticker(l[x],128,b);key(b,n+1);if(p.art==g){add(b,'in');f=b;}else if(!f)f=b;});
  b=btn('pill','None of these',c,500,612,'None of these',function(){set('');});b.style.width='280px';key(b,3);focusOn(f,true);again=function(){say(['dr_which']);};again();}
 
 /* A small drawing in the corner of the question pages. It never takes a press and never covers an answer. */
